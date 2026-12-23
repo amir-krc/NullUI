@@ -1,19 +1,19 @@
 # Widgets and controls
 
-`@argui/widgets/solid` and `@argui/widgets/react` export the same widget set.
-They render Argui native primitives through their respective adapters; they are
+`@nullui/widgets/solid` and `@nullui/widgets/react` export the same widget set.
+They render NullUI native primitives through their respective adapters; they are
 not HTML components. Mount one `ThemeProvider` above them as shown in
 [Theme](theme.md). Imports below use Solid. For React, change the import to
-`@argui/widgets/react`, use React state, and add
-`/** @jsxImportSource @argui/react */` to the TSX file.
+`@nullui/widgets/react`, use React state, and add
+`/** @jsxImportSource @nullui/react */` to the TSX file.
 
 The workspace package exports all widgets in the table. The gallery has
 individual pages for twelve of them; `ScrollShadow` appears in its scrollbar
-example instead. The `argui add` CLI registry is a separate source-copy
+example instead. The `nullui add` CLI registry is a separate source-copy
 catalogue and currently lists only `button`, `button-group`, `input-field`,
 `popover`, `scroll-shadow`, `select`, `tooltip`, and `virtual-list`. A gallery
 page or workspace export does not imply a component is available through
-`argui add`. The CLI only installs from a verified release registry and source
+`nullui add`. The CLI only installs from a verified release registry and source
 files at the application's exact version tag; an embedded development SDK
 rejects that command.
 
@@ -52,11 +52,11 @@ lets the native editor own subsequent edits. `Select` with `value` but no
 This Solid example keeps editable state in the component:
 
 ```tsx solid
-import { createSignal } from '@argui/solid'
+import { createSignal } from '@nullui/solid'
 import {
   Button, Checkbox, InputField, Progress, Select, Slider, Switch,
   type SelectOption,
-} from '@argui/widgets/solid'
+} from '@nullui/widgets/solid'
 
 const languages: SelectOption[] = [
   { value: 'rust', label: 'Rust' },
@@ -89,9 +89,9 @@ export function Preferences() {
 The React adapter uses the same control props and React state:
 
 ```tsx react
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState } from 'react'
-import { Button, InputField } from '@argui/widgets/react'
+import { Button, InputField } from '@nullui/widgets/react'
 
 export function SearchForm(props: { onSearch: (query: string) => void }) {
   const [query, setQuery] = useState('')
@@ -133,10 +133,10 @@ icon-only buttons an `accessibleName`; the widget has no icon-pack dependency.
 that state. `pressAnimation={false}` disables the native press scale.
 
 ```tsx solid
-import { createSignal, useTheme } from '@argui/solid'
+import { createSignal, useTheme } from '@nullui/solid'
 import {
   Button, ButtonGroup, ButtonGroupSeparator, Tabs, type WidgetTheme,
-} from '@argui/widgets/solid'
+} from '@nullui/widgets/solid'
 
 export function DocumentActions() {
   const [result, setResult] = createSignal('Choose an action')

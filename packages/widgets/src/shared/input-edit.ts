@@ -1,4 +1,4 @@
-import { inputEdit, type InputEdit } from '@argui/host'
+import { inputEdit, type InputEdit } from '@nullui/host'
 import { InputOffsetIndex } from './input-offset-index'
 
 /** Applies ordered native text edits while controlled values acknowledge asynchronously. */

@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { Button, ButtonGroup, ButtonGroupSeparator, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { Button, ButtonGroup, ButtonGroupSeparator, type WidgetTheme } from '@nullui/widgets/react'
 
 const rows = Array.from({ length: 18 }, (_, index) => `Scrollable item ${String(index + 1).padStart(2, '0')}`)
 

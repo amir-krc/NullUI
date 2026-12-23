@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-assert.equal(process.env.ARGUI_HIDDEN_DISPLAY, '1', 'Run through scripts/linux-hidden-display.sh.')
+assert.equal(process.env.NULLUI_HIDDEN_DISPLAY, '1', 'Run through scripts/linux-hidden-display.sh.')
 assert.equal(process.env.DISPLAY, undefined, 'The user desktop display must stay unused.')
 const website = fileURLToPath(new URL('../', import.meta.url))
 const output = resolve(website, 'test-results')
@@ -13,7 +13,7 @@ const origin = process.env.WEBSITE_URL ?? 'http://127.0.0.1:3100'
 const basePath = new URL(origin).pathname.replace(/\/$/, '')
 const pathFor = path => `${basePath}${path}`
 await mkdir(output, { recursive: true })
-const profile = await mkdtemp(join(tmpdir(), 'argui-site-chrome-'))
+const profile = await mkdtemp(join(tmpdir(), 'nullui-site-chrome-'))
 const chrome = spawn(process.env.CHROME_PATH ?? 'google-chrome', [
   '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu-sandbox',
   '--no-first-run', '--password-store=basic', '--disable-background-networking',
@@ -84,7 +84,7 @@ try {
   await devtools.send('Runtime.enable')
   await devtools.send('Page.addScriptToEvaluateOnNewDocument', { source: `
     const siteFetch = window.fetch.bind(window)
-    window.fetch = (input, options) => String(input) === 'https://api.github.com/repos/ExtraBinoss/argui'
+    window.fetch = (input, options) => String(input) === 'https://api.github.com/repos/kakaxvpn-ctrl/NullUI'
       ? Promise.resolve(new Response(JSON.stringify({ stargazers_count: 1234 }), { status: 200, headers: { 'Content-Type': 'application/json' } }))
       : siteFetch(input, options)
   ` })
@@ -109,7 +109,7 @@ try {
 
   await viewport(1440, 1000)
   await navigate('/', 'Build interfaces')
-  assert.match(await devtools.evaluate('document.title'), /Argui/)
+  assert.match(await devtools.evaluate('document.title'), /NullUI/)
   await eventually(() => devtools.evaluate("document.querySelector('.desktop-nav .github-stars')?.textContent?.includes('1,234')"))
   assert.equal(await devtools.evaluate("document.querySelector('.footer-links .github-stars')?.textContent?.includes('1,234')"), true)
   assert.equal(await devtools.evaluate("document.querySelectorAll('a[href=\"https://discord.gg/xY9CWSc65\"]').length >= 2"), true)
@@ -127,11 +127,11 @@ try {
   await capture('site-search-desktop')
   await devtools.evaluate("document.querySelector('.site-search-field input')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))")
   await eventually(() => devtools.evaluate(`location.pathname === ${JSON.stringify(pathFor('/docs/ui/custom-components'))} && !document.querySelector('.site-search-dialog')?.open`))
-  await navigate('/docs/cli', 'Argui CLI')
+  await navigate('/docs/cli', 'NullUI CLI')
   assert.equal(await devtools.evaluate("document.querySelector('.markdown-body')?.textContent?.includes('install-cli.sh')"), true)
   await capture('docs-cli')
   await navigate('/docs/crates', 'Crates, dependencies, and features')
-  assert.equal(await devtools.evaluate("document.querySelector('.markdown-body')?.textContent?.includes('argui-runtime')"), true)
+  assert.equal(await devtools.evaluate("document.querySelector('.markdown-body')?.textContent?.includes('nullui-runtime')"), true)
   await capture('docs-crates')
   await navigate('/', 'Build interfaces')
   await devtools.evaluate("document.querySelector('.preview-section')?.scrollIntoView()")
@@ -234,7 +234,7 @@ print(ImageChops.difference(before, after).getbbox() is not None)
   assert.equal(counterDifference.status, 0, counterDifference.stderr)
   assert.equal(counterDifference.stdout.trim(), 'True', 'The stateful counter did not visibly update after a native click')
   await devtools.send('Page.navigate', { url: `${origin}/gallery/react/index.html?example=counter` })
-  await eventually(() => devtools.evaluate("!!document.querySelector('#argui-root canvas')"), 90000)
+  await eventually(() => devtools.evaluate("!!document.querySelector('#nullui-root canvas')"), 90000)
   await capture('docs-counter-react', true, 5000)
   await devtools.send('Page.addScriptToEvaluateOnNewDocument', {
     source: "Object.defineProperty(navigator, 'gpu', { configurable: true, value: undefined })",

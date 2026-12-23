@@ -27,7 +27,7 @@ class HiddenDisplay(unittest.TestCase):
                          "TMPDIR": directory, "COUNTER": str(root / "counter"),
                          "PERSISTENT": "0" if persistent else "1"})
                 self.assertEqual(result.returncode, expected, result.stderr)
-                self.assertEqual(list(root.glob("argui-display.*")), [])
+                self.assertEqual(list(root.glob("nullui-display.*")), [])
 
 
 if __name__ == "__main__":

@@ -1,16 +1,16 @@
-# Argui contributor rules
+# NullUI contributor rules
 
 Read `docs/contributing/code-quality.md` before changing code.
-Before creating any Argui component, using Argui primitives in Rust or TSX,
-or changing an Argui gallery/example, read
-`skills/argui-common-pitfalls/SKILL.md` and follow the relevant guidance.
+Before creating any NullUI component, using NullUI primitives in Rust or TSX,
+or changing an NullUI gallery/example, read
+`skills/nullui-common-pitfalls/SKILL.md` and follow the relevant guidance.
 
 For Linux GUI checks, read [docs/contributing/linux-testing.md](docs/contributing/linux-testing.md) and use
 `./scripts/linux-hidden-display.sh COMMAND...`. Keep test windows and browsers
 on that private display; inspect saved captures instead of opening windows on
 the user's desktop. A blank capture is a failed visual check.
 
-- Before changing liquid glass, read `crates/argui-effects/AGENTS.md`.
+- Before changing liquid glass, read `crates/nullui-effects/AGENTS.md`.
 - Write the least code that cleanly solves the current step.
 - Keep every `.rs` file at 600 physical lines or fewer.
 - Split by responsibility; do not create folders or abstractions speculatively.

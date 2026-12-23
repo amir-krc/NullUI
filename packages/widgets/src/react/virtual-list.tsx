@@ -1,2 +1,2 @@
-export { VirtualList } from '@argui/react'
-export type { VirtualListProps } from '@argui/react'
+export { VirtualList } from '@nullui/react'
+export type { VirtualListProps } from '@nullui/react'

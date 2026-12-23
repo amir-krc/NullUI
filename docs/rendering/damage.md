@@ -1,6 +1,6 @@
 # Adaptive damage rendering
 
-Argui compares each retained paint scene with the scene that was last presented.
+NullUI compares each retained paint scene with the scene that was last presented.
 Small changes update only conservative physical-pixel rectangles in a persistent
 GPU texture. Large or fragmented changes continue to render directly to the
 swapchain, avoiding a permanent full-screen copy cost.
@@ -34,7 +34,7 @@ rendering is active.
 Use `RendererConfig::damage_tracking` to tune the policy or opt out:
 
 ```rust
-use argui_render::{DamageTracking, RendererConfig};
+use nullui_render::{DamageTracking, RendererConfig};
 
 let renderer = RendererConfig::default().damage_tracking(
     DamageTracking::enabled()
@@ -49,9 +49,9 @@ let always_full = RendererConfig::default()
 The same policy can be changed later for an individual window:
 
 ```rust
-use argui_platform::WindowKey;
-use argui_render::DamageTracking;
-use argui_runtime::{AppCommand, Context};
+use nullui_platform::WindowKey;
+use nullui_render::DamageTracking;
+use nullui_runtime::{AppCommand, Context};
 
 fn use_full_frames<App: 'static>(cx: &mut Context<App>) {
     cx.command(AppCommand::SetDamageTracking {

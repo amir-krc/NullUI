@@ -2,12 +2,12 @@
 
 ## Custom TSX primitives
 
-A TSX application can register a native schema alongside Argui's built-ins.
+A TSX application can register a native schema alongside NullUI's built-ins.
 Export the complete registry with `SchemaRegistry::contract()` using the Rust
 `serde` feature, then generate both framework declarations from that JSON:
 
 ```sh
-bunx --bun argui-generate-jsx contract.json src/generated
+bunx --bun nullui-generate-jsx contract.json src/generated
 ```
 
 The command writes `react-custom.d.ts`, `solid-custom.d.ts`, and the exact
@@ -21,11 +21,11 @@ mismatch stops mounting before a partially interpreted UI is displayed.
 
 The Rust `CustomElement` layout/paint API below is separate from registering a
 TSX primitive. A custom TSX primitive may adapt any retained `Element` built
-with ordinary Argui facilities, including a `CustomElement`.
+with ordinary NullUI facilities, including a `CustomElement`.
 
 `Element::custom(properties)` installs a consumer-defined leaf;
 `Element::custom_container(properties, children)` installs a custom layout with
-ordinary Argui children. Both use `CustomElement` and the same retained layout,
+ordinary NullUI children. Both use `CustomElement` and the same retained layout,
 paint, input and accessibility pipeline. No application-specific core variant,
 second renderer or per-extension event loop is required.
 
@@ -52,7 +52,7 @@ replacement) can reconstruct it. Keep durable application data in an `Entity`.
 ## Example: timeline ruler
 
 A timeline ruler is one use for a custom container: paint its grid, then place
-ordinary Argui controls and transparent custom regions for clip resizing. A
+ordinary NullUI controls and transparent custom regions for clip resizing. A
 clip region can handle drag, cancel, keyboard movement and accessible
 increment/decrement actions through the same model update. Keep selection and
 zoom in application state; expose the ruler's intrinsic width to layout so its
@@ -119,7 +119,7 @@ DevTools includes these in custom-node summaries when requesting a snapshot;
 there is no continuous snapshot allocation with inspection inactive. Regions
 remain inspectable descendants with their own identities and bounds.
 
-The [custom layout tests](../../crates/argui-layout/tests/custom.rs) cover state
+The [custom layout tests](../../crates/nullui-layout/tests/custom.rs) cover state
 lifetime, measurement and paint invalidation, invalid sizes, duplicate keys and
 retained GPU canvas slots. Check host-specific pointer, focus and accessibility
 behavior in the consuming application. Follow the [Linux testing procedure](../contributing/linux-testing.md)

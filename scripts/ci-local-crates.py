@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Emit Cargo patches for pre-publication CLI app checks in CI.
 
-Generated apps resolve exact Argui releases from crates.io. Before that release
+Generated apps resolve exact NullUI releases from crates.io. Before that release
 is published, CI points those dependencies at this checkout's publishable crates.
 """
 

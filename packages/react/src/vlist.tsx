@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactNode, type ReactElement } from 'react'
-import { boundedWindow, nativeWindowRange, type NativeWindowRange, type VirtualListOptions } from '@argui/host'
+import { boundedWindow, nativeWindowRange, type NativeWindowRange, type VirtualListOptions } from '@nullui/host'
 
 /** Props for a native list that mounts only its visible keyed items. */
 export type VirtualListProps = VirtualListOptions & {

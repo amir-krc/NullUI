@@ -6,21 +6,21 @@ Multiple regions can use different tints.
 
 ## Enable the feature
 
-`desktop-backdrop` is disabled by default in `argui-runtime` and
-`argui-platform`. Enable the feature in both crates; it is independent of native
+`desktop-backdrop` is disabled by default in `nullui-runtime` and
+`nullui-platform`. Enable the feature in both crates; it is independent of native
 popovers and WGSL effects.
 
 ```toml
-argui-platform = { version = "0.4.0", features = ["desktop-backdrop"] }
-argui-runtime = { version = "0.4.0", features = ["desktop-backdrop"] }
+nullui-platform = { version = "0.4.0", features = ["desktop-backdrop"] }
+nullui-runtime = { version = "0.4.0", features = ["desktop-backdrop"] }
 ```
 
 Configure the window at creation, then choose regions while rendering:
 
 ```rust
-use argui_core::{BackdropMaterial, Color};
-use argui_platform::WindowConfig;
-use argui_ui::{DesktopBackdrop, Element, length};
+use nullui_core::{BackdropMaterial, Color};
+use nullui_platform::WindowConfig;
+use nullui_ui::{DesktopBackdrop, Element, length};
 
 let window = WindowConfig {
     desktop_backdrop: Some(BackdropMaterial::Sidebar),
@@ -65,13 +65,13 @@ the application.
   round inward to logical pixels.
 - Alpha controls background visibility, not blur radius. The operating system
   chooses the blur kernel.
-- `argui-effects` filters affect Argui content and cannot read other applications.
+- `nullui-effects` filters affect NullUI content and cannot read other applications.
 - Detached native popovers currently use opaque rendering and fallback. In-window
   popovers and independently configured application windows support this API.
 
 ## Platform adapters
 
-`argui_platform::desktop_backdrop::NativeBackdrop` receives visible regions and
+`nullui_platform::desktop_backdrop::NativeBackdrop` receives visible regions and
 preferences from the runtime. Shared geometry stays independent of OS APIs;
 native handles remain retained until their effects are destroyed.
 
@@ -91,14 +91,14 @@ can require only the preferred DirectX 12 DirectComposition path when diagnosing
 or driver failures:
 
 ```rust
-let renderer = argui_render::RendererConfig::default().renderer_fallback(false);
+let renderer = nullui_render::RendererConfig::default().renderer_fallback(false);
 ```
 
 If every enabled configuration fails, `RuntimeEvent::RendererFailed` contains each
 attempt and its initialization error.
 
 Compositor support is detected at runtime. When neither supported Wayland blur
-protocol is advertised, Argui paints the configured fallback color.
+protocol is advertised, NullUI paints the configured fallback color.
 
 References: [Wayland protocol](https://gitlab.freedesktop.org/wayland/wayland-protocols/-/blob/main/staging/ext-background-effect/ext-background-effect-v1.xml),
 [KDE WindowEffects](https://github.com/KDE/kwindowsystem/blob/master/src/platforms/xcb/kwindoweffects.cpp),

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Internal helper: the rootful X server lives entirely in our private Wayland compositor.
 set -euo pipefail
-[[ "${ARGUI_HIDDEN_DISPLAY:-}" == 1 ]]
-[[ "${XDG_RUNTIME_DIR##*/}" == argui-display.* ]]
+[[ "${NULLUI_HIDDEN_DISPLAY:-}" == 1 ]]
+[[ "${XDG_RUNTIME_DIR##*/}" == nullui-display.* ]]
 [[ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]]
 command -v Xwayland >/dev/null
 x11_number="$XDG_RUNTIME_DIR/x11-display"
 x11_log="$XDG_RUNTIME_DIR/x11.log"
-x11_geometry="${ARGUI_TEST_MONITOR:-1600x1200}"
+x11_geometry="${NULLUI_TEST_MONITOR:-1600x1200}"
 exec 3>"$x11_number"
 Xwayland -displayfd 3 -nolisten tcp -noreset \
     -geometry "${x11_geometry%%@*}" >"$x11_log" 2>&1 &
@@ -25,5 +25,5 @@ for ((attempt = 0; attempt < 100; attempt++)); do
 done
 [[ -s "$x11_number" ]] || { cat "$x11_log" >&2; exit 1; }
 env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET \
-    DISPLAY=":$(cat "$x11_number")" ARGUI_HIDDEN_X11_PID="$x11_pid" \
+    DISPLAY=":$(cat "$x11_number")" NULLUI_HIDDEN_X11_PID="$x11_pid" \
     GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb "$@"

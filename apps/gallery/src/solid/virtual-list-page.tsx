@@ -1,5 +1,5 @@
-import { VirtualList, type WidgetTheme } from '@argui/widgets/solid'
-import { useTheme } from '@argui/solid'
+import { VirtualList, type WidgetTheme } from '@nullui/widgets/solid'
+import { useTheme } from '@nullui/solid'
 
 const entries = Array.from({ length: 5000 }, (_, index) => ({
   id: `record-${index + 1}`,

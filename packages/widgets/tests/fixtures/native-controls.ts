@@ -1,4 +1,4 @@
-import { createThemeRuntime, NativeHost, type NativeBridge, type NativeDelivery, type NativeNode } from '@argui/host'
+import { createThemeRuntime, NativeHost, type NativeBridge, type NativeDelivery, type NativeNode } from '@nullui/host'
 import contract from '../../../host/src/contract.generated.json' with { type: 'json' }
 import { widgetThemeDefinition, type WidgetTheme } from '../../src/shared/theme'
 

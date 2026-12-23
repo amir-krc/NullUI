@@ -1,8 +1,8 @@
 use std::time::Duration;
 
-use argui_gallery_quickjs::{parse_control, profile_json};
-use argui_render::{DamageMode, DamageTracking, GpuFrameProfile, RenderProfile};
-use argui_runtime::NativeHostControl;
+use nullui_gallery_quickjs::{parse_control, profile_json};
+use nullui_render::{DamageMode, DamageTracking, GpuFrameProfile, RenderProfile};
+use nullui_runtime::NativeHostControl;
 use serde_json::Value;
 
 #[test]

@@ -3,11 +3,11 @@
 The `file-picker` feature exposes system dialogs independently of widgets:
 
 ```toml
-argui-platform = { version = "0.4.0", features = ["file-picker"] }
+nullui-platform = { version = "0.4.0", features = ["file-picker"] }
 ```
 
 ```rust
-use argui_platform::file_picker::{
+use nullui_platform::file_picker::{
     FileDialog, FileDialogError, FileFilter, FilePickerMode, PickedFile,
 };
 
@@ -47,7 +47,7 @@ provide one when you need a modal ownership relationship.
 | macOS | AppKit `NSOpenPanel` / `NSSavePanel`; the application event loop must run on the main thread. |
 | Web | Browser single/multiple file selection. Folder and save-destination modes return `UnsupportedMode`. |
 
-Calls do not block Argui's event loop. In a browser, start them from a user action
+Calls do not block NullUI's event loop. In a browser, start them from a user action
 to preserve browser permission to open the chooser. Dropping the future stops
 receiving its result but does not necessarily close an already presented dialog.
 

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createElement, createRef } from 'react'
-import { NativeHost, type NativeBridge, type NativeContract, type NativeDelivery, type NativeHandle, type Operation } from '@argui/host'
+import { NativeHost, type NativeBridge, type NativeContract, type NativeDelivery, type NativeHandle, type Operation } from '@nullui/host'
 import { createRoot } from '../src'
 
 const contract: NativeContract = {

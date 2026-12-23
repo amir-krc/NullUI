@@ -1,8 +1,8 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useEffect, useState } from 'react'
-import type { ApplicationServices } from '@argui/host'
-import { useTheme } from '@argui/react'
-import { Button, type WidgetTheme } from '@argui/widgets/react'
+import type { ApplicationServices } from '@nullui/host'
+import { useTheme } from '@nullui/react'
+import { Button, type WidgetTheme } from '@nullui/widgets/react'
 
 /** Exercises a monitor-sized transparent X11 window with a native input hole. */
 export function ScreenSpotlightPage(props: { services: ApplicationServices }) {

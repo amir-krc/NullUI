@@ -1,4 +1,4 @@
-import type { ThemeDefinition, ThemeValues } from '@argui/host'
+import type { ThemeDefinition, ThemeValues } from '@nullui/host'
 
 /** Official shadcn/ui Neutral semantic color names, written in camelCase for TSX. */
 export interface NeutralColors {
@@ -169,7 +169,7 @@ const layoutTokens = new Set([
   'selectMaxPopupHeight', 'overlayPadding', 'overlayWidth',
 ])
 
-/** Default system-aware Neutral theme, with reusable Argui overlay tokens. */
+/** Default system-aware Neutral theme, with reusable NullUI overlay tokens. */
 export const widgetThemeDefinition: ThemeDefinition<WidgetTheme> = {
   tokens: Object.fromEntries(Object.entries(light).map(([name, value]) => [name, {
     type: typeof value === 'number' ? 'Length' : 'Color',

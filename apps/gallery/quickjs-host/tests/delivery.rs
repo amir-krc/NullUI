@@ -1,10 +1,10 @@
-use argui_core::Point;
-use argui_gallery_quickjs::{coalesce_virtual_windows, event_json, ui_event_payload};
-use argui_runtime::{
+use nullui_core::Point;
+use nullui_gallery_quickjs::{coalesce_virtual_windows, event_json, ui_event_payload};
+use nullui_runtime::{
     CallbackDelivery, CallbackId, HostId, NativeHostDelivery, NativePointerPosition,
 };
-use argui_ui::{SemanticAction, SemanticValue};
-use argui_ui::{UiEventKind, VirtualMeasurement};
+use nullui_ui::{SemanticAction, SemanticValue};
+use nullui_ui::{UiEventKind, VirtualMeasurement};
 use serde_json::json;
 
 #[test]

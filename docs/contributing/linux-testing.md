@@ -19,7 +19,7 @@ the Ubuntu packages.
   'test -z "${DISPLAY:-}" && test -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY"'
 ```
 
-`ARGUI_TEST_MONITOR` changes the virtual monitor; the default is
+`NULLUI_TEST_MONITOR` changes the virtual monitor; the default is
 `1600x1200@60`.
 
 ## Native TSX gallery
@@ -51,8 +51,8 @@ The native popup regression test creates its own private display and writes
 captures to `target/native-popups/`:
 
 ```sh
-./scripts/linux-hidden-display.sh env ARGUI_NATIVE_TESTS=1 \
-  cargo nextest run -p argui-runtime --all-features --test native_popups
+./scripts/linux-hidden-display.sh env NULLUI_NATIVE_TESTS=1 \
+  cargo nextest run -p nullui-runtime --all-features --test native_popups
 ```
 
 For renderer/runtime investigation, capture the live QuickJS gallery through
@@ -79,7 +79,7 @@ Run targeted scenarios while editing. After implementation, run the complete
 gate once:
 
 ```sh
-./scripts/linux-hidden-display.sh env ARGUI_NATIVE_TESTS=1 ./scripts/quality.sh
+./scripts/linux-hidden-display.sh env NULLUI_NATIVE_TESTS=1 ./scripts/quality.sh
 ```
 
 Do not run another coverage process concurrently. See

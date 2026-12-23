@@ -4,7 +4,7 @@ export type { VirtualListProps } from './vlist'
 export { ThemeProvider, ThemeScope, useTheme, useThemeSnapshot } from './theme'
 import Reconciler from 'react-reconciler'
 import { ConcurrentRoot, DefaultEventPriority } from 'react-reconciler/constants'
-import type { NativeHandle, NativeHost } from '@argui/host'
+import type { NativeHandle, NativeHost } from '@nullui/host'
 import { commitWork, detach, markDirty, place, updateProps, workNode, type WorkNode, type WorkRoot } from './tree'
 
 type Props = Record<string, unknown>

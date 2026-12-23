@@ -1,6 +1,6 @@
 use super::*;
-use argui_gallery_quickjs::ui_event_payload;
-use argui_ui::{FocusTarget, UiEventKind};
+use nullui_gallery_quickjs::ui_event_payload;
+use nullui_ui::{FocusTarget, UiEventKind};
 
 /// Profiles a controlled million-character edit through the actual Solid and React gallery adapters.
 #[test]
@@ -152,7 +152,7 @@ fn controlled_million_character_input_profiles_both_adapters() {
             let host_ms = host_started.elapsed().as_secs_f64() * 1_000.0;
             let tree_started = Instant::now();
             let invalidation = if native.is_empty() {
-                argui_ui::TreeUpdate::None
+                nullui_ui::TreeUpdate::None
             } else {
                 tree.update(host.root_element().expect("controlled root"))
             };
@@ -198,7 +198,7 @@ fn listener_for(
     operations: &[WireOperation],
     key: &str,
     event_type: u16,
-) -> (argui_runtime::WireHostId, u32) {
+) -> (nullui_runtime::WireHostId, u32) {
     let node = operations
         .iter()
         .find_map(|operation| match operation {

@@ -217,322 +217,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "argui-accessibility"
-version = "0.4.0"
-dependencies = [
- "accesskit",
- "accesskit_consumer",
- "argui-core",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
-name = "argui-animation"
-version = "0.4.0"
-dependencies = [
- "argui-core",
-]
-
-[[package]]
-name = "argui-automation"
-version = "0.4.0"
-dependencies = [
- "argui-animation",
- "argui-core",
- "argui-host",
- "argui-inspect",
- "argui-layout",
- "argui-render",
- "argui-runtime",
- "argui-schema",
- "argui-text",
- "argui-ui",
- "serde",
- "sysinfo",
- "web-time",
-]
-
-[[package]]
-name = "argui-cli"
-version = "0.4.0"
-dependencies = [
- "argui-automation",
- "flate2",
- "image",
- "reqwest",
- "self-replace",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "tar",
- "tempfile",
- "zip",
-]
-
-[[package]]
-name = "argui-core"
-version = "0.4.0"
-dependencies = [
- "web-time",
-]
-
-[[package]]
-name = "argui-effects"
-version = "0.4.0"
-dependencies = [
- "argui-core",
- "argui-paint",
- "argui-render",
- "argui-ui",
- "pollster 1.0.1",
- "wgpu",
-]
-
-[[package]]
-name = "argui-host"
-version = "0.4.0"
-dependencies = [
- "argui-animation",
- "argui-core",
- "argui-schema",
- "argui-ui",
- "thiserror 2.0.20",
- "web-time",
-]
-
-[[package]]
-name = "argui-i18n"
-version = "0.4.0"
-dependencies = [
- "argui-ui",
- "fluent-bundle",
- "fluent-langneg",
- "serde_json",
- "thiserror 2.0.20",
- "unic-langid",
-]
-
-[[package]]
-name = "argui-inspect"
-version = "0.4.0"
-dependencies = [
- "argui-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "argui-layout"
-version = "0.4.0"
-dependencies = [
- "argui-animation",
- "argui-core",
- "argui-paint",
- "argui-text",
- "argui-ui",
- "taffy",
- "web-time",
-]
-
-[[package]]
-name = "argui-media"
-version = "0.4.0"
-dependencies = [
- "argui-core",
- "argui-paint",
- "image",
- "thiserror 2.0.20",
- "usvg",
-]
-
-[[package]]
-name = "argui-paint"
-version = "0.4.0"
-dependencies = [
- "argui-core",
-]
-
-[[package]]
-name = "argui-platform"
-version = "0.4.0"
-dependencies = [
- "android-activity",
- "arboard",
- "argui-core",
- "argui-paint",
- "ashpd",
- "base64",
- "block2 0.6.2",
- "dispatch2",
- "futures-channel",
- "futures-util",
- "global-hotkey",
- "gtk",
- "image",
- "jni 0.22.4",
- "ksni",
- "objc2 0.6.4",
- "objc2-app-kit 0.3.2",
- "objc2-core-graphics",
- "objc2-foundation 0.3.2",
- "objc2-quartz-core 0.3.2",
- "objc2-ui-kit 0.3.2",
- "pollster 1.0.1",
- "raw-window-handle",
- "rfd",
- "tao",
- "tokio",
- "tray-icon",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "wayland-protocols-plasma",
- "web-sys",
- "windows 0.62.2",
- "winit",
- "x11rb",
-]
-
-[[package]]
-name = "argui-render"
-version = "0.4.0"
-dependencies = [
- "argui-core",
- "argui-paint",
- "argui-text",
- "bytemuck",
- "naga",
- "pollster 1.0.1",
- "resvg",
- "thiserror 2.0.20",
- "web-time",
- "wgpu",
- "winit",
-]
-
-[[package]]
-name = "argui-runtime"
-version = "0.4.0"
-dependencies = [
- "accesskit",
- "accesskit_winit",
- "argui-accessibility",
- "argui-animation",
- "argui-core",
- "argui-host",
- "argui-inspect",
- "argui-layout",
- "argui-paint",
- "argui-platform",
- "argui-render",
- "argui-schema",
- "argui-text",
- "argui-theme",
- "argui-ui",
- "argui-webview",
- "futures-channel",
- "futures-util",
- "gloo-timers",
- "gtk",
- "pollster 1.0.1",
- "serde",
- "serde_json",
- "tao",
- "tokio",
- "wasm-bindgen-futures",
- "web-time",
- "winit",
-]
-
-[[package]]
-name = "argui-schema"
-version = "0.4.0"
-dependencies = [
- "argui-animation",
- "argui-core",
- "argui-effects",
- "argui-layout",
- "argui-media",
- "argui-paint",
- "argui-text",
- "argui-ui",
- "serde",
- "serde_json",
- "thiserror 2.0.20",
-]
-
-[[package]]
-name = "argui-text"
-version = "0.4.0"
-dependencies = [
- "argui-core",
- "cosmic-text",
- "swash",
- "unicode-segmentation",
- "web-time",
-]
-
-[[package]]
-name = "argui-theme"
-version = "0.4.0"
-dependencies = [
- "argui-core",
- "argui-paint",
-]
-
-[[package]]
-name = "argui-ui"
-version = "0.4.0"
-dependencies = [
- "argui-accessibility",
- "argui-animation",
- "argui-core",
- "argui-paint",
- "argui-text",
- "taffy",
- "unicode-segmentation",
- "web-time",
-]
-
-[[package]]
-name = "argui-updater"
-version = "0.4.0"
-dependencies = [
- "flate2",
- "minisign-verify",
- "reqwest",
- "self-replace",
- "semver",
- "serde",
- "serde_json",
- "tar",
- "tempfile",
- "thiserror 2.0.20",
-]
-
-[[package]]
-name = "argui-webview"
-version = "0.4.0"
-dependencies = [
- "ammonia",
- "argui-core",
- "argui-layout",
- "argui-text",
- "argui-ui",
- "gtk",
- "raw-window-handle",
- "url",
- "wasm-bindgen",
- "web-sys",
- "web-time",
- "wry",
-]
-
-[[package]]
 name = "arrayref"
 version = "0.3.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3069,6 +2753,322 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3b335231dfd352ffb0f8017f3b6027a4917f7df785ea2143d8af2adc66980ae"
 dependencies = [
  "winapi",
+]
+
+[[package]]
+name = "nullui-accessibility"
+version = "0.4.0"
+dependencies = [
+ "accesskit",
+ "accesskit_consumer",
+ "nullui-core",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
+name = "nullui-animation"
+version = "0.4.0"
+dependencies = [
+ "nullui-core",
+]
+
+[[package]]
+name = "nullui-automation"
+version = "0.4.0"
+dependencies = [
+ "nullui-animation",
+ "nullui-core",
+ "nullui-host",
+ "nullui-inspect",
+ "nullui-layout",
+ "nullui-render",
+ "nullui-runtime",
+ "nullui-schema",
+ "nullui-text",
+ "nullui-ui",
+ "serde",
+ "sysinfo",
+ "web-time",
+]
+
+[[package]]
+name = "nullui-cli"
+version = "0.4.0"
+dependencies = [
+ "flate2",
+ "image",
+ "nullui-automation",
+ "reqwest",
+ "self-replace",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tar",
+ "tempfile",
+ "zip",
+]
+
+[[package]]
+name = "nullui-core"
+version = "0.4.0"
+dependencies = [
+ "web-time",
+]
+
+[[package]]
+name = "nullui-effects"
+version = "0.4.0"
+dependencies = [
+ "nullui-core",
+ "nullui-paint",
+ "nullui-render",
+ "nullui-ui",
+ "pollster 1.0.1",
+ "wgpu",
+]
+
+[[package]]
+name = "nullui-host"
+version = "0.4.0"
+dependencies = [
+ "nullui-animation",
+ "nullui-core",
+ "nullui-schema",
+ "nullui-ui",
+ "thiserror 2.0.20",
+ "web-time",
+]
+
+[[package]]
+name = "nullui-i18n"
+version = "0.4.0"
+dependencies = [
+ "fluent-bundle",
+ "fluent-langneg",
+ "nullui-ui",
+ "serde_json",
+ "thiserror 2.0.20",
+ "unic-langid",
+]
+
+[[package]]
+name = "nullui-inspect"
+version = "0.4.0"
+dependencies = [
+ "nullui-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "nullui-layout"
+version = "0.4.0"
+dependencies = [
+ "nullui-animation",
+ "nullui-core",
+ "nullui-paint",
+ "nullui-text",
+ "nullui-ui",
+ "taffy",
+ "web-time",
+]
+
+[[package]]
+name = "nullui-media"
+version = "0.4.0"
+dependencies = [
+ "image",
+ "nullui-core",
+ "nullui-paint",
+ "thiserror 2.0.20",
+ "usvg",
+]
+
+[[package]]
+name = "nullui-paint"
+version = "0.4.0"
+dependencies = [
+ "nullui-core",
+]
+
+[[package]]
+name = "nullui-platform"
+version = "0.4.0"
+dependencies = [
+ "android-activity",
+ "arboard",
+ "ashpd",
+ "base64",
+ "block2 0.6.2",
+ "dispatch2",
+ "futures-channel",
+ "futures-util",
+ "global-hotkey",
+ "gtk",
+ "image",
+ "jni 0.22.4",
+ "ksni",
+ "nullui-core",
+ "nullui-paint",
+ "objc2 0.6.4",
+ "objc2-app-kit 0.3.2",
+ "objc2-core-graphics",
+ "objc2-foundation 0.3.2",
+ "objc2-quartz-core 0.3.2",
+ "objc2-ui-kit 0.3.2",
+ "pollster 1.0.1",
+ "raw-window-handle",
+ "rfd",
+ "tao",
+ "tokio",
+ "tray-icon",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "wayland-protocols-plasma",
+ "web-sys",
+ "windows 0.62.2",
+ "winit",
+ "x11rb",
+]
+
+[[package]]
+name = "nullui-render"
+version = "0.4.0"
+dependencies = [
+ "bytemuck",
+ "naga",
+ "nullui-core",
+ "nullui-paint",
+ "nullui-text",
+ "pollster 1.0.1",
+ "resvg",
+ "thiserror 2.0.20",
+ "web-time",
+ "wgpu",
+ "winit",
+]
+
+[[package]]
+name = "nullui-runtime"
+version = "0.4.0"
+dependencies = [
+ "accesskit",
+ "accesskit_winit",
+ "futures-channel",
+ "futures-util",
+ "gloo-timers",
+ "gtk",
+ "nullui-accessibility",
+ "nullui-animation",
+ "nullui-core",
+ "nullui-host",
+ "nullui-inspect",
+ "nullui-layout",
+ "nullui-paint",
+ "nullui-platform",
+ "nullui-render",
+ "nullui-schema",
+ "nullui-text",
+ "nullui-theme",
+ "nullui-ui",
+ "nullui-webview",
+ "pollster 1.0.1",
+ "serde",
+ "serde_json",
+ "tao",
+ "tokio",
+ "wasm-bindgen-futures",
+ "web-time",
+ "winit",
+]
+
+[[package]]
+name = "nullui-schema"
+version = "0.4.0"
+dependencies = [
+ "nullui-animation",
+ "nullui-core",
+ "nullui-effects",
+ "nullui-layout",
+ "nullui-media",
+ "nullui-paint",
+ "nullui-text",
+ "nullui-ui",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.20",
+]
+
+[[package]]
+name = "nullui-text"
+version = "0.4.0"
+dependencies = [
+ "cosmic-text",
+ "nullui-core",
+ "swash",
+ "unicode-segmentation",
+ "web-time",
+]
+
+[[package]]
+name = "nullui-theme"
+version = "0.4.0"
+dependencies = [
+ "nullui-core",
+ "nullui-paint",
+]
+
+[[package]]
+name = "nullui-ui"
+version = "0.4.0"
+dependencies = [
+ "nullui-accessibility",
+ "nullui-animation",
+ "nullui-core",
+ "nullui-paint",
+ "nullui-text",
+ "taffy",
+ "unicode-segmentation",
+ "web-time",
+]
+
+[[package]]
+name = "nullui-updater"
+version = "0.4.0"
+dependencies = [
+ "flate2",
+ "minisign-verify",
+ "reqwest",
+ "self-replace",
+ "semver",
+ "serde",
+ "serde_json",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.20",
+]
+
+[[package]]
+name = "nullui-webview"
+version = "0.4.0"
+dependencies = [
+ "ammonia",
+ "gtk",
+ "nullui-core",
+ "nullui-layout",
+ "nullui-text",
+ "nullui-ui",
+ "raw-window-handle",
+ "url",
+ "wasm-bindgen",
+ "web-sys",
+ "web-time",
+ "wry",
 ]
 
 [[package]]

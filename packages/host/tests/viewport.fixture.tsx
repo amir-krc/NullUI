@@ -1,4 +1,4 @@
-/** @jsxImportSource @argui/solid */
+/** @jsxImportSource @nullui/solid */
 
 /** Compile-time Solid fixture for the generated native viewport contract. */
 export function solidViewportFixture() {

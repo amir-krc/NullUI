@@ -29,7 +29,7 @@ await rm(destination, { recursive: true, force: true })
 for (const adapter of ['solid', 'react']) {
   await run('bun', ['x', 'vite', 'build', '--config', 'apps/gallery/vite.config.ts', '--base', './'], {
     ...process.env,
-    ARGUI_GALLERY_ENTRY: `web-${adapter}`,
+    NULLUI_GALLERY_ENTRY: `web-${adapter}`,
   })
   const target = resolve(destination, adapter)
   await mkdir(target, { recursive: true })

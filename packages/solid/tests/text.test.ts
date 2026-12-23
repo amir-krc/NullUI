@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { NativeHost, type NativeBridge, type NativeContract, type Operation } from '@argui/host'
+import { NativeHost, type NativeBridge, type NativeContract, type Operation } from '@nullui/host'
 import { createSignal } from 'solid-js'
 import { createElement, insert, render, useNativeHost } from '../src/renderer'
 

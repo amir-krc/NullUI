@@ -12,16 +12,16 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <NuxtLink class="brand" to="/" aria-label="Argui home">
-        <img class="brand-mark" :src="`${baseURL}argui-icon.png`" width="29" height="29" alt="" aria-hidden="true" />
-        <span>argui</span>
+      <NuxtLink class="brand" to="/" aria-label="NullUI home">
+        <img class="brand-mark" :src="`${baseURL}nullui-icon.png`" width="29" height="29" alt="" aria-hidden="true" />
+        <span>nullui</span>
       </NuxtLink>
       <nav class="desktop-nav" aria-label="Main navigation">
         <NuxtLink to="/components">Components</NuxtLink>
         <NuxtLink to="/docs">Docs</NuxtLink>
         <NuxtLink to="/docs/cli">CLI</NuxtLink>
         <a class="social-nav-link" href="https://discord.gg/xY9CWSc65" target="_blank" rel="noopener noreferrer"><SiteIcon name="discord" />Discord</a>
-        <a class="social-nav-link" href="https://github.com/ExtraBinoss/argui" target="_blank" rel="noopener noreferrer"><SiteIcon name="github" />GitHub<GithubStars /></a>
+        <a class="social-nav-link" href="https://github.com/kakaxvpn-ctrl/NullUI" target="_blank" rel="noopener noreferrer"><SiteIcon name="github" />GitHub<GithubStars /></a>
       </nav>
       <div class="header-actions">
         <button class="header-search" type="button" aria-label="Search the site" @click="search.show()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg><span>Search</span><kbd>Ctrl F</kbd></button>
@@ -37,7 +37,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
       <NuxtLink to="/docs/cli">CLI</NuxtLink>
       <NuxtLink to="/docs/getting-started">Get started</NuxtLink>
       <a class="social-nav-link" href="https://discord.gg/xY9CWSc65" target="_blank" rel="noopener noreferrer"><SiteIcon name="discord" />Discord</a>
-      <a class="social-nav-link" href="https://github.com/ExtraBinoss/argui" target="_blank" rel="noopener noreferrer"><SiteIcon name="github" />GitHub<GithubStars /></a>
+      <a class="social-nav-link" href="https://github.com/kakaxvpn-ctrl/NullUI" target="_blank" rel="noopener noreferrer"><SiteIcon name="github" />GitHub<GithubStars /></a>
     </nav>
   </header>
 </template>

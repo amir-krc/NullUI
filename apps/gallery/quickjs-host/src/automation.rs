@@ -11,11 +11,11 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-use argui_automation::{
+use nullui_automation::{
     Action, ActionWindow, Driver, Viewport, frame_diagnostics, summarize_metrics,
 };
-use argui_core::MetricTrace;
-use argui_runtime::{NativeHostAssets, WireOperation};
+use nullui_core::MetricTrace;
+use nullui_runtime::{NativeHostAssets, WireOperation};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -52,20 +52,20 @@ struct Step {
 /// # Errors
 /// Returns an error for a failed assertion, timeout, build artifact, or render.
 pub(crate) fn run() -> Result<(), Box<dyn Error>> {
-    if std::env::var_os("ARGUI_AUTOMATION_GATE").is_some() {
+    if std::env::var_os("NULLUI_AUTOMATION_GATE").is_some() {
         let mut gate = [0_u8; 1];
         std::io::stdin().read_exact(&mut gate)?;
     }
     let started_unix_ms = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs_f64() * 1000.0;
-    let source_path = PathBuf::from(std::env::var("ARGUI_AUTOMATION_TEST")?);
-    let out = PathBuf::from(std::env::var("ARGUI_AUTOMATION_OUT")?);
+    let source_path = PathBuf::from(std::env::var("NULLUI_AUTOMATION_TEST")?);
+    let out = PathBuf::from(std::env::var("NULLUI_AUTOMATION_OUT")?);
     fs::create_dir_all(&out)?;
     let source = fs::read_to_string(&source_path)?;
     let contract = include_str!("../../../../packages/host/src/contract.generated.json");
     let viewport = Viewport::default();
     let driver = Rc::new(RefCell::new(Driver::new(viewport)?));
-    let assets = if std::env::var_os("ARGUI_AUTOMATION_GALLERY_ASSETS").is_some() {
-        argui_gallery_assets::load()?
+    let assets = if std::env::var_os("NULLUI_AUTOMATION_GALLERY_ASSETS").is_some() {
+        nullui_gallery_assets::load()?
     } else {
         NativeHostAssets::default()
     };
@@ -112,7 +112,7 @@ pub(crate) fn run() -> Result<(), Box<dyn Error>> {
         driver.borrow_mut().set_viewport(viewport)?;
         gallery.start_automation()?;
         drop(mount);
-        let timeout = std::env::var("ARGUI_TEST_TIMEOUT_MS")
+        let timeout = std::env::var("NULLUI_TEST_TIMEOUT_MS")
             .ok()
             .and_then(|value| value.parse::<u64>().ok())
             .unwrap_or(30_000)
@@ -122,7 +122,7 @@ pub(crate) fn run() -> Result<(), Box<dyn Error>> {
         loop {
             if Instant::now() >= deadline {
                 return Err(format!(
-                    "test timed out after {timeout} ms; check pending app work or increase ARGUI_TEST_TIMEOUT_MS"
+                    "test timed out after {timeout} ms; check pending app work or increase NULLUI_TEST_TIMEOUT_MS"
                 ));
             }
             let request = { queue.borrow_mut().pop_front() };
@@ -155,7 +155,7 @@ pub(crate) fn run() -> Result<(), Box<dyn Error>> {
                         .flatten(),
                 });
                 println!(
-                    "argui test: {} {}",
+                    "nullui test: {} {}",
                     request.method,
                     if error.is_some() { "failed" } else { "ok" }
                 );
@@ -274,7 +274,7 @@ fn execute(
         "sleep" => {
             let duration = wait_duration(&args, "sleep")?;
             if duration > clock.remaining() {
-                return Err("test timed out while sleeping; increase ARGUI_TEST_TIMEOUT_MS".into());
+                return Err("test timed out while sleeping; increase NULLUI_TEST_TIMEOUT_MS".into());
             }
             let already_paused = clock.paused();
             if !already_paused {
@@ -313,7 +313,7 @@ fn execute(
         "window.move" => {
             window_main(&request.target)?;
             return Err(
-                "window movement needs a native desktop window; argui test is windowless".into(),
+                "window movement needs a native desktop window; nullui test is windowless".into(),
             );
         }
         "screenshot" => {
@@ -365,7 +365,7 @@ fn dimension(args: &Value, key: &str) -> Result<u32, String> {
     Ok(value as u32)
 }
 
-/// Advances Argui and JavaScript timers for `duration` without resolving the
+/// Advances NullUI and JavaScript timers for `duration` without resolving the
 /// current test action. `clock` supplies timer time and the overall deadline;
 /// `trace` records the wait and nested timer work.
 ///
@@ -382,7 +382,7 @@ fn drive_wait(
     let end = Instant::now() + duration;
     while Instant::now() < end {
         if clock.remaining().is_zero() {
-            return Err("test timed out while waiting; increase ARGUI_TEST_TIMEOUT_MS".into());
+            return Err("test timed out while waiting; increase NULLUI_TEST_TIMEOUT_MS".into());
         }
         driver.borrow_mut().advance()?;
         deliver_pending(driver, gallery, trace)?;
@@ -454,7 +454,7 @@ fn safe_capture_path(out: &Path, name: &str) -> Result<PathBuf, String> {
     Ok(out.join(name))
 }
 
-/// Computes an optional assertion against recorded Argui frame intervals.
+/// Computes an optional assertion against recorded NullUI frame intervals.
 /// `budget` contains only thresholds explicitly requested by the TS test.
 ///
 /// # Errors
@@ -513,7 +513,7 @@ fn frame_summary(intervals: &[f64], budget_ms: f64) -> Value {
 
 /// Reads a positive finite frame budget in milliseconds for reports and assertions.
 fn frame_budget_ms() -> f64 {
-    std::env::var("ARGUI_FRAME_BUDGET_MS")
+    std::env::var("NULLUI_FRAME_BUDGET_MS")
         .ok()
         .and_then(|text| text.parse::<f64>().ok())
         .filter(|value| value.is_finite() && *value > 0.0)
@@ -561,7 +561,7 @@ fn report(
         "metrics": summarize_metrics(&driver.metrics()),
         "frameDiagnostics": diagnostics,
         "slowFrames": slow,
-        "frameMetric": "Argui headless CPU frame time; intervals describe time between committed updates",
+        "frameMetric": "NullUI headless CPU frame time; intervals describe time between committed updates",
         "frameSummary": frame_summary(&frame_times, budget),
         "frameIntervals": frame_summary(&intervals, budget),
         "limitations": ["WebView and OS-owned surfaces are not captured", "GPU adapter required only for screenshots"] })

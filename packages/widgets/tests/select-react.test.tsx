@@ -1,8 +1,8 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { expect, test } from 'bun:test'
 import { act } from 'react'
-import { createRoot, ThemeProvider } from '@argui/react'
-import type { NativeNode } from '@argui/host'
+import { createRoot, ThemeProvider } from '@nullui/react'
+import type { NativeNode } from '@nullui/host'
 import { Select, type SelectProps } from '../src/react'
 import { mountedRole, mountedRoles, nativeControlsFixture } from './fixtures/native-controls'
 

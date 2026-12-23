@@ -2,10 +2,10 @@
 
 use std::{path::Path, time::Instant};
 
-use argui_automation::Driver;
-use argui_core::MetricTrace;
-use argui_render::{RendererConfig, SurfaceRenderer};
-use argui_runtime::NativeHostAssets;
+use nullui_automation::Driver;
+use nullui_core::MetricTrace;
+use nullui_render::{RendererConfig, SurfaceRenderer};
+use nullui_runtime::NativeHostAssets;
 use image::{ColorType, ImageFormat};
 use serde_json::{Value, json};
 
@@ -49,7 +49,7 @@ impl<'a> CaptureState<'a> {
                 height,
                 RendererConfig::default()
                     .profiling(true)
-                    .effects(argui_effects::registry().map_err(|error| error.to_string())?),
+                    .effects(nullui_effects::registry().map_err(|error| error.to_string())?),
             ))
             .map_err(|error| format!("screenshot GPU: {error}"))?;
             for image in &self.assets.images {

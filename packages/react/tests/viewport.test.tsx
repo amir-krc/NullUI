@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { expect, test } from 'bun:test'
-import { NativeHost, type NativeBridge, type Operation } from '@argui/host'
+import { NativeHost, type NativeBridge, type Operation } from '@nullui/host'
 import contract from '../../host/src/contract.generated.json' with { type: 'json' }
 import { createRoot } from '../src'
 

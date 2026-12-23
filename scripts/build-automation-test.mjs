@@ -15,7 +15,7 @@ if (!loaded) throw new Error(`Cannot load ${resolve(app, 'vite.config.ts')}`)
 const config = mergeConfig(loaded.config, {
   root: app,
   resolve: {
-    alias: [{ find: '@argui/test', replacement: resolve(import.meta.dirname, '../packages/test/src/index.ts') }],
+    alias: [{ find: '@nullui/test', replacement: resolve(import.meta.dirname, '../packages/test/src/index.ts') }],
   },
   build: {
     ssr: test,

@@ -1,4 +1,4 @@
-import type { InputEdit } from '@argui/host'
+import type { InputEdit } from '@nullui/host'
 
 interface Checkpoint { bytes: number; utf16: number }
 

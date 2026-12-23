@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
-import { useTheme } from '@argui/solid'
-import { Button, ButtonGroup, ButtonGroupSeparator, type WidgetTheme } from '@argui/widgets/solid'
+import { useTheme } from '@nullui/solid'
+import { Button, ButtonGroup, ButtonGroupSeparator, type WidgetTheme } from '@nullui/widgets/solid'
 
 const rows = Array.from({ length: 18 }, (_, index) => `Scrollable item ${String(index + 1).padStart(2, '0')}`)
 

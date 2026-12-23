@@ -22,8 +22,8 @@ test('published guides include the current entry points and resolve internal lin
     }
   }
   const example = JSON.parse(readFileSync(resolve(import.meta.dirname, '../app/data/doc-pages/ui/custom-components.json'), 'utf8')) as { html: string }
-  expect(example.html).toContain('<!-- argui-example:custom-elements -->')
-  expect(example.html).toContain('<!-- argui-example:counter -->')
+  expect(example.html).toContain('<!-- nullui-example:custom-elements -->')
+  expect(example.html).toContain('<!-- nullui-example:counter -->')
   expect(example.html).toContain('class="shiki')
   expect(example.html).toContain('code-block-badge-solid">Solid TSX')
   expect(example.html).toContain('code-block-badge-react">React TSX')
@@ -33,10 +33,10 @@ test('published guides include the current entry points and resolve internal lin
   expect(primitives.html).toContain('code-block-badge-rust">Rust')
   const cli = JSON.parse(readFileSync(resolve(import.meta.dirname, '../app/data/doc-pages/cli.json'), 'utf8')) as { html: string }
   expect(cli.html).toContain('install-cli.sh')
-  expect(cli.html).toContain('argui list components')
+  expect(cli.html).toContain('nullui list components')
   expect(cli.html).toContain('code-block-badge-code">PowerShell')
   const crates = JSON.parse(readFileSync(resolve(import.meta.dirname, '../app/data/doc-pages/crates.json'), 'utf8')) as { html: string }
-  expect(crates.html).toContain('argui-runtime')
+  expect(crates.html).toContain('nullui-runtime')
   expect(crates.html).toContain('file-picker')
 })
 

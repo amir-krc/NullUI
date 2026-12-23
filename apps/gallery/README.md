@@ -1,4 +1,4 @@
-# Argui gallery
+# NullUI gallery
 
 The gallery mounts the same Rust element tree through Solid and React. Each
 adapter has 12 widget pages: Button, ButtonGroup, Checkbox, InputField,
@@ -31,7 +31,7 @@ inspect a saved capture.
 
 `src/solid/gallery.tsx` and `src/react/gallery.tsx` own the page navigation;
 their page modules are the runnable examples. The controls come from
-`@argui/widgets/solid` and `@argui/widgets/react`; the current export and state
+`@nullui/widgets/solid` and `@nullui/widgets/react`; the current export and state
 contracts are documented in [UI and widgets](../../docs/ui/README.md).
 Assets are generated from `assets.config.json` by
 `scripts/generate-assets.mjs`. The selected QuickJS host lives under

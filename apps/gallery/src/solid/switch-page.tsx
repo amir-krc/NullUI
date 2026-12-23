@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { Switch, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { Switch, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Demonstrates switch sizes and controlled state. */
 export function SwitchPage() {

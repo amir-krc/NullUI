@@ -1,7 +1,7 @@
 //! Embedded asset imports for the QuickJS gallery runner.
 
-use argui_paint::{ImageId, VectorId};
-use argui_runtime::NativeHostAssets;
+use nullui_paint::{ImageId, VectorId};
+use nullui_runtime::NativeHostAssets;
 
 /// Decoder selected by the source asset's file format.
 #[derive(Clone, Copy)]
@@ -46,11 +46,11 @@ pub fn decode_assets(sources: &[AssetInput<'_>]) -> Result<NativeHostAssets, Str
     for asset in sources {
         match asset.kind {
             AssetKind::Image => assets.images.push(
-                argui_media::image::decode(ImageId(asset.id), asset.bytes)
+                nullui_media::image::decode(ImageId(asset.id), asset.bytes)
                     .map_err(|error| format!("{}: {error}", asset.key))?,
             ),
             AssetKind::Svg => assets.vectors.push(
-                argui_media::svg::parse_svg(VectorId(asset.id), asset.bytes)
+                nullui_media::svg::parse_svg(VectorId(asset.id), asset.bytes)
                     .map_err(|error| format!("{}: {error}", asset.key))?,
             ),
         }

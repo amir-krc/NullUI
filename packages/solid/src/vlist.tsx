@@ -1,5 +1,5 @@
 import { For, createMemo, createSignal, untrack, type Accessor } from 'solid-js'
-import { boundedWindow, nativeWindowRange, type NativeWindowRange, type VirtualListOptions } from '@argui/host'
+import { boundedWindow, nativeWindowRange, type NativeWindowRange, type VirtualListOptions } from '@nullui/host'
 import type { JSX } from './jsx-runtime'
 
 /** Props for a native list that mounts only its visible keyed items. */

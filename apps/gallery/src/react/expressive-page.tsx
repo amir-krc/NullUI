@@ -1,8 +1,8 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import type { BrushValue } from '@argui/host'
-import { Button, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import type { BrushValue } from '@nullui/host'
+import { Button, type WidgetTheme } from '@nullui/widgets/react'
 
 const edge: BrushValue = { kind: 'linear', angle: 0, space: 'oklab', stops: [
   { offset: 0, color: '#35383d' }, { offset: 0.36, color: '#35383d' },

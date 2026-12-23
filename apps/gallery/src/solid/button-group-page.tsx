@@ -1,9 +1,9 @@
 import { createSignal } from 'solid-js'
-import { useTheme } from '@argui/solid'
+import { useTheme } from '@nullui/solid'
 import {
   Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText, InputField, Popover,
   type WidgetTheme,
-} from '@argui/widgets/solid'
+} from '@nullui/widgets/solid'
 import { mediaAssets } from '../../assets.generated'
 
 const documents = ['Archive', 'Report', 'Snooze', 'Search', 'Layouting']

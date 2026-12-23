@@ -1,5 +1,5 @@
-const schema = JSON.parse(globalThis.__arguiContractJson)
-globalThis.__arguiNativeEffects = []
+const schema = JSON.parse(globalThis.__nulluiContractJson)
+globalThis.__nulluiNativeEffects = []
 let subscriber = null
 let profileSubscriber = null
 const serviceSubscribers = new Set()
@@ -7,11 +7,11 @@ const themeSubscribers = new Map()
 let nextTimer = 1
 const timers = new Map()
 
-globalThis.__arguiMicrotaskError = null
+globalThis.__nulluiMicrotaskError = null
 globalThis.queueMicrotask = (callback) => Promise.resolve().then(() => {
   try { callback() }
   catch (error) {
-    globalThis.__arguiMicrotaskError = error instanceof Error
+    globalThis.__nulluiMicrotaskError = error instanceof Error
       ? `${error.message}\n${error.stack ?? ''}` : String(error)
   }
 })
@@ -44,7 +44,7 @@ globalThis.setInterval = (callback, delay) => scheduleTimer(callback, delay, tru
 globalThis.setTimeout = (callback, delay) => scheduleTimer(callback, delay, false)
 globalThis.clearInterval = (id) => { timers.delete(id) }
 globalThis.clearTimeout = globalThis.clearInterval
-globalThis.__arguiNextTimer = (now) => {
+globalThis.__nulluiNextTimer = (now) => {
   let remaining = Infinity
   for (const timer of timers.values()) {
     if (timer.due === 0) timer.due = now + timer.delay
@@ -52,7 +52,7 @@ globalThis.__arguiNextTimer = (now) => {
   }
   return Number.isFinite(remaining) ? remaining : null
 }
-globalThis.__arguiTick = (now) => {
+globalThis.__nulluiTick = (now) => {
   for (const [id, timer] of timers) {
     if (timer.due === 0) timer.due = now + timer.delay
     if (now < timer.due) continue
@@ -61,13 +61,13 @@ globalThis.__arguiTick = (now) => {
     timer.callback()
   }
 }
-globalThis.__arguiDeliver = (json) => { subscriber?.(JSON.parse(json)) }
-globalThis.__arguiDeliverProfile = (json) => { profileSubscriber?.(JSON.parse(json)) }
-globalThis.__arguiDeliverService = (json) => {
+globalThis.__nulluiDeliver = (json) => { subscriber?.(JSON.parse(json)) }
+globalThis.__nulluiDeliverProfile = (json) => { profileSubscriber?.(JSON.parse(json)) }
+globalThis.__nulluiDeliverService = (json) => {
   const response = JSON.parse(json)
   for (const subscriber of serviceSubscribers) subscriber(response)
 }
-globalThis.__arguiDeliverTheme = (id, json) => {
+globalThis.__nulluiDeliverTheme = (id, json) => {
   for (const subscriber of themeSubscribers.get(id) ?? []) subscriber(JSON.parse(json))
 }
 const themeResponse = (json) => {
@@ -80,10 +80,10 @@ const i18nResponse = (json) => {
   if (response.error) throw new Error(response.error)
   return response
 }
-globalThis.__arguiBridge = {
+globalThis.__nulluiBridge = {
   contract: () => schema,
   commit: (operations) => {
-    const error = globalThis.__arguiSend(JSON.stringify(operations.map((op) => {
+    const error = globalThis.__nulluiSend(JSON.stringify(operations.map((op) => {
       switch (op.kind) {
         case 'create': return [0, op.id.slot, op.id.generation, op.nativeType]
         case 'setProperty': return [1, op.id.slot, op.id.generation, op.property, op.value?.type ?? null, op.value?.value ?? null]
@@ -101,11 +101,11 @@ globalThis.__arguiBridge = {
     return () => { if (subscriber === callback) subscriber = null }
   },
   request: (request) => {
-    const error = globalThis.__arguiService(JSON.stringify(request))
+    const error = globalThis.__nulluiService(JSON.stringify(request))
     if (error) throw new Error(error)
   },
   cancelRequest: (window, requestId) => {
-    const error = globalThis.__arguiCancelService(JSON.stringify({ window, requestId }))
+    const error = globalThis.__nulluiCancelService(JSON.stringify({ window, requestId }))
     if (error) throw new Error(error)
   },
   subscribeResponses: (callback) => {
@@ -113,8 +113,8 @@ globalThis.__arguiBridge = {
     return () => { serviceSubscribers.delete(callback) }
   },
   theme: {
-    create: (definition) => themeResponse(globalThis.__arguiThemeCreate(JSON.stringify(definition))),
-    update: (id, patch) => themeResponse(globalThis.__arguiThemeUpdate(id, JSON.stringify(patch))),
+    create: (definition) => themeResponse(globalThis.__nulluiThemeCreate(JSON.stringify(definition))),
+    update: (id, patch) => themeResponse(globalThis.__nulluiThemeUpdate(id, JSON.stringify(patch))),
     subscribe: (id, callback) => {
       let subscribers = themeSubscribers.get(id)
       if (!subscribers) {
@@ -129,11 +129,11 @@ globalThis.__arguiBridge = {
     },
     dispose: (id) => {
       themeSubscribers.delete(id)
-      globalThis.__arguiThemeDispose(id)
+      globalThis.__nulluiThemeDispose(id)
     },
   },
   control: (request) => {
-    const error = globalThis.__arguiControl(JSON.stringify(request))
+    const error = globalThis.__nulluiControl(JSON.stringify(request))
     if (error) throw new Error(error)
   },
   subscribeProfile: (callback) => {
@@ -141,8 +141,8 @@ globalThis.__arguiBridge = {
     return () => { if (profileSubscriber === callback) profileSubscriber = null }
   },
   i18n: {
-    load: (config) => i18nResponse(globalThis.__arguiI18nLoad(JSON.stringify(config))),
-    select: (locale) => i18nResponse(globalThis.__arguiI18nSelect(locale)),
-    tr: (id, args = {}) => i18nResponse(globalThis.__arguiI18nTr(id, JSON.stringify(args))).value,
+    load: (config) => i18nResponse(globalThis.__nulluiI18nLoad(JSON.stringify(config))),
+    select: (locale) => i18nResponse(globalThis.__nulluiI18nSelect(locale)),
+    tr: (id, args = {}) => i18nResponse(globalThis.__nulluiI18nTr(id, JSON.stringify(args))).value,
   },
 }

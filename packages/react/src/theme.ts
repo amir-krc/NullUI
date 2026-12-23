@@ -1,5 +1,5 @@
 import { createContext, createElement, useCallback, useContext, useMemo, useSyncExternalStore, type ReactElement, type ReactNode } from 'react'
-import { mergeThemeOverrides, type ThemeRuntime, type ThemeSnapshot, type ThemeValues } from '@argui/host'
+import { mergeThemeOverrides, type ThemeRuntime, type ThemeSnapshot, type ThemeValues } from '@nullui/host'
 
 interface ThemeContextValue {
   values: Readonly<ThemeValues>

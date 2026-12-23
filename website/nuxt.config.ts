@@ -12,7 +12,7 @@ export default defineNuxtConfig({
     baseURL,
     head: {
       htmlAttrs: { lang: 'en' },
-      link: [{ rel: 'icon', type: 'image/png', href: `${baseURL}argui-icon.png` }],
+      link: [{ rel: 'icon', type: 'image/png', href: `${baseURL}nullui-icon.png` }],
       meta: [{ name: 'theme-color', content: '#fafaf9' }],
     },
   },

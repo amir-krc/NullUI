@@ -11,8 +11,8 @@ variants and overrides atomically; widgets read the resulting values through
 The gallery creates its runtime from the same public API:
 
 ```ts solid
-import { createThemeRuntime, type NativeBridge } from '@argui/host'
-import { widgetThemeDefinition, type WidgetTheme } from '@argui/widgets/solid'
+import { createThemeRuntime, type NativeBridge } from '@nullui/host'
+import { widgetThemeDefinition, type WidgetTheme } from '@nullui/widgets/solid'
 
 export function createWidgetTheme(bridge: NativeBridge) {
   return createThemeRuntime<WidgetTheme>(bridge, widgetThemeDefinition)
@@ -21,13 +21,13 @@ export function createWidgetTheme(bridge: NativeBridge) {
 
 Pass that runtime to `ThemeProvider` inside a mounted Solid tree. Dispose the
 runtime when the window unmounts, after disposing its tree. For React, import
-the same definition from `@argui/widgets/react` and `ThemeProvider` from
-`@argui/react`.
+the same definition from `@nullui/widgets/react` and `ThemeProvider` from
+`@nullui/react`.
 
 ```tsx solid
-import { ThemeProvider, useTheme, useThemeSnapshot, ThemeScope } from '@argui/solid'
-import type { ThemeRuntime } from '@argui/host'
-import { Button, type WidgetTheme } from '@argui/widgets/solid'
+import { ThemeProvider, useTheme, useThemeSnapshot, ThemeScope } from '@nullui/solid'
+import type { ThemeRuntime } from '@nullui/host'
+import { Button, type WidgetTheme } from '@nullui/widgets/solid'
 
 function ThemeSettings(props: { runtime: ThemeRuntime<WidgetTheme> }) {
   const theme = useTheme<WidgetTheme>()
@@ -83,8 +83,8 @@ defined in [`packages/widgets/src/shared/theme.ts`](../../packages/widgets/src/s
 Use semantic tokens for custom TSX paint:
 
 ```tsx solid
-import { useTheme } from '@argui/solid'
-import type { WidgetTheme } from '@argui/widgets/solid'
+import { useTheme } from '@nullui/solid'
+import type { WidgetTheme } from '@nullui/widgets/solid'
 
 export function StatusLine() {
   const theme = useTheme<WidgetTheme>()

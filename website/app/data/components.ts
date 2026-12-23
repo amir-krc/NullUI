@@ -5,7 +5,7 @@ export const components = [
   { slug: 'input-field', name: 'Input field', description: 'Text entry, labels, validation, and leading content.' },
   { slug: 'popover', name: 'Popover', description: 'Anchored content that dismisses cleanly.' },
   { slug: 'progress', name: 'Progress', description: 'Determinate and indeterminate progress feedback.' },
-  { slug: 'select', name: 'Select', description: 'A choice menu backed by the Argui runtime.' },
+  { slug: 'select', name: 'Select', description: 'A choice menu backed by the NullUI runtime.' },
   { slug: 'slider', name: 'Slider', description: 'Continuous values with pointer and keyboard control.' },
   { slug: 'switch', name: 'Switch', description: 'A compact on and off control.' },
   { slug: 'tabs', name: 'Tabs', description: 'Switch between related panels.' },

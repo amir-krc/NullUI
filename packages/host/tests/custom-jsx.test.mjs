@@ -8,7 +8,7 @@ import builtin from '../src/contract.generated.json' with { type: 'json' }
 const generator = resolve(import.meta.dirname, '../scripts/generate-custom-jsx.mjs')
 
 test('a custom registry extends both JSX contracts with precise properties and events', () => {
-  const directory = mkdtempSync(resolve(tmpdir(), 'argui-custom-jsx-'))
+  const directory = mkdtempSync(resolve(tmpdir(), 'nullui-custom-jsx-'))
   try {
     const contract = { ...builtin, abiHash: 'custom-abi', natives: [...builtin.natives, {
       id: 900, name: 'Badge', properties: [
@@ -21,7 +21,7 @@ test('a custom registry extends both JSX contracts with precise properties and e
     execFileSync('bun', [generator, input, resolve(directory, 'generated')])
     for (const framework of ['react', 'solid']) {
       const declaration = readFileSync(resolve(directory, 'generated', `${framework}-custom.d.ts`), 'utf8')
-      expect(declaration).toContain(`declare module '@argui/${framework}/jsx-runtime'`)
+      expect(declaration).toContain(`declare module '@nullui/${framework}/jsx-runtime'`)
       expect(declaration).toContain('badge: {')
       expect(declaration).toContain('tone?: "quiet" | "loud"')
       expect(declaration).toContain("NativeEventPayload<'click'>")

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { act, createElement } from 'react'
-import { createThemeRuntime, NativeHost, type NativeBridge, type ThemeWireSnapshot } from '@argui/host'
+import { createThemeRuntime, NativeHost, type NativeBridge, type ThemeWireSnapshot } from '@nullui/host'
 import { createRoot, ThemeProvider, useTheme } from '../src'
 
 test('React theme hook renders a delivered host revision', () => {

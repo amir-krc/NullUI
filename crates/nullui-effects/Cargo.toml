@@ -1,0 +1,33 @@
+[package]
+name = "nullui-effects"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "GPU shaders, gradients and visual effects for NullUI"
+
+[features]
+default = []
+blur = []
+shadow = []
+color = []
+refraction = []
+liquid-glass = []
+artistic = []
+scroll = ["dep:nullui-ui"]
+
+[dependencies]
+nullui-core.workspace = true
+nullui-paint.workspace = true
+nullui-render.workspace = true
+nullui-ui = { workspace = true, optional = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+wgpu.workspace = true
+pollster.workspace = true

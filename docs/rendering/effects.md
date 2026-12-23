@@ -1,17 +1,17 @@
 # GPU effects
 
-`argui-render` validates effect definitions and executes their passes.
-`argui-effects` provides optional presets. Applications register only the
+`nullui-render` validates effect definitions and executes their passes.
+`nullui-effects` provides optional presets. Applications register only the
 definitions they use.
 
 ```toml
 [dependencies]
-argui-effects = { version = "0.4.0", features = ["artistic"] }
+nullui-effects = { version = "0.4.0", features = ["artistic"] }
 ```
 
 ```rust,ignore
-let renderer = argui_render::RendererConfig::default()
-    .effects(argui_effects::registry()?);
+let renderer = nullui_render::RendererConfig::default()
+    .effects(nullui_effects::registry()?);
 ```
 
 Using an unregistered effect is a rendering error. Registration is explicit and
@@ -36,8 +36,8 @@ An effect has a stable namespaced ID, typed parameter schema, and one or more
 fragment passes:
 
 ```rust,ignore
-use argui_paint::EffectId;
-use argui_render::{
+use nullui_paint::EffectId;
+use nullui_render::{
     EffectDamage, EffectDefinition, EffectParameter, EffectParameterType,
     EffectPassDefinition, EffectRegistry,
 };
@@ -48,13 +48,13 @@ let tint = EffectDefinition::new(
     TINT,
     &[EffectParameter::new("amount", EffectParameterType::F32)],
     &[EffectPassDefinition::fragment("tint", r#"
-fn argui_effect(
+fn nullui_effect(
     _uv: vec2<f32>,
     source: vec4<f32>,
     _backdrop: vec4<f32>,
 ) -> vec4<f32> {
-    let amount = argui_param_f32(0u);
-    let tint = argui_srgb_to_linear(vec3<f32>(1.0, 0.2, 0.1));
+    let amount = nullui_param_f32(0u);
+    let tint = nullui_srgb_to_linear(vec3<f32>(1.0, 0.2, 0.1));
     return mix(source, vec4<f32>(tint, source.a), amount);
 }
 "#)],
@@ -68,7 +68,7 @@ The registry rejects invalid WGSL, duplicate IDs or parameter names, empty
 names, and invalid pass divisors. Instances provide exact names and types:
 
 ```rust,ignore
-use argui_paint::{EffectInstance, EffectValue, Filter};
+use nullui_paint::{EffectInstance, EffectValue, Filter};
 
 let filter = Filter::Effect(EffectInstance::new(
     TINT,
@@ -93,12 +93,12 @@ The scroll edge-fade and edge-shadow presets are bounded: their shader samples
 only the scroll viewport layer. Changes in scroll position update the effect
 parameters and damage that viewport, rather than forcing a full-window effect
 composition. Register the preset definitions in the application's renderer with
-`RendererConfig::effects(argui_effects::registry()?)` when using them.
+`RendererConfig::effects(nullui_effects::registry()?)` when using them.
 
 `source`, `backdrop`, sampling helpers, and color parameters use straight
 alpha extended linear sRGB. The generated ABI unpremultiplies layer textures
 before custom code and premultiplies the result afterward. Use
-`argui_srgb_to_linear` for shader literals authored in sRGB.
+`nullui_srgb_to_linear` for shader literals authored in sRGB.
 
 Passes can request downsampling. `EffectQuality::{Normal, Balanced, Performance,
 Custom}` lets the application combine that request with a global quality choice.
@@ -108,11 +108,11 @@ Custom}` lets the application combine that request with a global quality choice.
 Enable the dedicated preset:
 
 ```toml
-argui-effects = { version = "0.4.0", features = ["liquid-glass"] }
+nullui-effects = { version = "0.4.0", features = ["liquid-glass"] }
 ```
 
 ```rust,ignore
-use argui_effects::{GlassAppearance, LiquidGlass};
+use nullui_effects::{GlassAppearance, LiquidGlass};
 
 // Complete pane in a display list: shadow, hairline, squircle and glass.
 LiquidGlass::regular().paint(&mut display_list, bounds, 24.0);
@@ -133,7 +133,7 @@ shadow, outer hairline and continuous corners. In TSX use
 
 The shape distance follows liquid-rust (MIT/Apache-2.0). Rim refraction, tone
 range and lighting follow `@moerat/liquid-glass` (MIT), recorded in
-`crates/argui-effects/LICENSE-moerat-liquid-glass`.
+`crates/nullui-effects/LICENSE-moerat-liquid-glass`.
 
 ## Profiling
 

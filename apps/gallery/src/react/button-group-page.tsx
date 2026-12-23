@@ -1,10 +1,10 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
+import { useTheme } from '@nullui/react'
 import {
   Button, ButtonGroup, ButtonGroupSeparator, ButtonGroupText, InputField, Popover,
   type WidgetTheme,
-} from '@argui/widgets/react'
+} from '@nullui/widgets/react'
 import { mediaAssets } from '../../assets.generated'
 
 const documents = ['Archive', 'Report', 'Snooze', 'Search', 'Layouting']

@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { InputField, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { InputField, type WidgetTheme } from '@nullui/widgets/react'
 import { mediaAssets } from '../../assets.generated'
 
 /** Shows the controlled value and the search/password input modes. */

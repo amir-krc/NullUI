@@ -31,12 +31,12 @@ export function generateJSX(contract, framework, augmentation = false) {
   if (framework !== 'react' && framework !== 'solid') throw new Error(`Unsupported JSX framework ${framework}`)
   const react = framework === 'react'
   const imports = react
-    ? ["import type { ReactNode, Ref } from 'react'", "import type { NativeHandle, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@argui/host'"]
-    : ["import type { NativeHandle, NativeNode, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@argui/host'"]
+    ? ["import type { ReactNode, Ref } from 'react'", "import type { NativeHandle, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@nullui/host'"]
+    : ["import type { NativeHandle, NativeNode, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@nullui/host'"]
   const lines = [
-    `// Generated from argui-schema by packages/${framework}/scripts/generate-jsx.mjs.`,
+    `// Generated from nullui-schema by packages/${framework}/scripts/generate-jsx.mjs.`,
     ...imports,
-    ...(augmentation ? [`declare module '@argui/${framework}/jsx-runtime' {`, '  export namespace JSX {'] : ['export namespace JSX {']),
+    ...(augmentation ? [`declare module '@nullui/${framework}/jsx-runtime' {`, '  export namespace JSX {'] : ['export namespace JSX {']),
     ...(!augmentation ? [
       react ? "  export type Element = import('react').ReactElement" : "  export type Element = import('solid-js').JSX.Element",
       react ? "  export interface IntrinsicAttributes { key?: import('react').Key }" : '  export interface IntrinsicAttributes { key?: string | number }',

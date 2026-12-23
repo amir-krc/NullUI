@@ -33,9 +33,9 @@ class SourceCoverage(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "Cargo.toml").write_text(
-                '[workspace]\nmembers = ["crates/argui-core", "crates/extensions/runtime"]\n'
+                '[workspace]\nmembers = ["crates/nullui-core", "crates/extensions/runtime"]\n'
             )
-            for crate in ("argui-core", "extensions/runtime", "argui-core/assets/host"):
+            for crate in ("nullui-core", "extensions/runtime", "nullui-core/assets/host"):
                 manifest = root / "crates" / crate / "Cargo.toml"
                 manifest.parent.mkdir(parents=True)
                 manifest.write_text("[package]\nname = \"example\"\n")
@@ -43,7 +43,7 @@ class SourceCoverage(unittest.TestCase):
             try:
                 os.chdir(root)
                 self.assertEqual(gate.workspace_crates(),
-                                 ["argui-core", "extensions/runtime"])
+                                 ["nullui-core", "extensions/runtime"])
             finally:
                 os.chdir(previous)
 

@@ -70,7 +70,7 @@ closing either endpoint suppresses queued callbacks. Use weak handles in a
 callback retained by its owner to avoid reference cycles.
 
 Delivery is bounded per dispatcher turn. Hosts wake again when work remains;
-they do not poll while idle. A consumer using `ModelRuntime` without an Argui
+they do not poll while idle. A consumer using `ModelRuntime` without an NullUI
 host must call `dispatch_pending` at a safe point outside model borrows.
 
 ## Tasks
@@ -123,5 +123,5 @@ invalidations, outside render, layout, and paint. A callback may mutate models
 or close mounts; resulting records are queued for later delivery.
 
 Behavioral coverage lives in
-[runtime model tests](../../crates/argui-runtime/tests/model/). Public method
+[runtime model tests](../../crates/nullui-runtime/tests/model/). Public method
 details and failure conditions live in the crate Rustdoc.

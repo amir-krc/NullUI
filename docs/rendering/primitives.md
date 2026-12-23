@@ -1,7 +1,7 @@
 # Visual primitives
 
-`argui-ui` exposes builders, `argui-paint` records immutable
-renderer-independent commands, and `argui-render` uploads visible frame data to
+`nullui-ui` exposes builders, `nullui-paint` records immutable
+renderer-independent commands, and `nullui-render` uploads visible frame data to
 WGPU. Native and WebAssembly use the same display list.
 
 ## Transforms
@@ -39,7 +39,7 @@ painted rectangle. A static gradient can move or fade through its compositor
 layer without recalculating stops in JavaScript:
 
 ```tsx both
-import type { BrushValue } from '@argui/host'
+import type { BrushValue } from '@nullui/host'
 
 const glow: BrushValue = {
   kind: 'radial',
@@ -90,7 +90,7 @@ the current contract.
 ## Images
 
 `ImageAsset` contains a stable `ImageId`, dimensions, and RGBA8 pixels.
-`argui-media` with its `media` feature decodes PNG, JPEG, and WebP; applications can register pixels
+`nullui-media` with its `media` feature decodes PNG, JPEG, and WebP; applications can register pixels
 from another decoder.
 
 ```rust,ignore
@@ -107,7 +107,7 @@ A scene without images allocates no image texture.
 
 ## Vectors
 
-`argui-media` with its `media` feature parses SVG into immutable `VectorAsset` values:
+`nullui-media` with its `media` feature parses SVG into immutable `VectorAsset` values:
 
 ```rust,ignore
 let mut vectors = VectorLibrary::new();
@@ -141,11 +141,11 @@ allocated bytes. DevTools records the same values in GPU traces.
 
 `Element::gpu_canvas` composes application-authored WGPU output as a retained
 offscreen texture. It participates in normal display order, transforms, clips,
-rounded corners, opacity and effects while Argui continues to own the device,
+rounded corners, opacity and effects while NullUI continues to own the device,
 submission, surface and presentation. An explicit content revision prevents
 unchanged or paused canvases from rerunning their callback.
 
 Use it for bounded editor, visualization, map, game or scientific viewports,
-not for text and controls that ordinary Argui primitives already render and
+not for text and controls that ordinary NullUI primitives already render and
 make accessible. Registration, memory, alpha, capability, diagnostics and
 native/WebAssembly contracts are in the [GPU canvas guide](gpu-canvas.md).

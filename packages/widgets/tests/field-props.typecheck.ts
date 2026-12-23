@@ -3,7 +3,7 @@ import type { InputFieldOptions, SelectOptions } from '../src/shared/types'
 const change = (_value: string) => {}
 const toggle = (_open: boolean) => {}
 
-const autonomousInput = { accessibleName: 'Search', defaultValue: 'Argui', type: 'search' } satisfies InputFieldOptions
+const autonomousInput = { accessibleName: 'Search', defaultValue: 'NullUI', type: 'search' } satisfies InputFieldOptions
 const controlledInput = { label: 'Name', value: 'Ada', onValueChange: change } satisfies InputFieldOptions
 const readOnlyInput = { label: 'Reference', value: 'Ada', readOnly: true } satisfies InputFieldOptions
 const inputWithHelp = { label: 'Code', description: 'Required for access', required: true } satisfies InputFieldOptions

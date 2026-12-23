@@ -1,6 +1,6 @@
-// Generated from argui-schema by packages/react/scripts/generate-jsx.mjs.
+// Generated from nullui-schema by packages/react/scripts/generate-jsx.mjs.
 import type { ReactNode, Ref } from 'react'
-import type { NativeHandle, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@argui/host'
+import type { NativeHandle, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@nullui/host'
 export namespace JSX {
   export type Element = import('react').ReactElement
   export interface IntrinsicAttributes { key?: import('react').Key }

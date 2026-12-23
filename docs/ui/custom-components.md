@@ -1,6 +1,6 @@
 # Custom components and state
 
-Argui's TSX primitives are lowercase: `rectangle` paints a surface,
+NullUI's TSX primitives are lowercase: `rectangle` paints a surface,
 `row` and `column` arrange children, and `text` draws content. A custom
 component is an ordinary Solid or React function that returns those primitives.
 The adapter sends the resulting tree to the Rust host, which owns layout,
@@ -39,7 +39,7 @@ The live Solid example below runs on the Rust WebAssembly host. Each card is
 one custom component, and each nested primitive becomes a retained native
 element.
 
-<!-- argui-example:custom-elements -->
+<!-- nullui-example:custom-elements -->
 
 `rectangle` supplies paint, radius, and padding. `column` stacks the label
 and value; `row` places the dot beside the label. `text` needs an explicit
@@ -53,7 +53,7 @@ element with paint applied. There is no separate `Element::rectangle`
 constructor:
 
 ```rust
-use argui_ui::{Color, Element, length};
+use nullui_ui::{Color, Element, length};
 
 fn metric_card(label: &str, value: &str) -> Element {
     Element::container([
@@ -70,13 +70,13 @@ fn metric_card(label: &str, value: &str) -> Element {
 
 ## Add state with a separate counter
 
-Keep state in the framework component. An Argui `Button` handles native
+Keep state in the framework component. An NullUI `Button` handles native
 pointer, keyboard, focus, and accessibility behavior; its callback updates the
 signal. Solid then sends only the changed text to the retained host:
 
 ```tsx solid
-import { createSignal } from '@argui/solid'
-import { Button } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { Button } from '@nullui/widgets/solid'
 
 export function CounterExample() {
   const [count, setCount] = createSignal(0)
@@ -94,15 +94,15 @@ export function CounterExample() {
 This is a second, independent WebAssembly example. Click **Increment** and
 watch the count change without remounting the scene.
 
-<!-- argui-example:counter -->
+<!-- nullui-example:counter -->
 
 React uses the same primitives and native host; its state setter uses the
 functional form:
 
 ```tsx react
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState } from 'react'
-import { Button } from '@argui/widgets/react'
+import { Button } from '@nullui/widgets/react'
 
 export function CounterExample() {
   const [count, setCount] = useState(0)

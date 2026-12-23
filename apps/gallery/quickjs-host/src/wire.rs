@@ -1,6 +1,6 @@
 //! Compact QuickJS transaction transport decoded before the native host queue.
 
-use argui_runtime::{WireHostId, WireOperation, WireValue};
+use nullui_runtime::{WireHostId, WireOperation, WireValue};
 use serde_json::Value;
 
 /// Decodes one compact QuickJS batch into native host wire operations.

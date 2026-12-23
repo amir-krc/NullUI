@@ -23,24 +23,24 @@ class ReleasePolicyTests(unittest.TestCase):
                 release.version_key(value)
 
     def test_partial_release_only_selects_missing_crates(self):
-        fetch = lambda name: [{'num': '0.2.0', 'yanked': False}] if name == 'argui-core' else []
-        self.assertEqual(release.pending_packages(['argui-core', 'argui'], '0.2.0', fetch), ['argui'])
+        fetch = lambda name: [{'num': '0.2.0', 'yanked': False}] if name == 'nullui-core' else []
+        self.assertEqual(release.pending_packages(['nullui-core', 'nullui'], '0.2.0', fetch), ['nullui'])
 
     def test_yanked_and_older_versions_stop_publication(self):
         for entry in [{'num': '0.2.0', 'yanked': True}, {'num': '0.3.0', 'yanked': False}]:
             with self.subTest(entry=entry), self.assertRaises(ValueError):
-                release.pending_packages(['argui'], '0.2.0', lambda _: [entry])
+                release.pending_packages(['nullui'], '0.2.0', lambda _: [entry])
 
     def test_registry_errors_fail_closed(self):
         for status in [403, 429, 500]:
             error = urllib.error.HTTPError('https://crates.io', status, 'unavailable', {}, None)
             with patch.object(release.urllib.request, 'urlopen', side_effect=error):
                 with self.assertRaises(urllib.error.HTTPError):
-                    release.registry_versions('argui')
+                    release.registry_versions('nullui')
             error.close()
         error = urllib.error.HTTPError('https://crates.io', 404, 'missing', {}, None)
         with patch.object(release.urllib.request, 'urlopen', side_effect=error):
-            self.assertEqual(release.registry_versions('argui'), [])
+            self.assertEqual(release.registry_versions('nullui'), [])
         error.close()
 
     def test_rate_limited_publish_waits_until_the_registry_retry_time(self):
@@ -54,7 +54,7 @@ class ReleasePolicyTests(unittest.TestCase):
         with patch.object(release.subprocess, 'run', side_effect=[limited, published]) as run, \
                 patch.object(release.time, 'time', return_value=90), \
                 patch.object(release.time, 'sleep') as sleep:
-            release.publish_package('argui-core')
+            release.publish_package('nullui-core')
         self.assertEqual(run.call_count, 2)
         sleep.assert_called_once_with(15)
 
@@ -63,20 +63,20 @@ class ReleasePolicyTests(unittest.TestCase):
         with patch.object(release.subprocess, 'run', return_value=failed), \
                 patch.object(release.time, 'sleep') as sleep:
             with self.assertRaises(subprocess.CalledProcessError):
-                release.publish_package('argui-core')
+                release.publish_package('nullui-core')
         sleep.assert_not_called()
 
     def test_foreign_crate_cannot_be_skipped_as_our_published_version(self):
-        for owner, accepted in [('ExtraBinoss', True), ('another-account', False)]:
+        for owner, accepted in [('kakaxvpn-ctrl', True), ('another-account', False)]:
             versions = [{'num': '0.1.1', 'yanked': False}]
             replies = [io.BytesIO(json.dumps({'versions': versions}).encode()),
                        io.BytesIO(json.dumps({'users': [{'login': owner}]}).encode())]
             with self.subTest(owner=owner), patch.object(release.urllib.request, 'urlopen', side_effect=replies):
                 if accepted:
-                    self.assertEqual(release.registry_versions('argui'), versions)
+                    self.assertEqual(release.registry_versions('nullui'), versions)
                 else:
                     with self.assertRaises(ValueError):
-                        release.registry_versions('argui')
+                        release.registry_versions('nullui')
 
     def make_history(self, root, version, message):
         def git(*args):
@@ -98,13 +98,13 @@ class ReleasePolicyTests(unittest.TestCase):
         for version, message, expected in [
             ('0.1.1', 'Normal change', False),
             ('0.1.0', '[PUBLISH] initial 0.1.0', True),
-            ('0.1.1', '[PUBLISH] Argui 0.1.1', True),
+            ('0.1.1', '[PUBLISH] NullUI 0.1.1', True),
         ]:
             with self.subTest(version=version, message=message), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 base, _ = self.make_history(root, version, message)
                 fetch = Mock(return_value=[])
-                with patch.object(release, 'ROOT', root), patch.object(release, 'workspace', return_value=(version, ['argui'])):
+                with patch.object(release, 'ROOT', root), patch.object(release, 'workspace', return_value=(version, ['nullui'])):
                     plan = release.release_plan(base, fetch)
                 self.assertEqual(plan['release'], expected)
                 self.assertEqual(fetch.call_count, int(expected))
@@ -116,7 +116,7 @@ class ReleasePolicyTests(unittest.TestCase):
                 base, git = self.make_history(root, version, '[PUBLISH] version')
                 if tagged:
                     git('tag', f'v{version}', base)
-                with patch.object(release, 'ROOT', root), patch.object(release, 'workspace', return_value=(version, ['argui'])):
+                with patch.object(release, 'ROOT', root), patch.object(release, 'workspace', return_value=(version, ['nullui'])):
                     with self.assertRaises(ValueError):
                         release.release_plan(base, lambda _: [])
 
@@ -124,7 +124,7 @@ class ReleasePolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.make_history(root, '0.1.1', '[PUBLISH] version')
-            with patch.object(release, 'ROOT', root), patch.object(release, 'workspace', return_value=('0.1.1', ['argui'])):
+            with patch.object(release, 'ROOT', root), patch.object(release, 'workspace', return_value=('0.1.1', ['nullui'])):
                 for base in ['0' * 40, 'HEAD~1', '--help']:
                     with self.subTest(base=base), self.assertRaises(ValueError):
                         release.release_plan(base, lambda _: [])
@@ -133,11 +133,11 @@ class ReleasePolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'Cargo.toml').write_text('[workspace.package]\nversion = "0.1.0"\n')
-            package = dict(id='argui', name='argui', version='0.1.0', publish=None,
-                           description='Argui', license='MIT', repository='repo', homepage='site', readme='README.md')
-            for dependency in [dict(name='argui', req='*'), dict(name='private-demo', req='^0.1.0')]:
-                metadata = {'workspace_members': ['argui'], 'packages': [package | {
-                    'dependencies': [dependency | {'path': '../argui', 'kind': None}]}]}
+            package = dict(id='nullui', name='nullui', version='0.1.0', publish=None,
+                           description='NullUI', license='MIT', repository='repo', homepage='site', readme='README.md')
+            for dependency in [dict(name='nullui', req='*'), dict(name='private-demo', req='^0.1.0')]:
+                metadata = {'workspace_members': ['nullui'], 'packages': [package | {
+                    'dependencies': [dependency | {'path': '../nullui', 'kind': None}]}]}
                 with patch.object(release, 'ROOT', root), patch.object(release, 'run', return_value=json.dumps(metadata)):
                     with self.assertRaises(ValueError):
                         release.workspace()
@@ -146,19 +146,19 @@ class ReleasePolicyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'Cargo.toml').write_text('[workspace.package]\nversion = "0.1.0"\n')
-            package = dict(version='0.1.0', publish=None, description='Argui', license='MIT',
+            package = dict(version='0.1.0', publish=None, description='NullUI', license='MIT',
                            repository='repo', homepage='site', readme='README.md')
             metadata = {
-                'workspace_members': ['argui-core', 'argui-i18n'],
+                'workspace_members': ['nullui-core', 'nullui-i18n'],
                 'packages': [
-                    package | {'id': 'argui-core', 'name': 'argui-core', 'dependencies': []},
+                    package | {'id': 'nullui-core', 'name': 'nullui-core', 'dependencies': []},
                     package | {
-                        'id': 'argui-i18n',
-                        'name': 'argui-i18n',
+                        'id': 'nullui-i18n',
+                        'name': 'nullui-i18n',
                         'dependencies': [{
-                            'name': 'argui-core',
+                            'name': 'nullui-core',
                             'req': '^0.1.0',
-                            'path': '../argui-core',
+                            'path': '../nullui-core',
                             'kind': 'dev',
                         }],
                     },
@@ -180,35 +180,35 @@ class ReleasePolicyTests(unittest.TestCase):
             }
 
         packages = [
-            package('argui-host', 'argui-render', 'argui-ui'),
-            package('argui-ui', 'argui-core'),
-            package('argui-media', 'argui-core'),
-            package('argui-render', 'argui-core'),
-            package('argui-core'),
+            package('nullui-host', 'nullui-render', 'nullui-ui'),
+            package('nullui-ui', 'nullui-core'),
+            package('nullui-media', 'nullui-core'),
+            package('nullui-render', 'nullui-core'),
+            package('nullui-core'),
         ]
         order = release.publication_order(packages)
-        self.assertLess(order.index('argui-core'), order.index('argui-render'))
-        self.assertLess(order.index('argui-core'), order.index('argui-ui'))
-        self.assertLess(order.index('argui-ui'), order.index('argui-host'))
-        self.assertLess(order.index('argui-render'), order.index('argui-host'))
+        self.assertLess(order.index('nullui-core'), order.index('nullui-render'))
+        self.assertLess(order.index('nullui-core'), order.index('nullui-ui'))
+        self.assertLess(order.index('nullui-ui'), order.index('nullui-host'))
+        self.assertLess(order.index('nullui-render'), order.index('nullui-host'))
 
     def test_publication_order_rejects_cycles_and_allows_dependents(self):
         dependency = lambda name: {'name': name, 'path': f'../{name}', 'kind': None}
         with self.assertRaises(ValueError):
             release.publication_order([
-                {'name': 'argui-a', 'dependencies': [dependency('argui-b')]},
-                {'name': 'argui-b', 'dependencies': [dependency('argui-a')]},
+                {'name': 'nullui-a', 'dependencies': [dependency('nullui-b')]},
+                {'name': 'nullui-b', 'dependencies': [dependency('nullui-a')]},
             ])
         self.assertEqual(
             release.publication_order([
-                {'name': 'argui-ui', 'dependencies': []},
-                {'name': 'argui-extension', 'dependencies': [dependency('argui-ui')]},
+                {'name': 'nullui-ui', 'dependencies': []},
+                {'name': 'nullui-extension', 'dependencies': [dependency('nullui-ui')]},
             ]),
-            ['argui-ui', 'argui-extension'],
+            ['nullui-ui', 'nullui-extension'],
         )
 
     def test_package_verifies_every_archive_in_publication_order(self):
-        names = ['argui-core', 'argui-render', 'argui']
+        names = ['nullui-core', 'nullui-render', 'nullui']
         targets = []
 
         def verify(current, actual_names, target):
@@ -229,14 +229,14 @@ class ReleasePolicyTests(unittest.TestCase):
         self.assertEqual(run.call_args.args, (
             'cargo', 'package', '--locked', '--all-features', '--allow-dirty',
             '--no-verify',
-            '--package', 'argui-core', '--package', 'argui-render', '--package', 'argui',
+            '--package', 'nullui-core', '--package', 'nullui-render', '--package', 'nullui',
         ))
         target = targets[0]
         self.assertFalse(target.exists())
         self.assertEqual(Path(run.call_args.kwargs['env']['CARGO_TARGET_DIR']), target)
 
     def test_archive_verification_fetches_before_the_offline_locked_check(self):
-        names = ['argui-core', 'argui']
+        names = ['nullui-core', 'nullui']
 
         class Archive:
             def __init__(self, name):
@@ -286,7 +286,7 @@ class ReleasePolicyTests(unittest.TestCase):
             run.assert_not_called()
 
     def test_failed_cargo_verification_never_publishes_or_announces(self):
-        plan = {'release': True, 'packages': ['argui'], 'version': '0.1.1'}
+        plan = {'release': True, 'packages': ['nullui'], 'version': '0.1.1'}
         with patch.dict(release.os.environ, {'CARGO_REGISTRY_TOKEN': 'test-only'}):
             with patch.object(release, 'run', side_effect=subprocess.CalledProcessError(1, 'cargo')) as run:
                 with self.assertRaises(subprocess.CalledProcessError):
@@ -297,11 +297,11 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_missing_registry_token_stops_before_cargo(self):
         with patch.dict(release.os.environ, {}, clear=True), patch.object(release, 'run') as run:
             with self.assertRaises(ValueError):
-                release.publish({'release': True, 'packages': ['argui']})
+                release.publish({'release': True, 'packages': ['nullui']})
             run.assert_not_called()
 
     def test_github_release_follows_successful_cargo_and_registry_verification(self):
-        plan = {'release': True, 'packages': ['argui'], 'all_packages': ['argui'],
+        plan = {'release': True, 'packages': ['nullui'], 'all_packages': ['nullui'],
                 'version': '0.1.1-beta.1', 'tag': 'v0.1.1-beta.1', 'sha': 'a' * 40}
         with patch.dict(release.os.environ, {'CARGO_REGISTRY_TOKEN': 'test-only'}), \
                 patch.object(release, 'run') as run, \
@@ -311,14 +311,14 @@ class ReleasePolicyTests(unittest.TestCase):
             release.publish(plan)
         calls = [call.args for call in run.call_args_list]
         self.assertIn('--dry-run', calls[0])
-        publish_package.assert_called_once_with('argui')
+        publish_package.assert_called_once_with('nullui')
         self.assertEqual(calls[1][0:4], ('gh', 'release', 'create', plan['tag']))
         self.assertIn(plan['sha'], calls[1])
         self.assertIn('--prerelease', calls[1])
 
     def test_cargo_publishes_one_crate_at_a_time_in_planned_order(self):
-        plan = {'release': True, 'packages': ['argui-core', 'argui-render', 'argui'],
-                'all_packages': ['argui-core', 'argui-render', 'argui'],
+        plan = {'release': True, 'packages': ['nullui-core', 'nullui-render', 'nullui'],
+                'all_packages': ['nullui-core', 'nullui-render', 'nullui'],
                 'version': '0.1.1', 'tag': 'v0.1.1', 'sha': 'a' * 40}
         with patch.dict(release.os.environ, {'CARGO_REGISTRY_TOKEN': 'test-only'}), \
                 patch.object(release, 'run') as run, \
@@ -333,7 +333,7 @@ class ReleasePolicyTests(unittest.TestCase):
         )
 
     def test_completed_release_does_not_upload_or_create_a_duplicate(self):
-        plan = {'release': True, 'packages': [], 'all_packages': ['argui'],
+        plan = {'release': True, 'packages': [], 'all_packages': ['nullui'],
                 'version': '0.1.1', 'tag': 'v0.1.1'}
         with patch.object(release, 'run') as run, \
                 patch.object(release, 'pending_packages', return_value=[]), \
@@ -344,19 +344,19 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_release_notes_name_the_runtime_and_cli_instead_of_removed_crates(self):
         notes = release.release_notes({
             'version': '0.4.0',
-            'all_packages': ['argui-core', 'argui-runtime', 'argui-cli'],
+            'all_packages': ['nullui-core', 'nullui-runtime', 'nullui-cli'],
         })
-        self.assertIn('argui-runtime = "0.4.0"', notes)
+        self.assertIn('nullui-runtime = "0.4.0"', notes)
         self.assertIn('scripts/install-cli.sh', notes)
-        self.assertIn('crates.io/crates/argui-cli/0.4.0', notes)
-        self.assertNotIn('argui = "0.4.0"', notes)
+        self.assertIn('crates.io/crates/nullui-cli/0.4.0', notes)
+        self.assertNotIn('nullui = "0.4.0"', notes)
 
     def test_bump_updates_internal_requirements_and_preserves_external_pins(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             manifest = root / 'Cargo.toml'
             manifest.write_text('[workspace.package]\nversion = "0.1.0"\n[workspace.dependencies]\n'
-                                'argui = { path = "crates/argui", version = "0.1.0" }\nexternal = "=0.1.0"\n')
+                                'nullui = { path = "crates/nullui", version = "0.1.0" }\nexternal = "=0.1.0"\n')
             with patch.object(release, 'ROOT', root), patch.object(release, 'workspace', return_value=('0.1.0', [])), patch.object(release, 'run') as run:
                 release.bump('0.1.1')
                 run.assert_called_once_with('cargo', 'update', '--workspace', '--offline')

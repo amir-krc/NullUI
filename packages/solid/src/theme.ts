@@ -1,5 +1,5 @@
 import { createComponent, createContext, createMemo, createSignal, onCleanup, useContext, type Accessor, type JSX } from 'solid-js'
-import { mergeThemeOverrides, type ThemeRuntime, type ThemeSnapshot, type ThemeValues } from '@argui/host'
+import { mergeThemeOverrides, type ThemeRuntime, type ThemeSnapshot, type ThemeValues } from '@nullui/host'
 
 interface ThemeContextValue {
   values: Accessor<Readonly<ThemeValues>>

@@ -17,13 +17,13 @@ const source = computed(() => `${config.app.baseURL}gallery/${props.adapter}/ind
 
 watch(() => props.adapter, () => { clearTimeout(startupTimer); clearInterval(canvasCheck); frameComponent.value = props.component ?? 'button'; status.value = canRender.value ? 'loading' : 'error' })
 watch(() => props.component, component => {
-  if (component && !props.example && import.meta.client) frame.value?.contentWindow?.postMessage({ type: 'argui:navigate', component }, window.location.origin)
+  if (component && !props.example && import.meta.client) frame.value?.contentWindow?.postMessage({ type: 'nullui:navigate', component }, window.location.origin)
 })
 
 function receive(event: MessageEvent) {
   if (event.origin !== window.location.origin || event.source !== frame.value?.contentWindow) return
-  if (event.data?.type === 'argui:mounted') { clearTimeout(startupTimer); clearInterval(canvasCheck); status.value = 'ready' }
-  if (event.data?.type === 'argui:error') {
+  if (event.data?.type === 'nullui:mounted') { clearTimeout(startupTimer); clearInterval(canvasCheck); status.value = 'ready' }
+  if (event.data?.type === 'nullui:error') {
     clearTimeout(startupTimer)
     clearInterval(canvasCheck)
     status.value = 'error'
@@ -46,12 +46,12 @@ function frameLoaded() {
   clearTimeout(startupTimer)
   clearInterval(canvasCheck)
   canvasCheck = setInterval(() => {
-    const root = frame.value?.contentDocument?.getElementById('argui-root')
+    const root = frame.value?.contentDocument?.getElementById('nullui-root')
     if (root?.querySelector('canvas')) {
       clearTimeout(startupTimer)
       clearInterval(canvasCheck)
       status.value = 'ready'
-    } else if (root?.textContent?.startsWith('Argui could not')) {
+    } else if (root?.textContent?.startsWith('NullUI could not')) {
       clearTimeout(startupTimer)
       clearInterval(canvasCheck)
       status.value = 'error'
@@ -71,7 +71,7 @@ onMounted(() => {
   window.addEventListener('message', receive)
   if (!('gpu' in navigator) || !navigator.gpu) {
     status.value = 'error'
-    message.value = 'This browser does not expose WebGPU, which the Argui Rust renderer needs.'
+    message.value = 'This browser does not expose WebGPU, which the NullUI Rust renderer needs.'
     return
   }
   canRender.value = true
@@ -83,11 +83,11 @@ onUnmounted(() => { clearTimeout(startupTimer); clearInterval(canvasCheck); fram
   <div class="gallery-window">
     <div class="gallery-window-bar">
       <div class="window-dots" aria-hidden="true"><i /><i /><i /></div>
-      <span>Argui gallery <span class="window-separator">/</span> {{ adapter === 'solid' ? 'Solid' : 'React' }}</span>
+      <span>NullUI gallery <span class="window-separator">/</span> {{ adapter === 'solid' ? 'Solid' : 'React' }}</span>
       <span class="window-live"><span class="live-dot" /> Live WASM</span>
     </div>
     <div class="gallery-viewport">
-      <iframe v-if="canRender" :key="adapter" ref="frame" :src="source" :loading="lazy ? 'lazy' : 'eager'" :title="`Argui ${adapter} ${example ?? 'component gallery'}`" @load="frameLoaded" />
+      <iframe v-if="canRender" :key="adapter" ref="frame" :src="source" :loading="lazy ? 'lazy' : 'eager'" :title="`NullUI ${adapter} ${example ?? 'component gallery'}`" @load="frameLoaded" />
       <div v-if="status === 'loading'" class="gallery-loading" role="status"><span class="spinner" /> Starting the Rust renderer…</div>
       <div v-else-if="status === 'error'" class="gallery-failure" role="alert">
         <strong>Gallery unavailable in this browser</strong>

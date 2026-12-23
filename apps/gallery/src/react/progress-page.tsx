@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { Button, Progress, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { Button, Progress, type WidgetTheme } from '@nullui/widgets/react'
 
 /** Demonstrates bounded progress and a user-driven update. */
 export function ProgressPage(): ReactElement {

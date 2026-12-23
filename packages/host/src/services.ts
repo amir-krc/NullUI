@@ -81,7 +81,7 @@ export interface NativeMonitorInfo {
   primary: boolean
 }
 
-/** Window input policy; exclusion coordinates use Argui UI logical units. */
+/** Window input policy; exclusion coordinates use NullUI UI logical units. */
 export type WindowInputRegion =
   | { mode: 'full' | 'passThrough' }
   | { mode: 'exclude'; rect: { x: number; y: number; width: number; height: number } }
@@ -159,7 +159,7 @@ export class ApplicationServices {
     return this.call('files', 'save', options, signal)
   }
 
-  /** Replaces custom tray menu entries; Argui retains Show and Quit commands. */
+  /** Replaces custom tray menu entries; NullUI retains Show and Quit commands. */
   setMenu(items: readonly ApplicationMenuItem[], signal?: AbortSignal): Promise<void> {
     return this.call('menus', 'set', { items }, signal)
   }

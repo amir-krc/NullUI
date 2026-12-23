@@ -1,13 +1,13 @@
 {
-  "name": "@argui/gallery",
+  "name": "@nullui/gallery",
   "version": "0.4.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@argui/host": "workspace:*",
-    "@argui/react": "workspace:*",
-    "@argui/solid": "workspace:*",
-    "@argui/widgets": "workspace:*",
+    "@nullui/host": "workspace:*",
+    "@nullui/react": "workspace:*",
+    "@nullui/solid": "workspace:*",
+    "@nullui/widgets": "workspace:*",
     "react": "19.2.0",
     "solid-js": "1.9.15"
   },

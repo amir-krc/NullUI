@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { Slider, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { Slider, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Demonstrates pointer, keyboard, and step-aware slider input. */
 export function SliderPage() {

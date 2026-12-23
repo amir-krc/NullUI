@@ -4,16 +4,16 @@
 Use one stable reverse-DNS identifier in runtime and packaging metadata:
 
 ```rust
-use argui_platform::{
+use nullui_platform::{
     ApplicationConfig, ApplicationId, ApplicationIdentity, IconSet, WindowConfig,
 };
 
 /// Builds an example configuration using this repository's gallery ID.
 /// Returns an error if the application ID is invalid.
-pub fn example_config() -> Result<ApplicationConfig, argui_platform::ApplicationIdError> {
+pub fn example_config() -> Result<ApplicationConfig, nullui_platform::ApplicationIdError> {
     let identity = ApplicationIdentity::new(
-        ApplicationId::new("dev.argui.gallery")?,
-        "Argui Gallery",
+        ApplicationId::new("dev.nullui.gallery")?,
+        "NullUI Gallery",
         IconSet::new(),
     );
     Ok(ApplicationConfig::new(identity, WindowConfig::default()))
@@ -40,7 +40,7 @@ guarantee that the first frame has already presented.
 page focus and scroll while loading. A click or touch still focuses it.
 
 ```rust
-use argui_platform::WindowConfig;
+use nullui_platform::WindowConfig;
 
 /// Creates a window that accepts keyboard focus immediately on Web.
 /// Returns the configured window.
@@ -72,7 +72,7 @@ Disable the runtime-owned shortcuts and pinch gesture when an application needs
 to reserve them for a product-specific canvas:
 
 ```rust
-use argui_platform::{ApplicationConfig, UiZoomConfig};
+use nullui_platform::{ApplicationConfig, UiZoomConfig};
 
 /// Turns off runtime-owned zoom gestures for the given application.
 /// Returns the updated configuration.
@@ -86,7 +86,7 @@ unchanged.
 
 ## Packaging identity
 
-Argui does not package applications. Keep the installed bundle ID, desktop
+NullUI does not package applications. Keep the installed bundle ID, desktop
 entry, and icons aligned with `ApplicationIdentity`. If a Linux packager derives
 the desktop-file name from the executable instead of the reverse-DNS ID, use
 `ApplicationIdentity::with_linux_application_id` with that actual filename,
@@ -95,8 +95,8 @@ without the `.desktop` suffix.
 ## Tray
 
 ```toml
-argui-platform = { version = "0.4.0", features = ["tray"] }
-argui-runtime = { version = "0.4.0", features = ["tray"] }
+nullui-platform = { version = "0.4.0", features = ["tray"] }
+nullui-runtime = { version = "0.4.0", features = ["tray"] }
 ```
 
 Windows and macOS use their notification area; Linux uses the
@@ -109,18 +109,18 @@ focus, toggle, or close a `WindowKey`; custom items arrive through
 
 ## Global shortcuts
 
-Enable `global-shortcuts` on `argui-runtime`; it forwards the feature to
-`argui-platform`. Declare both crates directly. A shortcut has an
+Enable `global-shortcuts` on `nullui-runtime`; it forwards the feature to
+`nullui-platform`. Declare both crates directly. A shortcut has an
 application-defined ID and a portable accelerator. Modifiers must precede one
 physical key:
 
 ```toml
-argui-platform = { version = "0.4.0", features = ["global-shortcuts"] }
-argui-runtime = { version = "0.4.0", features = ["global-shortcuts"] }
+nullui-platform = { version = "0.4.0", features = ["global-shortcuts"] }
+nullui-runtime = { version = "0.4.0", features = ["global-shortcuts"] }
 ```
 
 ```rust
-use argui_platform::{ApplicationConfig, GlobalShortcut};
+use nullui_platform::{ApplicationConfig, GlobalShortcut};
 
 /// Adds the search launcher shortcut to an application.
 /// Returns the updated configuration.
@@ -138,13 +138,13 @@ all application windows are hidden. Returning `AppCommand::FocusWindow` shows,
 restores, and focuses the target window. Combine this with
 `CloseBehavior::Hide` and a tray `Quit` action for a launcher-style app.
 
-Winit cannot directly unmap a Wayland toplevel. On that backend Argui implements
+Winit cannot directly unmap a Wayland toplevel. On that backend NullUI implements
 `HideWindow` by minimizing the surface immediately; a compositor-authorized
 activation token restores it when `FocusWindow` follows a portal shortcut.
 
 Native registration supports Windows, macOS, Linux X11, and Linux Wayland.
 Wayland uses the XDG Global Shortcuts portal: the desktop presents a one-time
-approval/configuration dialog, and Argui consumes its activation token when a
+approval/configuration dialog, and NullUI consumes its activation token when a
 shortcut returns `AppCommand::FocusWindow`. Host applications must install a
 `.desktop` file whose basename matches
 `ApplicationIdentity::linux_application_id()`; packaged applications normally

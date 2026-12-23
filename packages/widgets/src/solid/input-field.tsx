@@ -1,6 +1,6 @@
 import { createSignal, createUniqueId } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
 import { Button } from './button'
 import { InputEditController, submittedText } from '../shared/input-edit'
 import type { WidgetTheme } from '../shared/theme'
@@ -12,7 +12,7 @@ export type InputFieldProps = InputFieldOptions & { leading?: JSX.Element; trail
 
 /** Renders a controlled or autonomous native text editor with a visible label. */
 export function InputField(props: InputFieldProps): JSX.Element {
-  const generatedId = `argui-input-${createUniqueId()}`
+  const generatedId = `nullui-input-${createUniqueId()}`
   const id = props.id ?? generatedId
   const theme = useTheme<WidgetTheme>()
   const initialValue = props.defaultValue ?? ''

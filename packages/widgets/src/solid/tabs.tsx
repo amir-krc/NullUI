@@ -1,6 +1,6 @@
 import { createSignal, createUniqueId, For, Show } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
 import type { WidgetTheme } from '../shared/theme'
 import { nextEnabledTab, type TabItem, type TabsOptions } from '../shared/new-controls'
 import { keyName } from '../shared/types'
@@ -10,7 +10,7 @@ export type TabsProps = TabsOptions<JSX.Element>
 
 /** Renders accessible tabs with pointer and keyboard selection. */
 export function Tabs(props: TabsProps): JSX.Element {
-  const id = props.id ?? `argui-tabs-${createUniqueId()}`
+  const id = props.id ?? `nullui-tabs-${createUniqueId()}`
   const theme = useTheme<WidgetTheme>()
   const [localValue, setLocalValue] = createSignal(props.items.find(
     (item) => item.value === props.defaultValue && !item.disabled,

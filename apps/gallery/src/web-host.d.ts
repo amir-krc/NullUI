@@ -1,9 +1,9 @@
-declare module '@argui/web-host/argui_app_web.js' {
-  import type { NativeBridge, ThemeBridge } from '@argui/host'
+declare module '@nullui/web-host/nullui_app_web.js' {
+  import type { NativeBridge, ThemeBridge } from '@nullui/host'
 
   export default function init(): Promise<unknown>
 
-  export class ArguiWebHost {
+  export class NullUIWebHost {
     constructor(parentId: string, assets: unknown[])
     contract: NativeBridge['contract']
     commit: NativeBridge['commit']

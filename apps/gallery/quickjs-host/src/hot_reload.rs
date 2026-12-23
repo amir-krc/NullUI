@@ -13,7 +13,7 @@ use std::{
     time::SystemTime,
 };
 
-use argui_runtime::{NativeHostControl, WireHostId, WireOperation};
+use nullui_runtime::{NativeHostControl, WireHostId, WireOperation};
 
 use crate::{
     QuickJsGallery, decode_wire_operations,
@@ -185,14 +185,14 @@ fn remap(operation: &mut WireOperation, generation: u32) {
     }
 }
 
-/// Returns the `ARGUI_GALLERY_BUNDLE` file path for development builds.
+/// Returns the `NULLUI_GALLERY_BUNDLE` file path for development builds.
 /// Release builds always return `None` and keep the embedded source.
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 pub(crate) fn dev_bundle_path() -> Option<PathBuf> {
     if !cfg!(debug_assertions) {
         return None;
     }
-    std::env::var_os("ARGUI_GALLERY_BUNDLE").map(PathBuf::from)
+    std::env::var_os("NULLUI_GALLERY_BUNDLE").map(PathBuf::from)
 }
 
 /// Native channels and counters needed to swap a JavaScript session.
@@ -338,7 +338,7 @@ pub(crate) fn reload_gallery(
     dispatch.borrow_mut().disable();
     services.cancel_session(dispatch.borrow().generation);
     if let Err(error) = gallery.dispose() {
-        eprintln!("argui-hot-reload: old disposer: {error}");
+        eprintln!("nullui-hot-reload: old disposer: {error}");
     }
     if profile_enabled.swap(false, Ordering::Relaxed) {
         let _ = control_request(
@@ -352,7 +352,7 @@ pub(crate) fn reload_gallery(
     for request in std::mem::take(&mut *staged_requests.borrow_mut()) {
         let error = services.submit(generation, &request, service_sender.clone());
         if let Err(error) = error {
-            eprintln!("argui-hot-reload: staged service request: {error}");
+            eprintln!("nullui-hot-reload: staged service request: {error}");
         }
     }
     *control_sender.borrow_mut() = Some(sender.clone());
@@ -361,7 +361,7 @@ pub(crate) fn reload_gallery(
     for control in later_controls {
         let error = control_request(&control, sender, profile_enabled);
         if !error.is_empty() {
-            eprintln!("argui-hot-reload: staged renderer control: {error}");
+            eprintln!("nullui-hot-reload: staged renderer control: {error}");
         }
     }
     Ok(())

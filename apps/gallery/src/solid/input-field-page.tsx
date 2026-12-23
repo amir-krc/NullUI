@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { InputField, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { InputField, type WidgetTheme } from '@nullui/widgets/solid'
 import { mediaAssets } from '../../assets.generated'
 
 /** Shows the controlled value and the search/password input modes. */

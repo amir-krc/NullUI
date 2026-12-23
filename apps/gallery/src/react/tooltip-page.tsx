@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
-import { useTheme } from '@argui/react'
-import { Tooltip, type WidgetTheme } from '@argui/widgets/react'
+/** @jsxImportSource @nullui/react */
+import { useTheme } from '@nullui/react'
+import { Tooltip, type WidgetTheme } from '@nullui/widgets/react'
 
 /** Demonstrates tooltip surfaces and desktop-only outside-window placement. */
 export function TooltipPage(props: { desktop: boolean }) {

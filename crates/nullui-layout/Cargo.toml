@@ -1,0 +1,28 @@
+[package]
+name = "nullui-layout"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Flexbox and grid layout integration for NullUI"
+
+[features]
+metrics = ["nullui-core/metrics", "dep:web-time"]
+
+[dependencies]
+nullui-core.workspace = true
+nullui-paint.workspace = true
+nullui-text.workspace = true
+nullui-ui.workspace = true
+taffy.workspace = true
+web-time = { workspace = true, optional = true }
+
+[dev-dependencies]
+nullui-animation = { path = "../nullui-animation" }
+web-time.workspace = true
+
+[lints]
+workspace = true

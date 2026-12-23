@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
-import { useTheme } from '@argui/react'
+import { useTheme } from '@nullui/react'
 import type { WidgetTheme } from '../shared/theme'
 import type { TooltipOptions } from '../shared/types'
 
@@ -9,7 +9,7 @@ export type TooltipProps = TooltipOptions & { children: ReactNode }
 
 /** Shows short information beside a hovered or focused trigger. */
 export function Tooltip(props: TooltipProps): ReactElement {
-  const generatedId = `argui-tooltip-${useId().replaceAll(':', '')}`
+  const generatedId = `nullui-tooltip-${useId().replaceAll(':', '')}`
   const [id] = useState(() => props.id ?? generatedId)
   const popupId = `${id}-popup`
   const theme = useTheme<WidgetTheme>()

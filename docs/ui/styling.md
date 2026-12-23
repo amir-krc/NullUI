@@ -1,6 +1,6 @@
 # Styling and responsive rules
 
-Argui uses typed values, not a CSS cascade. TSX properties are validated by
+NullUI uses typed values, not a CSS cascade. TSX properties are validated by
 the generated native schema; Rust `Element` builders and `StylePatch` use the
 same engine. Paint, layout, and interaction geometry are separate choices.
 
@@ -51,8 +51,8 @@ test the element's visual state, a named state scope, a container query, or an
 for the same typed property and leave unrelated properties alone.
 
 ```rust
-use argui_animation::{Duration, Transition, Tween};
-use argui_ui::{
+use nullui_animation::{Duration, Transition, Tween};
+use nullui_ui::{
     Color, Element, Interaction, StylePatch, StyleTransition,
     VisualState, property,
 };

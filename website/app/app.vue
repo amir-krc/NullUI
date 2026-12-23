@@ -13,7 +13,7 @@ onUnmounted(() => {
   window.removeEventListener('focus', refreshStars)
   clearInterval(starsTimer)
 })
-useHead({ titleTemplate: title => title ? `${title} · Argui` : 'Argui — Native interfaces, one Rust engine' })
+useHead({ titleTemplate: title => title ? `${title} · NullUI` : 'NullUI — Native interfaces, one Rust engine' })
 </script>
 
 <template>

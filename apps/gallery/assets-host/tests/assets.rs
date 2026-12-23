@@ -1,4 +1,4 @@
-use argui_gallery_assets::{AssetInput, AssetKind, decode_assets, load};
+use nullui_gallery_assets::{AssetInput, AssetKind, decode_assets, load};
 
 #[test]
 fn embedded_assets_decode_for_native_image_and_svg_primitives() {

@@ -16,7 +16,7 @@ bun packages/solid/scripts/generate-jsx.mjs --check
 bun packages/react/scripts/generate-jsx.mjs --check
 node ./scripts/sync-cli-sdk.mjs --check
 node ./scripts/generate-component-registry.mjs --check
-cmp crates/argui-cli/assets/hosts/native/src/delivery.rs crates/argui-cli/assets/hosts/web/src/delivery.rs
+cmp crates/nullui-cli/assets/hosts/native/src/delivery.rs crates/nullui-cli/assets/hosts/web/src/delivery.rs
 echo "quality: formatting"
 cargo fmt --all -- --check
 echo "quality: native clippy"
@@ -24,4 +24,4 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 echo "quality: wasm check"
 cargo check --workspace --all-targets --target wasm32-unknown-unknown
 echo "quality: model API compilation contracts"
-cargo test -p argui-runtime --all-features --doc model::model_context::ModelContext
+cargo test -p nullui-runtime --all-features --doc model::model_context::ModelContext

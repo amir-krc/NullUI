@@ -49,7 +49,7 @@ impl JsCounts {
         let batches = self.batches.load(Ordering::Relaxed);
         let operations = self.operations.load(Ordering::Relaxed);
         eprintln!(
-            "argui-comparison js_batches_after_startup={} js_operations_after_startup={} js_deliveries={} js_ticks={} js_work_ms={:.3} elapsed_ms={:.3}",
+            "nullui-comparison js_batches_after_startup={} js_operations_after_startup={} js_deliveries={} js_ticks={} js_work_ms={:.3} elapsed_ms={:.3}",
             batches.saturating_sub(self.startup_batches),
             operations.saturating_sub(self.startup_operations),
             deliveries,

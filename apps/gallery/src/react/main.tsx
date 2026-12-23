@@ -1,10 +1,10 @@
-/** @jsxImportSource @argui/react */
-import { ApplicationServices, createThemeRuntime, NativeHost, type NativeBridge } from '@argui/host'
-import { createRoot, ThemeProvider } from '@argui/react'
-import { widgetThemeDefinition, type WidgetTheme } from '@argui/widgets/react'
+/** @jsxImportSource @nullui/react */
+import { ApplicationServices, createThemeRuntime, NativeHost, type NativeBridge } from '@nullui/host'
+import { createRoot, ThemeProvider } from '@nullui/react'
+import { widgetThemeDefinition, type WidgetTheme } from '@nullui/widgets/react'
 import { Gallery } from './gallery'
 
-/** Mounts the React gallery into a native or browser Argui host. */
+/** Mounts the React gallery into a native or browser NullUI host. */
 export function mountGallery(bridge: NativeBridge, expectedAbiHash: string, browser = false): () => void {
   const host = new NativeHost(bridge, expectedAbiHash)
   const runtime = createThemeRuntime<WidgetTheme>(bridge, widgetThemeDefinition)

@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { Checkbox, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { Checkbox, type WidgetTheme } from '@nullui/widgets/solid'
 import { mediaAssets } from '../../assets.generated'
 
 /** Demonstrates local, controlled, and disabled checkboxes. */

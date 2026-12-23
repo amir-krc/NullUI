@@ -1,4 +1,4 @@
-import type { NativeHandle, NativeHost, NativeNode } from '@argui/host'
+import type { NativeHandle, NativeHost, NativeNode } from '@nullui/host'
 
 /** A React work node, which is kept separate from the visible Rust tree. */
 export interface WorkNode {

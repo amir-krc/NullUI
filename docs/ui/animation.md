@@ -1,6 +1,6 @@
 # Animation
 
-Argui advances typed motions on one runtime frame clock on native platforms
+NullUI advances typed motions on one runtime frame clock on native platforms
 and WebAssembly. A settled motion does not keep requesting frames. A layout
 property such as width triggers layout, a background color triggers paint,
 and a transform or group opacity can use the retained compositor. The first
@@ -55,14 +55,14 @@ for transform, steps, opacity, color, and width loops.
 
 ## Rust: typed property motion
 
-`argui-animation::Motion<T>` retains the presented value and target.
-`Element::bind` connects it to a typed `argui-ui::property` selector. Keep the
+`nullui-animation::Motion<T>` retains the presented value and target.
+`Element::bind` connects it to a typed `nullui-ui::property` selector. Keep the
 motion alive across UI rebuilds if the same element should continue its
 animation.
 
 ```rust
-use argui_animation::{Duration, Motion, Tween};
-use argui_ui::{Element, property};
+use nullui_animation::{Duration, Motion, Tween};
+use nullui_ui::{Element, property};
 
 let opacity = Motion::new(1.0_f32);
 let panel = Element::container([Element::text("Fading panel")])
@@ -105,9 +105,9 @@ Explicit width, gap, and other layout property motions are supported;
 insertion, removal, and reordering do not automatically create captured
 before/after geometry transitions.
 
-`argui-animation` owns timing and interpolation, `argui-ui` resolves bound
+`nullui-animation` owns timing and interpolation, `nullui-ui` resolves bound
 values on stable nodes, and the runtime schedules frames. The renderer does
-not own timeline state. The [animation tests](../../crates/argui-ui/tests/tree/animation.rs)
+not own timeline state. The [animation tests](../../crates/nullui-ui/tests/tree/animation.rs)
 cover compositor, stepped, reduced-motion, and hidden-page scheduling.
 Transitions for conditional Rust styles are described in
 [styling](styling.md#rust-conditional-styles).

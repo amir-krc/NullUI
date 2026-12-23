@@ -1,5 +1,5 @@
-import { createSignal } from '@argui/solid'
-import { Button } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { Button } from '@nullui/widgets/solid'
 
 type MetricCardProps = { id: string; label: string; value: string; accent: string }
 

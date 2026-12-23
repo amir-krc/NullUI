@@ -24,8 +24,8 @@ class CliReleaseTests(unittest.TestCase):
         version = cli_release.current_version()
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            binary = root / 'argui'
-            binary.write_bytes(b'Argui CLI test binary')
+            binary = root / 'nullui'
+            binary.write_bytes(b'NullUI CLI test binary')
             for target in ('x86_64-unknown-linux-gnu', 'x86_64-pc-windows-msvc'):
                 archive, checksum = cli_release.make_archive(
                     f'v{version}', target, binary, root / 'out')
@@ -33,12 +33,12 @@ class CliReleaseTests(unittest.TestCase):
                 self.assertEqual(expected, hashlib.sha256(archive.read_bytes()).hexdigest())
                 if archive.suffix == '.zip':
                     with zipfile.ZipFile(archive) as package:
-                        self.assertEqual(package.namelist(), ['argui.exe'])
-                        self.assertEqual(package.read('argui.exe'), binary.read_bytes())
+                        self.assertEqual(package.namelist(), ['nullui.exe'])
+                        self.assertEqual(package.read('nullui.exe'), binary.read_bytes())
                 else:
                     with tarfile.open(archive, 'r:gz') as package:
-                        self.assertEqual(package.getnames(), ['argui'])
-                        self.assertEqual(package.extractfile('argui').read(), binary.read_bytes())
+                        self.assertEqual(package.getnames(), ['nullui'])
+                        self.assertEqual(package.extractfile('nullui').read(), binary.read_bytes())
 
     def test_verify_release_rejects_existing_cli_asset(self):
         version = cli_release.current_version()

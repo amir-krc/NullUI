@@ -6,7 +6,7 @@ import { generateJSX } from '../../host/scripts/jsx-types.mjs'
 const root = resolve(import.meta.dirname, '../../..')
 console.log('[jsx] Exporting the native schema with Cargo (offline, all features); the first compile can take a while…')
 const contract = JSON.parse(execFileSync('cargo', [
-  'run', '--offline', '--all-features', '-p', 'argui-schema', '--example', 'export_contract',
+  'run', '--offline', '--all-features', '-p', 'nullui-schema', '--example', 'export_contract',
 ], { cwd: root, encoding: 'utf8', stdio: ['inherit', 'pipe', 'inherit'] }))
 const outputs = [
   ['packages/host/src/contract.generated.json', JSON.stringify(contract, null, 2) + '\n'],

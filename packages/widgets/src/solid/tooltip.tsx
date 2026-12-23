@@ -1,6 +1,6 @@
 import { createSignal, createUniqueId } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
 import type { WidgetTheme } from '../shared/theme'
 import type { TooltipOptions } from '../shared/types'
 
@@ -9,7 +9,7 @@ export type TooltipProps = TooltipOptions & { children: JSX.Element }
 
 /** Shows short information beside a hovered or focused trigger. */
 export function Tooltip(props: TooltipProps): JSX.Element {
-  const id = props.id ?? `argui-tooltip-${createUniqueId()}`
+  const id = props.id ?? `nullui-tooltip-${createUniqueId()}`
   const popupId = `${id}-popup`
   const theme = useTheme<WidgetTheme>()
   const [open, setOpen] = createSignal(false)

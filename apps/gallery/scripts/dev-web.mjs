@@ -57,7 +57,7 @@ console.log(`${prefix} Starting the Web gallery.`)
 await run('Generating gallery assets', 'bun', ['apps/gallery/scripts/generate-assets.mjs'])
 await buildWebHost()
 
-process.env.ARGUI_GALLERY_ENTRY = `web-${adapter}`
+process.env.NULLUI_GALLERY_ENTRY = `web-${adapter}`
 console.log(`${prefix} Starting the Vite development server…`)
 const server = await createServer({
   configFile: resolve(root, 'apps/gallery/vite.config.ts'),
@@ -71,7 +71,7 @@ ${prefix} Rust edits rebuild WebAssembly; TSX edits reload through Vite. Press C
 
 const watchedRust = [resolve(root, 'Cargo.toml'), resolve(root, 'Cargo.lock'),
   resolve(host, 'Cargo.toml'), resolve(host, 'Cargo.lock'), resolve(host, 'src'),
-  resolve(root, 'crates/argui-cli/assets/hosts/web/src')]
+  resolve(root, 'crates/nullui-cli/assets/hosts/web/src')]
 for (const crate of await readdir(resolve(root, 'crates'), { withFileTypes: true })) {
   if (!crate.isDirectory()) continue
   watchedRust.push(resolve(root, 'crates', crate.name, 'src'))
@@ -91,8 +91,8 @@ async function rebuild() {
       console.log(`${prefix} Rust source changed; rebuilding WebAssembly…`)
       try {
         await buildWebHost()
-        server.moduleGraph.onFileChange(resolve(packageSource, 'argui_app_web.js'))
-        server.moduleGraph.onFileChange(resolve(packageSource, 'argui_app_web_bg.wasm'))
+        server.moduleGraph.onFileChange(resolve(packageSource, 'nullui_app_web.js'))
+        server.moduleGraph.onFileChange(resolve(packageSource, 'nullui_app_web_bg.wasm'))
         server.moduleGraph.invalidateAll()
         server.ws.send({ type: 'full-reload' })
         console.log(`${prefix} WebAssembly rebuilt; connected browsers reloaded.`)

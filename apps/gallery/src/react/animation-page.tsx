@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { Button, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { Button, type WidgetTheme } from '@nullui/widgets/react'
 
 /** Demonstrates native loops with explanatory labels inside the moving surfaces. */
 export function AnimationPage(): ReactElement {

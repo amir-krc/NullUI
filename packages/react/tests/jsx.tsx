@@ -1,5 +1,5 @@
-/** @jsxImportSource @argui/react */
-import type { JSX } from '@argui/react/jsx-runtime'
+/** @jsxImportSource @nullui/react */
+import type { JSX } from '@nullui/react/jsx-runtime'
 
 /** Compile-time fixture proving the native schema drives React JSX properties. */
 export const fixture: JSX.Element = <column gap={12}><text>Hello</text></column>

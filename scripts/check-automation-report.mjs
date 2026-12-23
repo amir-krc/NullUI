@@ -7,7 +7,7 @@ const report = JSON.parse(readFileSync(join(dir, 'report.json'), 'utf8'))
 if (!report.ok) throw new Error(`Automation failed: ${report.error}`)
 if (!report.steps?.every(step => step.ok)) throw new Error('A test step failed')
 if (!report.artifacts?.includes('counter.png')) throw new Error('Counter capture is missing from the report')
-if (!report.frameSummary?.count || !report.frames?.length) throw new Error('Argui frame samples are missing')
+if (!report.frameSummary?.count || !report.frames?.length) throw new Error('NullUI frame samples are missing')
 if (!report.metrics?.events?.length || !report.metrics?.phases?.['layout.compute']) {
   throw new Error('Nested engine timing metrics are missing')
 }

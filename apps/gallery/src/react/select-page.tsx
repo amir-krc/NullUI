@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { Select, type SelectOption, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { Select, type SelectOption, type WidgetTheme } from '@nullui/widgets/react'
 import { mediaAssets } from '../../assets.generated'
 
 const languages: SelectOption[] = [

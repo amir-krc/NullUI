@@ -1,6 +1,6 @@
 //! Synchronous QuickJS access to the renderer-independent Rust localizer.
 
-use argui_i18n::{Catalog, FluentArgs, LanguageIdentifier, Localizer};
+use nullui_i18n::{Catalog, FluentArgs, LanguageIdentifier, Localizer};
 use serde_json::{Value, json};
 
 /// One JavaScript session's loaded catalogs and selected locale.

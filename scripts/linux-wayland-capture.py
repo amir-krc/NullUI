@@ -31,12 +31,12 @@ args = parser.parse_args()
 assert args.command, "Pass the application command after --"
 command = args.command[1:] if args.command[0] == "--" else args.command
 assert command
-assert os.environ.get("ARGUI_HIDDEN_DISPLAY") == "1"
+assert os.environ.get("NULLUI_HIDDEN_DISPLAY") == "1"
 runtime = Path(os.environ["XDG_RUNTIME_DIR"])
-assert runtime.name.startswith("argui-display.") and runtime.stat().st_mode & 0o777 == 0o700
-assert os.environ.get("WAYLAND_DISPLAY") == "argui-test"
+assert runtime.name.startswith("nullui-display.") and runtime.stat().st_mode & 0o777 == 0o700
+assert os.environ.get("WAYLAND_DISPLAY") == "nullui-test"
 assert not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_SOCKET")
-assert (runtime / "argui-test").is_socket()
+assert (runtime / "nullui-test").is_socket()
 
 # The capture server and policy manager own no hardware monitors, audio or Bluetooth.
 # Their socket, configuration and persistent state are confined to this private directory.

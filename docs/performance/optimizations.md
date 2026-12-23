@@ -1,6 +1,6 @@
 # Performance
 
-Argui's performance contract is structural:
+NullUI's performance contract is structural:
 
 - retained UI, layout, text, and paint data survive between frames;
 - clean subtrees reuse their cached element descriptions;
@@ -15,7 +15,7 @@ investigated.
 
 ## Animate presentation properties first
 
-Transforms and layer opacity are presentation properties: Argui keeps their
+Transforms and layer opacity are presentation properties: NullUI keeps their
 layout geometry stable, patches hit-testing and semantic geometry, reuses the
 prepared GPU primitives and text, then damages only the old and new visual
 bounds. This is the cheapest path for movement, scaling, rotation, and fades.
@@ -36,7 +36,7 @@ rebuilds and diffs that component and its dependent parents, even if damage
 rendering later repaints only a few pixels.
 
 For a purely visual loop, bind a typed `Motion` directly to `Transform`,
-`LayerOpacity`, or another retained property. Argui samples the track inside the
+`LayerOpacity`, or another retained property. NullUI samples the track inside the
 UI tree without rebuilding the model. Transform and layer-opacity bindings use
 the compositor path; `LayerOpacity` automatically promotes plain content and
 does not require an explicit effect layer. This is suitable for spinners and
@@ -51,7 +51,7 @@ more expensive.
 ## Frame-coalesce continuous input
 
 Use `GestureDelivery::FrameCoalesced` when a gesture update invalidates a view,
-changes layout, shapes text, or records new paint. It is Argui's portable
+changes layout, shapes text, or records new paint. It is NullUI's portable
 equivalent of scheduling visual input work with `requestAnimationFrame`: the
 runtime keeps the newest state for each gesture stream and delivers at most one
 `Changed` event on each available display frame.

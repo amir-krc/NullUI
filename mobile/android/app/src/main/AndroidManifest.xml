@@ -11,7 +11,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="${galleryLabel}"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:theme="@style/ArguiTheme">
+        android:theme="@style/NullUITheme">
         <activity
             android:name="${galleryActivity}"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|uiMode"
@@ -28,7 +28,7 @@
             </intent-filter>
         </activity>
         <service
-            android:name="dev.argui.android.ForegroundTaskService"
+            android:name="dev.nullui.android.ForegroundTaskService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
     </application>

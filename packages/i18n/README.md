@@ -1,11 +1,11 @@
-# `@argui/i18n`
+# `@nullui/i18n`
 
-`@argui/i18n` loads flat JSON catalogs into Argui's Rust Fluent localizer. It
+`@nullui/i18n` loads flat JSON catalogs into NullUI's Rust Fluent localizer. It
 does not parse or format messages in JavaScript. The native QuickJS host must
-provide `globalThis.__arguiBridge.i18n` before calling `loadI18n`.
+provide `globalThis.__nulluiBridge.i18n` before calling `loadI18n`.
 
 ```ts
-import { loadI18n, selectLocale, tr } from '@argui/i18n'
+import { loadI18n, selectLocale, tr } from '@nullui/i18n'
 import enUS from './locales/en-US.json'
 import fr from './locales/fr.json'
 
@@ -20,7 +20,7 @@ them and native releases embed the same compiled catalog data.
 
 ## Framework adapters
 
-`@argui/i18n/solid` exports `useI18n()`, returning `locale` and `rtl` accessors,
-plus `tr` and `selectLocale`. `@argui/i18n/react` exports the same operations with
+`@nullui/i18n/solid` exports `useI18n()`, returning `locale` and `rtl` accessors,
+plus `tr` and `selectLocale`. `@nullui/i18n/react` exports the same operations with
 `locale` and `rtl` values from React's external-store subscription. Both adapters
 refresh consumers after `selectLocale`; message formatting remains in Rust.

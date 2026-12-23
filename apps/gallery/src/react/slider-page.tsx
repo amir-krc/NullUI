@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { Slider, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { Slider, type WidgetTheme } from '@nullui/widgets/react'
 
 /** Demonstrates pointer, keyboard, and step-aware slider input. */
 export function SliderPage(): ReactElement {

@@ -1,7 +1,7 @@
 import { For, createSignal, onCleanup, onMount } from 'solid-js'
-import type { ApplicationServices, ThemeRuntime } from '@argui/host'
-import { ThemeScope, useTheme, useThemeSnapshot } from '@argui/solid'
-import { Button, ButtonGroup, ButtonGroupSeparator, InputField, Popover, ScrollShadow, VirtualList, type WidgetTheme } from '@argui/widgets/solid'
+import type { ApplicationServices, ThemeRuntime } from '@nullui/host'
+import { ThemeScope, useTheme, useThemeSnapshot } from '@nullui/solid'
+import { Button, ButtonGroup, ButtonGroupSeparator, InputField, Popover, ScrollShadow, VirtualList, type WidgetTheme } from '@nullui/widgets/solid'
 import { ButtonPage } from './button-page'
 import { ButtonGroupPage } from './button-group-page'
 import { CheckboxPage } from './checkbox-page'
@@ -72,7 +72,7 @@ export function Gallery(props: { runtime: ThemeRuntime<WidgetTheme>; services: A
     applyGalleryTheme(props.runtime, 'Neutral', 'light')
     const receive = (event: MessageEvent) => {
       if (event.source !== window.parent || event.origin !== window.location.origin) return
-      if (event.data?.type !== 'argui:navigate') return
+      if (event.data?.type !== 'nullui:navigate') return
       const selected = pages.find(entry => entry.id === event.data.component && entry.category === 'Widgets')
       if (selected) setPage(selected.id)
     }
@@ -111,7 +111,7 @@ export function Gallery(props: { runtime: ThemeRuntime<WidgetTheme>; services: A
     onKey={(event) => { if (backgroundFocused()) setSearch((current) => searchFromBackgroundKey(current, event)) }}>
     <row width="100%" height="100%" background={theme().surface}>
     {!props.browser && <column id="gallery-sidebar" width={256} height="100%" shrink={0} padding={{ top: 16 }} gap={16} background={theme().sidebar}>
-      <container padding={{ start: 24, end: 16 }}><text color={theme().text} fontSize={20}>Argui</text></container>
+      <container padding={{ start: 24, end: 16 }}><text color={theme().text} fontSize={20}>NullUI</text></container>
       <container padding={{ start: 16, end: 16 }}><InputField id="gallery-search" accessibleName="Search gallery" type="search"
         placeholder="Search gallery" value={search()} onValueChange={setSearch}
         leading={<svg source={mediaAssets['tabler/search.svg']} width={16} height={16} color={theme().textMuted} />} /></container>

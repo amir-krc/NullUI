@@ -6,7 +6,7 @@ Changes include the liquid glass effects, spring transitions and tab bar droplet
 
 Liquid glass code also derives from:
 - @moerat/liquid-glass, Copyright (c) 2026 Glass HQ and unzoid, MIT
-  (see crates/argui-effects/LICENSE-moerat-liquid-glass)
+  (see crates/nullui-effects/LICENSE-moerat-liquid-glass)
 - Kyant's lens design, Apache-2.0
 - liquid-rust, MIT OR Apache-2.0
 

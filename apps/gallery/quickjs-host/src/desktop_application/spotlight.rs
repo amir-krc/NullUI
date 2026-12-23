@@ -6,13 +6,13 @@ use std::sync::{
 };
 use std::time::Duration;
 
-use argui_core::{Color, Point, PointerButton, PointerEvent, PointerPhase, Rect, Size};
-use argui_platform::{
+use nullui_core::{Color, Point, PointerButton, PointerEvent, PointerPhase, Rect, Size};
+use nullui_platform::{
     CloseBehavior, WindowBackend, WindowConfig, WindowInputRegion, WindowKey, WindowLevel,
     WindowSpec,
 };
-use argui_runtime::{AppCommand, AppUpdate, NativeHostApplicationRequest, ViewUpdate};
-use argui_ui::{Element, Sides, auto, length, percent};
+use nullui_runtime::{AppCommand, AppUpdate, NativeHostApplicationRequest, ViewUpdate};
+use nullui_ui::{Element, Sides, auto, length, percent};
 use serde_json::Value;
 
 use super::dispatch;
@@ -88,7 +88,7 @@ impl SpotlightState {
     }
 
     /// Handles a native mouse sample and synchronizes the X11 hole on release.
-    /// `pointer` uses Argui UI logical coordinates.
+    /// `pointer` uses NullUI UI logical coordinates.
     pub(super) fn pointer(&mut self, pointer: PointerEvent) -> AppUpdate {
         let key = WindowKey::new("spotlight");
         match pointer.phase {
@@ -140,7 +140,7 @@ impl SpotlightState {
 /// Creates one absolute, translucent side of the spotlight mask.
 /// `inset` anchors the side; optional dimensions constrain its free axes.
 fn mask(
-    inset: Sides<argui_ui::LengthPercentageAuto>,
+    inset: Sides<nullui_ui::LengthPercentageAuto>,
     width: Option<f32>,
     height: Option<f32>,
     color: Color,
@@ -221,7 +221,7 @@ pub(super) fn register_spotlight_service(
             state.drag = None;
         }
         let mut spec = WindowSpec::new(WindowKey::new("spotlight"), WindowConfig {
-            title: "Argui screen spotlight".into(),
+            title: "NullUI screen spotlight".into(),
             width, height,
             physical_position: Some((monitor.x, monitor.y)),
             decorations: false, resizable: false, transparent: true,

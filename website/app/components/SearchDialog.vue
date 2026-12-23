@@ -17,13 +17,13 @@ const failed = ref(false)
 let loaded = false
 
 const featured: SearchEntry[] = [
-  { title: 'Getting started', section: 'Guide', kind: 'guide', href: '/docs/getting-started', text: 'Install Argui and render your first interface.' },
-  { title: 'Argui CLI', section: 'Guide', kind: 'guide', href: '/docs/cli', text: 'Install Argui 0.4 and learn its application commands.' },
+  { title: 'Getting started', section: 'Guide', kind: 'guide', href: '/docs/getting-started', text: 'Install NullUI and render your first interface.' },
+  { title: 'NullUI CLI', section: 'Guide', kind: 'guide', href: '/docs/cli', text: 'Install NullUI 0.4 and learn its application commands.' },
   { title: 'Custom components and state', section: 'Guide', kind: 'guide', href: '/docs/ui/custom-components', text: 'Rectangle, row, column, text, WebAssembly examples, and a stateful counter.' },
   { title: 'Components', section: 'Gallery', kind: 'page', href: '/components', text: 'Explore the live Solid and React component gallery.' },
 ]
 const sitePages: SearchEntry[] = [
-  { title: 'Home', section: 'Argui', kind: 'page', href: '/', text: 'Native Rust interfaces with Solid and React TSX, WebAssembly previews, and component documentation.' },
+  { title: 'Home', section: 'NullUI', kind: 'page', href: '/', text: 'Native Rust interfaces with Solid and React TSX, WebAssembly previews, and component documentation.' },
   { title: 'Components', section: 'Gallery', kind: 'page', href: '/components', text: 'Live widget gallery with Button, Checkbox, Input field, Popover, Progress, Select, Slider, Switch, Tabs, Tooltip, and Virtual list.' },
 ]
 const widgetEntries: SearchEntry[] = components.map(component => ({
@@ -104,7 +104,7 @@ onUnmounted(() => window.removeEventListener('keydown', shortcut))
 </script>
 
 <template>
-  <dialog ref="dialog" class="site-search-dialog" aria-label="Search Argui" @close="search.hide()" @click="dismissBackdrop">
+  <dialog ref="dialog" class="site-search-dialog" aria-label="Search NullUI" @close="search.hide()" @click="dismissBackdrop">
     <div class="site-search-panel">
       <div class="site-search-field">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>

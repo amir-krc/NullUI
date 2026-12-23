@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
-import { useTheme } from '@argui/react'
+import { useTheme } from '@nullui/react'
 import { Button } from './button'
 import { ButtonGroupBoundary } from './button-group'
 import type { WidgetTheme } from '../shared/theme'
@@ -11,7 +11,7 @@ export type PopoverProps = PopoverOptions & { children: ReactNode; leading?: Rea
 
 /** Anchors arbitrary content to a simple trigger button and supports native dismissal. */
 export function Popover(props: PopoverProps): ReactElement {
-  const generatedId = `argui-popover-${useId().replaceAll(':', '')}`
+  const generatedId = `nullui-popover-${useId().replaceAll(':', '')}`
   const [id] = useState(() => props.id ?? generatedId)
   const popupId = `${id}-popup`
   const theme = useTheme<WidgetTheme>()

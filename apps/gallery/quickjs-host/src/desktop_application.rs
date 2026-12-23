@@ -11,17 +11,17 @@ use std::{
     time::Duration,
 };
 
-use argui_core::Color;
-use argui_platform::{
+use nullui_core::Color;
+use nullui_platform::{
     AppIcon, ApplicationConfig, ApplicationId, ApplicationIdentity, CloseBehavior, GlobalShortcut,
     GlobalShortcutState, IconSet, PlatformEvent, TrayAction, TrayConfig, TrayEvent, TrayItemId,
     TrayMenuItem, TrayPointerButton, WindowConfig, WindowKey,
 };
-use argui_runtime::{
+use nullui_runtime::{
     AppCommand, AppEvent, AppModel, AppUpdate, NativeHostApplicationRequest, RuntimeEvent,
     ViewUpdate, WindowEnvironment, WindowRuntimeEvent,
 };
-use argui_ui::{DesktopBackdrop, Element, Interaction, Sides, UiEventKind, percent};
+use nullui_ui::{DesktopBackdrop, Element, Interaction, Sides, UiEventKind, percent};
 use serde_json::{Value, json};
 
 use crate::services::{ServiceOutcome, ServiceRegistry, ServiceResponse};
@@ -136,8 +136,8 @@ impl AppModel for GalleryApp {
                 window,
                 event: PlatformEvent::Keyboard(input),
             } if window.as_str() == "spotlight"
-                && input.key == argui_core::Key::Escape
-                && input.state == argui_core::KeyState::Pressed =>
+                && input.key == nullui_core::Key::Escape
+                && input.state == nullui_core::KeyState::Pressed =>
             {
                 AppUpdate::none().command(AppCommand::CloseWindow(window.clone()))
             }
@@ -196,8 +196,8 @@ impl AppModel for GalleryApp {
                 event: PlatformEvent::PreferencesChanged(preferences),
             } if window.as_str() == "main" => {
                 let scheme = match preferences.color_scheme.value {
-                    argui_core::ColorScheme::Light => "light",
-                    argui_core::ColorScheme::Dark => "dark",
+                    nullui_core::ColorScheme::Light => "light",
+                    nullui_core::ColorScheme::Dark => "dark",
                 };
                 let _ = self.events.send(ServiceResponse {
                     session: u32::MAX,
@@ -220,13 +220,13 @@ impl AppModel for GalleryApp {
 /// Returns an error if the application identifier or icon cannot be encoded.
 pub(crate) fn gallery_config() -> Result<ApplicationConfig, Box<dyn std::error::Error>> {
     let identity = ApplicationIdentity::new(
-        ApplicationId::new("dev.argui.gallery")?,
-        "Argui Gallery",
+        ApplicationId::new("dev.nullui.gallery")?,
+        "NullUI Gallery",
         IconSet::single(gallery_icon()?),
     );
     let tray = TrayConfig {
-        tooltip: Some("Argui Gallery".into()),
-        title: Some("Argui Gallery".into()),
+        tooltip: Some("NullUI Gallery".into()),
+        title: Some("NullUI Gallery".into()),
         menu: complete_menu(Vec::new()),
         show_menu_on_left_click: false,
         ..TrayConfig::default()
@@ -234,7 +234,7 @@ pub(crate) fn gallery_config() -> Result<ApplicationConfig, Box<dyn std::error::
     Ok(ApplicationConfig::new(
         identity,
         WindowConfig {
-            title: "Argui Gallery / QuickJS".into(),
+            title: "NullUI Gallery / QuickJS".into(),
             close_behavior: CloseBehavior::Hide,
             transparent: false,
             ..WindowConfig::default()
@@ -247,7 +247,7 @@ pub(crate) fn gallery_config() -> Result<ApplicationConfig, Box<dyn std::error::
 ///
 /// # Errors
 /// Returns an error if the generated RGBA pixels cannot be encoded as PNG.
-fn gallery_icon() -> Result<AppIcon, argui_platform::AppIconError> {
+fn gallery_icon() -> Result<AppIcon, nullui_platform::AppIconError> {
     let mut pixels = Vec::with_capacity(32 * 32 * 4);
     for y in 0_i32..32 {
         for x in 0_i32..32 {
@@ -278,13 +278,13 @@ fn complete_menu(mut items: Vec<TrayMenuItem>) -> Vec<TrayMenuItem> {
         items.push(TrayMenuItem::Separator);
     }
     items.push(TrayMenuItem::Action {
-        id: TrayItemId::new("argui-show"),
+        id: TrayItemId::new("nullui-show"),
         label: "Show gallery".into(),
         enabled: true,
         action: TrayAction::FocusWindow(WindowKey::main()),
     });
     items.push(TrayMenuItem::Action {
-        id: TrayItemId::new("argui-quit"),
+        id: TrayItemId::new("nullui-quit"),
         label: "Quit gallery".into(),
         enabled: true,
         action: TrayAction::Quit,

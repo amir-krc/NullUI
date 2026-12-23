@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import type { ReactElement } from 'react'
-import { useTheme } from '@argui/react'
+import { useTheme } from '@nullui/react'
 import type { WidgetTheme } from '../shared/theme'
 import type { ProgressOptions } from '../shared/new-controls'
 

@@ -2,7 +2,7 @@
 
 This project packages the Solid TSX gallery with embedded QuickJS as a native
 Android app. A small `NativeActivity` subclass draws behind the system bars;
-Winit and Argui render the UI. Bun builds the JavaScript bundle, and Gradle
+Winit and NullUI render the UI. Bun builds the JavaScript bundle, and Gradle
 builds the Rust shared library into the APK or AAB.
 
 ## Native surfaces
@@ -10,11 +10,11 @@ builds the Rust shared library into the APK or AAB.
 Android represents long-running, user-visible work with a foreground service
 and an ongoing notification. The shared Rust API owns the activity title,
 status, progress, lifetime, and worker-facing update handle. The Java adapter
-under `crates/argui-runtime/src/mobile/android/java/dev/argui/android` maps that
+under `crates/nullui-runtime/src/mobile/android/java/dev/nullui/android` maps that
 state to Android's notification template and service lifecycle.
 
 The gallery draws edge to edge with transparent status and navigation bars.
-Argui detects Android `WindowInsets`, including display cutouts, and exposes
+NullUI detects Android `WindowInsets`, including display cutouts, and exposes
 them to Rust window views as `WindowEnvironment::safe_area_insets`. Applications
 apply that padding with `Element::safe_area`; detection alone does not move the
 gallery's TSX controls away from system bars. Native callers can override the
@@ -57,13 +57,13 @@ adb devices
 ```
 
 The APK is written to `mobile/android/app/build/outputs/apk/debug/app-debug.apk`
-and installs as `dev.argui.solidgallery.debug`. It contains `arm64-v8a` and
+and installs as `dev.nullui.solidgallery.debug`. It contains `arm64-v8a` and
 `x86_64` libraries by default. To build only for an ARM64 phone:
 
 ```sh
-./scripts/android-gallery.sh install -ParguiAbis=arm64-v8a
+./scripts/android-gallery.sh install -PnulluiAbis=arm64-v8a
 # Equivalent environment-variable form:
-ARGUI_ANDROID_ABIS=arm64-v8a ./scripts/android-gallery.sh apk
+NULLUI_ANDROID_ABIS=arm64-v8a ./scripts/android-gallery.sh apk
 ```
 
 The JavaScript gallery uses QuickJS on Android. Bun remains its TSX build tool.
@@ -82,7 +82,7 @@ It is unsigned unless the application owner supplies a signing configuration.
 ## What Gradle builds
 
 Gradle invokes `cargo ndk` for the selected Android ABIs, builds
-`argui-gallery-quickjs` with its `android_main` entry point, and places the
+`nullui-gallery-quickjs` with its `android_main` entry point, and places the
 result in the ABI-specific `jniLibs` folder as `libmain.so`. Debug builds use
 Cargo's development profile; the AAB uses `--release`. The shared Cargo target
 directory stays at the repository root.

@@ -1,12 +1,12 @@
 import { mountGallery } from '../../apps/gallery/src/main'
-import { defineArguiTest } from '@argui/test'
+import { defineNullUITest } from '@nullui/test'
 
 const rows = [
   'accordion', 'alert', 'alert-dialog', 'aspect-ratio', 'attachment',
   'avatar', 'badge', 'breadcrumb', 'bubble', 'button', 'button-group',
 ]
 
-export default defineArguiTest({
+export default defineNullUITest({
   app: mountGallery,
   viewport: { width: 1024, height: 768, scale: 1 },
   async run(ui) {

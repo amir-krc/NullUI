@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createComponent, createRoot } from 'solid-js'
-import { createThemeRuntime, type NativeBridge, type ThemeWireSnapshot } from '@argui/host'
+import { createThemeRuntime, type NativeBridge, type ThemeWireSnapshot } from '@nullui/host'
 import { ThemeProvider, useThemeSnapshot } from '../src/theme'
 
 test('Solid theme accessor follows a host revision and stops at owner cleanup', () => {

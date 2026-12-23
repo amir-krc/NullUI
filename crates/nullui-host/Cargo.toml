@@ -1,0 +1,27 @@
+[package]
+name = "nullui-host"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Transactional native tree host shared by JavaScript framework adapters"
+
+[features]
+default = []
+media = ["nullui-schema/media"]
+
+[dependencies]
+nullui-schema.workspace = true
+nullui-ui.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+nullui-animation = { path = "../nullui-animation" }
+nullui-core = { path = "../nullui-core" }
+web-time.workspace = true
+
+[lints]
+workspace = true

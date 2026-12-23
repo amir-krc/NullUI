@@ -6,12 +6,12 @@ use std::sync::{
 };
 use std::time::Duration;
 
-use argui_core::{BackdropMaterial, Point, Rect, Size};
-use argui_platform::{
+use nullui_core::{BackdropMaterial, Point, Rect, Size};
+use nullui_platform::{
     CloseBehavior, WindowBackend, WindowConfig, WindowInputRegion, WindowKey, WindowLevel,
     WindowSpec,
 };
-use argui_runtime::{NativeHostApplicationRequest, NativeWindowInfo};
+use nullui_runtime::{NativeHostApplicationRequest, NativeWindowInfo};
 use serde_json::{Value, json};
 
 use super::{CompanionAppearance, dispatch};
@@ -248,7 +248,7 @@ fn companion_window(payload: &Value) -> Result<(WindowSpec, CompanionAppearance)
                 .ok_or("companion title must be a string of at most 256 bytes")
         })
         .transpose()?
-        .unwrap_or("Argui Gallery Companion");
+        .unwrap_or("NullUI Gallery Companion");
     let width = payload
         .get("width")
         .map(|value| value.as_f64().ok_or("companion width must be numeric"))

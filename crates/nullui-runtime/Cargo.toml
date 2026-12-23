@@ -1,0 +1,83 @@
+[package]
+name = "nullui-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Retained UI runtime, application lifecycle and events for NullUI"
+
+[features]
+default = []
+android = []
+desktop-backdrop = ["nullui-platform/desktop-backdrop"]
+global-shortcuts = ["nullui-platform/global-shortcuts"]
+inspect = ["dep:nullui-inspect"]
+ios = []
+media = ["nullui-host/media"]
+native-popups = ["nullui-platform/native-popups"]
+window-input-regions = ["nullui-platform/window-input-regions"]
+tasks = ["dep:tokio", "dep:futures-util", "dep:futures-channel", "dep:gloo-timers"]
+tray = ["nullui-platform/tray"]
+webview = ["dep:nullui-webview", "nullui-platform/gtk-host", "dep:tao", "dep:gtk"]
+
+[dependencies]
+nullui-accessibility.workspace = true
+nullui-inspect = { workspace = true, optional = true }
+nullui-animation.workspace = true
+nullui-core.workspace = true
+nullui-host.workspace = true
+nullui-theme.workspace = true
+nullui-layout.workspace = true
+nullui-paint.workspace = true
+nullui-platform.workspace = true
+nullui-render.workspace = true
+nullui-schema.workspace = true
+nullui-text.workspace = true
+nullui-ui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+web-time.workspace = true
+winit.workspace = true
+futures-util = { workspace = true, features = ["sink"], optional = true }
+futures-channel = { version = "=0.3.34", features = ["sink"], optional = true }
+nullui-webview = { workspace = true, optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+tao = { version = "=0.37.0", features = ["rwh_06"], optional = true }
+gtk = { version = "=0.18.2", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { workspace = true, features = ["android-native-activity"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+accesskit.workspace = true
+accesskit_winit.workspace = true
+pollster.workspace = true
+tokio = { version = "=1.53.1", features = ["rt-multi-thread", "time", "net", "test-util"], optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen-futures.workspace = true
+gloo-timers = { version = "=0.3.0", features = ["futures"], optional = true }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "launch"
+harness = false
+required-features = ["tasks"]
+
+[[test]]
+name = "native_popups"
+path = "tests/app/popups.rs"
+harness = false
+required-features = ["native-popups"]
+
+[[test]]
+name = "multi_gtk_failure"
+path = "tests/multi/gtk.rs"
+harness = false
+required-features = ["webview"]

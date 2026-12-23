@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { Button, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { Button, type WidgetTheme } from '@nullui/widgets/react'
 import { mediaAssets } from '../../assets.generated'
 
 /** Shows every button variant, a toggle icon, and optional press motion. */
@@ -12,7 +12,7 @@ export function ButtonPage(): ReactElement {
   const theme = useTheme<WidgetTheme>()
   const activate = () => setClicks((current) => current + 1)
   const openProjectSite = () => {
-    if (typeof window !== 'undefined') window.location.assign('https://extrabinoss.github.io/argui/')
+    if (typeof window !== 'undefined') window.location.assign('https://kakaxvpn-ctrl.github.io/NullUI/')
   }
   return <column width="100%" gap={16}>
     <text color={theme.text} fontSize={24}>Button</text>

@@ -1,5 +1,5 @@
-// Generated from argui-schema by packages/solid/scripts/generate-jsx.mjs.
-import type { NativeHandle, NativeNode, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@argui/host'
+// Generated from nullui-schema by packages/solid/scripts/generate-jsx.mjs.
+import type { NativeHandle, NativeNode, NativeEventPayload, AssetRef, BrushValue, DimensionValue, ConstraintValue, GridTracksValue, ContainerRuleValue, InsetsValue, PositionInsetsValue, RadiiValue, BorderValue, ShadowValue, TransformValue, SemanticRole, SemanticCurrent, SemanticLive, SemanticCheckedState, SemanticOrientation, SemanticPopup, SemanticSort, KeyboardActivation } from '@nullui/host'
 export namespace JSX {
   export type Element = import('solid-js').JSX.Element
   export interface IntrinsicAttributes { key?: string | number }

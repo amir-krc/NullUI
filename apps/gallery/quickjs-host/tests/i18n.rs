@@ -1,6 +1,6 @@
 use std::sync::{Arc, Mutex};
 
-use argui_gallery_quickjs::QuickJsGallery;
+use nullui_gallery_quickjs::QuickJsGallery;
 use serde_json::{Value, json};
 
 const SOURCE: &str = r#"

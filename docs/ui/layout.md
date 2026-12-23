@@ -1,6 +1,6 @@
 # Layout
 
-Argui lays out Rust `Element` trees and Solid/React TSX primitives with the
+NullUI lays out Rust `Element` trees and Solid/React TSX primitives with the
 same retained Taffy engine. The parent controls its children's arrangement:
 `row` and `column` use flex layout, `grid` uses tracks, and `container` is a
 neutral block. Dimensions and spacing are in logical pixels unless a value is
@@ -29,7 +29,7 @@ The equivalent Rust builders use `snake_case`. `length` expresses logical
 pixels; Rust `percent(0.5)` expresses 50%.
 
 ```rust
-use argui_ui::{Element, length};
+use nullui_ui::{Element, length};
 
 let navigation = Element::container([Element::text("Navigation")])
     .width(length(180.0))

@@ -3,20 +3,20 @@
 use std::{cell::RefCell, path::PathBuf, rc::Rc};
 
 use crate::QuickJsGallery;
-use argui_host::Host;
-use argui_runtime::WireOperation;
+use nullui_host::Host;
+use nullui_runtime::WireOperation;
 use serde_json::Value;
 
 /// Loads and mounts an external TSX bundle without creating a native window.
-/// The bundle path comes from `ARGUI_APP_BUNDLE`; this is used by CLI smoke
+/// The bundle path comes from `NULLUI_APP_BUNDLE`; this is used by CLI smoke
 /// checks that must exercise `run dev` without opening a window.
 ///
 /// # Errors
 /// Returns an error if the bundle, ABI contract, or initial host commit fails.
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
 pub(crate) fn validate_app_bundle() -> Result<(), Box<dyn std::error::Error>> {
-    let path = std::env::var_os("ARGUI_APP_BUNDLE")
-        .ok_or("ARGUI_APP_BUNDLE is required for windowless validation")?;
+    let path = std::env::var_os("NULLUI_APP_BUNDLE")
+        .ok_or("NULLUI_APP_BUNDLE is required for windowless validation")?;
     let source = std::fs::read_to_string(PathBuf::from(path))?;
     let contract_json = include_str!("../../../../packages/host/src/contract.generated.json");
     let host = Rc::new(RefCell::new(Host::with_builtins()?));
@@ -41,6 +41,6 @@ pub(crate) fn validate_app_bundle() -> Result<(), Box<dyn std::error::Error>> {
         })();
         result.err().unwrap_or_default()
     })?;
-    println!("Argui bundle mounted and validated without a window");
+    println!("NullUI bundle mounted and validated without a window");
     Ok(())
 }

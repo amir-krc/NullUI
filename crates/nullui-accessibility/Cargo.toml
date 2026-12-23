@@ -1,0 +1,43 @@
+[package]
+name = "nullui-accessibility"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Native and web accessibility bridges for NullUI interfaces"
+
+[dependencies]
+nullui-core.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+accesskit.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = [
+    "CssStyleDeclaration",
+    "Document",
+    "DomRect",
+    "Element",
+    "Event",
+    "EventTarget",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "HtmlInputElement",
+    "HtmlTextAreaElement",
+    "KeyboardEvent",
+    "KeyboardEventInit",
+    "MediaQueryList",
+    "Navigator",
+    "Node",
+    "Window",
+] }
+
+[dev-dependencies]
+accesskit_consumer.workspace = true
+
+[lints]
+workspace = true

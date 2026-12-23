@@ -5,7 +5,7 @@ import { generateJSX } from './jsx-types.mjs'
 
 const [contractPath, outputDirectory] = process.argv.slice(2)
 if (!contractPath || !outputDirectory) {
-  throw new Error('Usage: argui-generate-jsx CONTRACT.json OUTPUT_DIRECTORY')
+  throw new Error('Usage: nullui-generate-jsx CONTRACT.json OUTPUT_DIRECTORY')
 }
 
 const sourceContract = resolve(import.meta.dirname, '../src/contract.generated.json')

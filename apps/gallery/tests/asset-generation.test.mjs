@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { generateAppAssets } from '../../../scripts/generate-app-assets.mjs'
 
 function fixture(run) {
-  const app = mkdtempSync(join(tmpdir(), 'argui-assets-'))
+  const app = mkdtempSync(join(tmpdir(), 'nullui-assets-'))
   try {
     mkdirSync(join(app, 'assets', 'icons'), { recursive: true })
     mkdirSync(join(app, 'assets', 'custom'), { recursive: true })

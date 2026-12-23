@@ -26,14 +26,14 @@ Glass that refracts what is behind it, bends light at the rim and moves on sprin
 Full-rate recordings: [tab bar](docs/media/tab-bar.mp4), [slider, desert](docs/media/slider-desert.mp4), [slider, dunes](docs/media/slider-dunes.mp4).
 
 ```rust,ignore
-use argui_effects::{GlassAppearance, LiquidGlass};
+use nullui_effects::{GlassAppearance, LiquidGlass};
 
-// Register once: RendererConfig::default().effects(argui_effects::registry()?)
+// Register once: RendererConfig::default().effects(nullui_effects::registry()?)
 LiquidGlass::regular().paint(&mut display_list, bounds, 24.0);
 let pane = pane.backdrop_filter(LiquidGlass::clear().filter());
 ```
 
-Enable the `liquid-glass` feature. See the [liquid glass notes](crates/argui-effects/AGENTS.md).
+Enable the `liquid-glass` feature. See the [liquid glass notes](crates/nullui-effects/AGENTS.md).
 
 ## The engine
 
@@ -43,7 +43,6 @@ A native core for layout, text, input, accessibility, animation and rendering, t
 
 NullUI is a work in progress.
 
-- Crate names still use the `argui-` prefix. Renaming to NullUI is planned.
 - The tab bar and slider widgets are currently written in TypeScript (`packages/widgets`). Porting them to Rust and removing TypeScript is the next goal.
 - Parts of `docs/` still describe the upstream project.
 
@@ -53,7 +52,7 @@ NullUI is inspired by and derived from **[Argui](https://github.com/ExtraBinoss/
 
 The liquid glass work also builds on:
 
-- [`@moerat/liquid-glass`](crates/argui-effects/LICENSE-moerat-liquid-glass) (MIT, Glass HQ and unzoid)
+- [`@moerat/liquid-glass`](crates/nullui-effects/LICENSE-moerat-liquid-glass) (MIT, Glass HQ and unzoid)
 - Kyant's lens design (Apache-2.0)
 - liquid-rust (MIT / Apache-2.0)
 

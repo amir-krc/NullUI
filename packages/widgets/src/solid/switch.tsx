@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
 import type { WidgetTheme } from '../shared/theme'
 import type { BooleanControlOptions } from '../shared/new-controls'
 

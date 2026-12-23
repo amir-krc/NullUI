@@ -1,6 +1,6 @@
 # Development guide
 
-This guide covers the shortest path from an issue to a reviewable Argui change.
+This guide covers the shortest path from an issue to a reviewable NullUI change.
 Read [architecture](../architecture.md) first when the change crosses crates.
 
 ## Find the owner
@@ -9,14 +9,14 @@ Start with the type or behavior, then edit the crate that owns it:
 
 | Change | Primary crate | Common follow-up |
 | --- | --- | --- |
-| Geometry, color, input value type | `argui-core` | consumers that translate the type |
-| Element, style, focus, event, semantics | `argui-ui` | layout or runtime integration |
-| Flexbox/Grid calculation | `argui-layout` | UI invalidation test |
-| Text shaping, bidi, cursor geometry | `argui-text` | renderer glyph preparation |
-| Display-list primitive | `argui-paint` | WGPU implementation in `argui-render` |
-| Window or OS capability | `argui-platform` | command/result routing in `argui-runtime` |
-| Model, task, lifecycle, frame scheduling | `argui-runtime` | applications using the runtime APIs |
-| TSX host contract or transaction | `argui-schema` / `argui-host` | matching package under `packages/host` |
+| Geometry, color, input value type | `nullui-core` | consumers that translate the type |
+| Element, style, focus, event, semantics | `nullui-ui` | layout or runtime integration |
+| Flexbox/Grid calculation | `nullui-layout` | UI invalidation test |
+| Text shaping, bidi, cursor geometry | `nullui-text` | renderer glyph preparation |
+| Display-list primitive | `nullui-paint` | WGPU implementation in `nullui-render` |
+| Window or OS capability | `nullui-platform` | command/result routing in `nullui-runtime` |
+| Model, task, lifecycle, frame scheduling | `nullui-runtime` | applications using the runtime APIs |
+| TSX host contract or transaction | `nullui-schema` / `nullui-host` | matching package under `packages/host` |
 | Reusable TSX control | `packages/widgets` | Solid/React adapter and gallery page |
 | TSX application example | `apps/gallery/` | gallery page or package test |
 
@@ -36,7 +36,7 @@ platform event -> runtime normalization -> UI dispatch -> model update
 For a rendering change, keep the description and execution separate:
 
 ```text
-Element builder -> argui-paint command -> argui-render resource/pipeline
+Element builder -> nullui-paint command -> nullui-render resource/pipeline
 ```
 
 The Solid and React adapters translate TSX into host transactions. Keep
@@ -70,8 +70,8 @@ elements observed after layout. A key is identity, not visible copy.
 2. Add the Solid or React view under the corresponding `src/solid/` or
    `src/react/` directory and export it from that package entry point.
 3. Use the shared host primitives and contracts. If an engine primitive or
-   transaction is genuinely missing, extend `crates/argui-schema` and
-   `crates/argui-host` before adding framework-specific workarounds.
+   transaction is genuinely missing, extend `crates/nullui-schema` and
+   `crates/nullui-host` before adding framework-specific workarounds.
 4. Add or update tests in the owning TypeScript package, and cover gallery
    behavior in `apps/gallery/tests/` when it depends on the native host.
 5. Add a page to `apps/gallery/` when the control needs an interactive example.
@@ -86,9 +86,9 @@ generic widget.
 Change the lowest owning crate first. Add the next layer only when translation
 is required. A new paint primitive, for example, normally needs:
 
-1. an immutable command and validation in `argui-paint`;
-2. collection from an element or custom element in `argui-ui`;
-3. batching or pipeline execution in `argui-render`;
+1. an immutable command and validation in `nullui-paint`;
+2. collection from an element or custom element in `nullui-ui`;
+3. batching or pipeline execution in `nullui-render`;
 4. renderer-neutral tests before a GPU capture test.
 
 State the invalidation cost in the API: whether a value changes layout, shaped

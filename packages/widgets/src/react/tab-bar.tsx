@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from 'react'
-import { useTheme } from '@argui/react'
-import type { NativeEventPayload } from '@argui/host'
+import { useTheme } from '@nullui/react'
+import type { NativeEventPayload } from '@nullui/host'
 import type { WidgetTheme } from '../shared/theme'
 import { nextEnabledTab } from '../shared/new-controls'
 import { keyName } from '../shared/types'
@@ -12,7 +12,7 @@ export type TabBarProps = TabBarOptions<ReactNode>
 
 /** Renders a navigation bar whose selection droplet follows taps, drags and arrow keys. */
 export function TabBar(props: TabBarProps): ReactElement {
-  const generatedId = `argui-tab-bar-${useId().replaceAll(':', '')}`
+  const generatedId = `nullui-tab-bar-${useId().replaceAll(':', '')}`
   const id = props.id ?? generatedId
   const theme = useTheme<WidgetTheme>()
   const width = props.width ?? 328

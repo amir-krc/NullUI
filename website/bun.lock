@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "argui-website",
+      "name": "nullui-website",
       "dependencies": {
         "@pinia/nuxt": "1.0.2",
         "marked": "15.0.12",

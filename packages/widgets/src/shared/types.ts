@@ -1,4 +1,4 @@
-import type { ConstraintValue, DimensionValue, InsetsValue } from '@argui/host'
+import type { ConstraintValue, DimensionValue, InsetsValue } from '@nullui/host'
 
 /** Self-alignment values supported by native flex layout. */
 export type WidgetAlignSelf = 'start' | 'center' | 'end' | 'stretch'

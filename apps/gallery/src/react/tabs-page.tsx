@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import type { ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { Tabs, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { Tabs, type WidgetTheme } from '@nullui/widgets/react'
 
 /** Demonstrates default and line tabs, including a disabled tab. */
 export function TabsPage(): ReactElement {

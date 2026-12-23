@@ -1,6 +1,6 @@
 # Native automation and performance reports
 
-`argui test <app-path> <file.test.ts> --out <directory>` runs a real Solid or
+`nullui test <app-path> <file.test.ts> --out <directory>` runs a real Solid or
 React application in the windowless QuickJS host. It needs no display server.
 The test bundle contains the app, and the optional automation and metrics code
 is linked into the test host rather than the ordinary release host.
@@ -8,7 +8,7 @@ is linked into the test host rather than the ordinary release host.
 For the Solid gallery, run:
 
 ```sh
-argui test apps/gallery tests/automation/gallery-animation-lab.test.ts --out target/animation-lab
+nullui test apps/gallery tests/automation/gallery-animation-lab.test.ts --out target/animation-lab
 ```
 
 An automation test can stop application time at an exact checkpoint:
@@ -27,7 +27,7 @@ Screenshots and text or performance assertions still work. `ui.resume()`
 continues from the frozen animation time. `ui.sleep(ms)` spends wall time with
 the application frozen, and preserves an existing pause. `ui.wait(ms)` instead
 advances the app and its timers. Both durations are bounded by the test timeout;
-`ARGUI_TEST_TIMEOUT_MS` can raise that timeout to at most 300000 ms.
+`NULLUI_TEST_TIMEOUT_MS` can raise that timeout to at most 300000 ms.
 
 Windowless tests address their one mounted window as `ui.window('main')`:
 

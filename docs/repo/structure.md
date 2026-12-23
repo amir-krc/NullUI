@@ -22,13 +22,13 @@ need; TSX applications use the host and framework packages under `packages/`.
 ```text
 Rust applications                         TSX applications
       |                                          |
-argui-runtime                            @argui/widgets
-      |                                  @argui/react / @argui/solid
+nullui-runtime                            @nullui/widgets
+      |                                  @nullui/react / @nullui/solid
       |                                          |
-      |                                      @argui/host
+      |                                      @nullui/host
       +-------------------+----------------------+
                           |
-              argui-host + argui-schema
+              nullui-host + nullui-schema
                           |
        ui + layout + renderer + platform
                           |
@@ -36,9 +36,9 @@ argui-runtime                            @argui/widgets
 ```
 
 Dependencies point toward the engine. Lower Rust layers do not import
-application or framework code. `argui-runtime` composes native Rust
+application or framework code. `nullui-runtime` composes native Rust
 applications; the TSX adapters submit host transactions through
-`argui-host` and the shared schema. Both paths use the same retained UI and
+`nullui-host` and the shared schema. Both paths use the same retained UI and
 rendering engine.
 
 ## Crates
@@ -48,25 +48,25 @@ when the purpose already names the integration.
 
 | Crate | Purpose | Depends on |
 | --- | --- | --- |
-| `argui-core` | Geometry, color, input, and shared identifiers | — |
-| `argui-accessibility` | Semantic tree plus native/browser adapters | core |
-| `argui-animation` | Timelines, interpolation, springs, and decay | core |
-| `argui-inspect` | Renderer-independent inspection records | core |
-| `argui-paint` | Ordered renderer-independent display list | core |
-| `argui-media` | Stable media assets and optional image/SVG decoding | core, paint |
-| `argui-platform` | Winit windows, input, clipboard, tray, and OS adapters | core, paint |
-| `argui-text` | Shaping, bidi, fallback, cursor geometry, and glyphs | core |
-| `argui-render` | WGPU surfaces, resources, batching, effects, and WGSL validation | core, paint, text |
-| `argui-theme` | Theme tokens and appearance settings | core |
-| `argui-ui` | Retained elements, styles, events, focus, and semantics | core, accessibility, animation, paint, text |
-| `argui-layout` | Retained Taffy Flexbox and Grid adapter | core, paint, text, ui |
-| `argui-effects` | Optional WGSL effect definitions | paint, render, ui |
-| `argui-i18n` | Optional Fluent catalogs and locale negotiation | — |
-| `argui-updater` | Signed update checks, downloads, and installation | — |
-| `argui-webview` | Retained native WebViews and browser frames | core, layout, ui |
-| `argui-runtime` | Models, scheduling, windows, layout, and rendering | engine and platform crates |
-| `argui-host` | Native transaction host used by the TSX adapters | schema, ui, runtime |
-| `argui-schema` | Shared element and transaction contract | core |
+| `nullui-core` | Geometry, color, input, and shared identifiers | — |
+| `nullui-accessibility` | Semantic tree plus native/browser adapters | core |
+| `nullui-animation` | Timelines, interpolation, springs, and decay | core |
+| `nullui-inspect` | Renderer-independent inspection records | core |
+| `nullui-paint` | Ordered renderer-independent display list | core |
+| `nullui-media` | Stable media assets and optional image/SVG decoding | core, paint |
+| `nullui-platform` | Winit windows, input, clipboard, tray, and OS adapters | core, paint |
+| `nullui-text` | Shaping, bidi, fallback, cursor geometry, and glyphs | core |
+| `nullui-render` | WGPU surfaces, resources, batching, effects, and WGSL validation | core, paint, text |
+| `nullui-theme` | Theme tokens and appearance settings | core |
+| `nullui-ui` | Retained elements, styles, events, focus, and semantics | core, accessibility, animation, paint, text |
+| `nullui-layout` | Retained Taffy Flexbox and Grid adapter | core, paint, text, ui |
+| `nullui-effects` | Optional WGSL effect definitions | paint, render, ui |
+| `nullui-i18n` | Optional Fluent catalogs and locale negotiation | — |
+| `nullui-updater` | Signed update checks, downloads, and installation | — |
+| `nullui-webview` | Retained native WebViews and browser frames | core, layout, ui |
+| `nullui-runtime` | Models, scheduling, windows, layout, and rendering | engine and platform crates |
+| `nullui-host` | Native transaction host used by the TSX adapters | schema, ui, runtime |
+| `nullui-schema` | Shared element and transaction contract | core |
 
 Publishable Rust engine crates use the root workspace release policy. The
 gallery's application-only Rust crates have independent manifests and are not
@@ -76,10 +76,10 @@ part of the root Cargo workspace.
 
 | Target | Integration |
 | --- | --- |
-| Linux, Windows, macOS | Rust applications use `argui-runtime` and the needed engine crates |
+| Linux, Windows, macOS | Rust applications use `nullui-runtime` and the needed engine crates |
 | WebAssembly | Rust `cdylib` with a `#[wasm_bindgen(start)]` launcher |
-| Android | `argui-runtime/mobile/android` feature; the repository gallery uses its QuickJS host and TSX bundles |
-| iOS | `argui-runtime/mobile/ios` feature; applications provide their own native shell |
+| Android | `nullui-runtime/mobile/android` feature; the repository gallery uses its QuickJS host and TSX bundles |
+| iOS | `nullui-runtime/mobile/ios` feature; applications provide their own native shell |
 
 Desktop and Web implementations are selected by Cargo target configuration.
 Android and iOS entry features are separate and target-gated. This
@@ -89,17 +89,17 @@ iOS sample application or Xcode project. Packaging details are in
 
 ## Choosing a location
 
-- Put shared value types in `argui-core` only when several lower layers need
+- Put shared value types in `nullui-core` only when several lower layers need
   them and they carry no platform or GPU dependency.
-- Put immutable drawing descriptions in `argui-paint`; put resource upload and
-  shader execution in `argui-render`.
-- Put retained interaction behavior in `argui-ui`; put framework-neutral TSX
+- Put immutable drawing descriptions in `nullui-paint`; put resource upload and
+  shader execution in `nullui-render`.
+- Put retained interaction behavior in `nullui-ui`; put framework-neutral TSX
   widget logic in `packages/widgets/src/shared` and Solid/React views in the
   matching `solid` and `react` directories.
 - Put JavaScript host integration in `packages/host` and framework-specific
   rendering adapters in `packages/solid` or `packages/react`.
-- Put Winit and OS APIs in `argui-platform`; route application-visible results
-  through `argui-runtime`.
+- Put Winit and OS APIs in `nullui-platform`; route application-visible results
+  through `nullui-runtime`.
 - Put runnable TSX demonstrations in `apps/gallery`; keep engine behavior in
   its owning Rust crate.
 

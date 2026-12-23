@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { InputField, Popover, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { InputField, Popover, type WidgetTheme } from '@nullui/widgets/react'
 
 /** Shows popover surfaces, including a desktop-only outside-window sample. */
 export function PopoverPage(props: { desktop: boolean }): ReactElement {

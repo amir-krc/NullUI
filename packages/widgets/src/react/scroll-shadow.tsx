@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import type { ReactElement } from 'react'
-import type { JSX } from '@argui/react/jsx-runtime'
-import { useTheme } from '@argui/react'
+import type { JSX } from '@nullui/react/jsx-runtime'
+import { useTheme } from '@nullui/react'
 import type { WidgetTheme } from '../shared/theme'
 
 /** Props for a native scroll viewport with overflow-aware edge fading. */

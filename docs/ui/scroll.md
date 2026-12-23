@@ -48,7 +48,7 @@ Rust elements express overflow on their layout style and scrolling policy in
 viewport:
 
 ```rust
-use argui_ui::{Axes, Element, Overflow, ScrollConfig, length};
+use nullui_ui::{Axes, Element, Overflow, ScrollConfig, length};
 
 let content = Element::column((1..=8).map(|index| {
     Element::text(format!("Row {index}"))
@@ -71,13 +71,13 @@ nearest scroll viewport while its siblings move.
 
 ## Large lists
 
-`VirtualList` from `@argui/widgets/solid` or `@argui/widgets/react` renders
+`VirtualList` from `@nullui/widgets/solid` or `@nullui/widgets/react` renders
 only a native-requested visible range with overscan. Give it a viewport bound,
 an extent estimate, and a stable `itemKey` derived from data identity rather
 than the row index. The key is separate from a native `id`.
 
 ```tsx solid
-import { VirtualList } from '@argui/widgets/solid'
+import { VirtualList } from '@nullui/widgets/solid'
 
 const records = Array.from({ length: 1000 }, (_, index) => ({
   id: `record-${index + 1}`,
@@ -108,7 +108,7 @@ shows both kinds of viewport.
 The equivalent Rust API is `VirtualList::fixed` or `VirtualList::variable`:
 
 ```rust
-use argui_ui::{Element, VirtualList};
+use nullui_ui::{Element, VirtualList};
 
 let list = VirtualList::fixed(1000, 40.0, 240.0);
 let viewport = list.build("records", 0.0, |index| {
@@ -118,7 +118,7 @@ let viewport = list.build("records", 0.0, |index| {
 
 `VirtualList::scroll_to` computes an offset for an index. For ordinary
 elements, `ScrollRequest::reveal` or `ScrollRequest::offset` can be sent with
-`argui_runtime::Context::scroll`; reveal requests traverse nested scroll
+`nullui_runtime::Context::scroll`; reveal requests traverse nested scroll
 ancestors. Focusing a control also reveals it. Direct input interrupts a
 smooth request.
 
@@ -129,9 +129,9 @@ zero disables it. `shadowIntensity` controls its strength. The
 `ScrollShadow` widget wraps that native behavior and chooses a size from the
 widget theme. Keep the viewport at the full surface width and put content
 padding inside it if the fade and scrollbar should reach the surface edge.
-For Rust effects, enable `argui-effects`' `scroll` feature, register
-`argui_effects::registry()` with the renderer, then attach
-`argui_effects::EdgeFade::new(20.0).scroll()` through
+For Rust effects, enable `nullui-effects`' `scroll` feature, register
+`nullui_effects::registry()` with the renderer, then attach
+`nullui_effects::EdgeFade::new(20.0).scroll()` through
 `ScrollConfig::effect`. `EdgeShadow` paints a chosen color instead of fading
 alpha. Effects use scroll metrics at paint time; they require an offscreen
 filter while active.

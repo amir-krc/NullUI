@@ -1,7 +1,7 @@
 import { createMemo, createSignal, createUniqueId, For, onCleanup } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
-import type { NativeEventPayload } from '@argui/host'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
+import type { NativeEventPayload } from '@nullui/host'
 import type { WidgetTheme } from '../shared/theme'
 import { nextEnabledTab } from '../shared/new-controls'
 import { keyName } from '../shared/types'
@@ -12,7 +12,7 @@ export type TabBarProps = TabBarOptions<JSX.Element>
 
 /** Renders a navigation bar whose selection droplet follows taps, drags and arrow keys. */
 export function TabBar(props: TabBarProps): JSX.Element {
-  const id = props.id ?? `argui-tab-bar-${createUniqueId()}`
+  const id = props.id ?? `nullui-tab-bar-${createUniqueId()}`
   const theme = useTheme<WidgetTheme>()
   const width = () => props.width ?? 328
   const height = () => props.height ?? 64

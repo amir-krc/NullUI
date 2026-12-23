@@ -1,5 +1,5 @@
-import { useTheme } from '@argui/solid'
-import { Tooltip, type WidgetTheme } from '@argui/widgets/solid'
+import { useTheme } from '@nullui/solid'
+import { Tooltip, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Demonstrates tooltip surfaces and desktop-only outside-window placement. */
 export function TooltipPage(props: { desktop: boolean }) {

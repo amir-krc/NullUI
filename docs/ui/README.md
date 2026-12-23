@@ -1,7 +1,7 @@
 # UI and widgets
 
-Argui has native Rust UI primitives and TSX adapters for Solid and React. The
-`@argui/widgets` package composes those primitives into themed controls. Choose
+NullUI has native Rust UI primitives and TSX adapters for Solid and React. The
+`@nullui/widgets` package composes those primitives into themed controls. Choose
 the guide for the layer you are changing:
 
 - [Widgets and controls](controls.md): component inventory, state, and TSX use.

@@ -1,9 +1,9 @@
-import { ApplicationServices, NativeHost, createThemeRuntime, type NativeBridge, type NativeNode } from '@argui/host'
-import { ThemeProvider, render, useNativeHost } from '@argui/solid'
-import { widgetThemeDefinition, type WidgetTheme } from '@argui/widgets/solid'
+import { ApplicationServices, NativeHost, createThemeRuntime, type NativeBridge, type NativeNode } from '@nullui/host'
+import { ThemeProvider, render, useNativeHost } from '@nullui/solid'
+import { widgetThemeDefinition, type WidgetTheme } from '@nullui/widgets/solid'
 import { Gallery } from './gallery'
 
-/** Mounts the Solid gallery into a native or browser Argui host. */
+/** Mounts the Solid gallery into a native or browser NullUI host. */
 export function mountGallery(bridge: NativeBridge, expectedAbiHash: string, browser = false): () => void {
   const host = new NativeHost(bridge, expectedAbiHash)
   const runtime = createThemeRuntime<WidgetTheme>(bridge, widgetThemeDefinition)

@@ -1,5 +1,5 @@
-import { useTheme } from '@argui/solid'
-import { Tabs, type WidgetTheme } from '@argui/widgets/solid'
+import { useTheme } from '@nullui/solid'
+import { Tabs, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Demonstrates default and line tabs, including a disabled tab. */
 export function TabsPage() {

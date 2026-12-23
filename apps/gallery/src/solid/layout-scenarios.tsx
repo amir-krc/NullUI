@@ -1,5 +1,5 @@
-import { createSignal, useTheme } from '@argui/solid'
-import { Button, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal, useTheme } from '@nullui/solid'
+import { Button, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Shows the same fixed, flexible, scroll, grid, and logical-inset cases in both adapters. */
 export function LayoutScenarios() {

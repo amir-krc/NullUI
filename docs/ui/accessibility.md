@@ -1,6 +1,6 @@
 # Accessibility
 
-Argui maintains accessibility semantics in the retained UI tree. Native
+NullUI maintains accessibility semantics in the retained UI tree. Native
 windows lower that tree through AccessKit. The Web backend maintains a DOM
 accessibility representation beside the canvas, including real input and
 textarea elements for text editing. The Solid and React generated JSX
@@ -15,8 +15,8 @@ Its visible text is inside the painted rectangle, while the surrounding
 `focusScope` owns click and keyboard activation:
 
 ```tsx solid
-import { createSignal, useTheme } from '@argui/solid'
-import type { WidgetTheme } from '@argui/widgets/solid'
+import { createSignal, useTheme } from '@nullui/solid'
+import type { WidgetTheme } from '@nullui/widgets/solid'
 
 export function SaveAction() {
   const theme = useTheme<WidgetTheme>()

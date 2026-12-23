@@ -1,5 +1,5 @@
 import { performance } from 'node:perf_hooks'
-import { applyInputEdit } from '@argui/host'
+import { applyInputEdit } from '@nullui/host'
 import { InputEditController } from '../src/shared/input-edit'
 
 function report(label: string, samples: number[]) {

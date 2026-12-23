@@ -6,7 +6,7 @@
 starts at the focused node and walks ancestors until a modal boundary. A disabled
 local binding blocks the same action in a parent.
 
-The [runtime action test](../../crates/argui-runtime/tests/model/handler.rs)
+The [runtime action test](../../crates/nullui-runtime/tests/model/handler.rs)
 shows a current `Render` implementation: it creates an action binding with
 `Context::on_action`, attaches `ActionId` to an `Element`, and installs the
 binding through `ActionScope::new`. Keep the action's enabled state and its
@@ -73,8 +73,8 @@ pixel scrolls translate that prepared window and reshape only after the viewport
 crosses its edge. Editing or replacing the controlled value invalidates the
 cached source metadata normally.
 
-Winit keyboard and IME events are normalized by `argui-platform`.
-`argui-runtime` routes them to the focused editor and updates the native IME
+Winit keyboard and IME events are normalized by `nullui-platform`.
+`nullui-runtime` routes them to the focused editor and updates the native IME
 candidate position. Native clipboard uses `arboard`; Web uses the asynchronous
 Clipboard API through the same runtime result path.
 
@@ -128,7 +128,7 @@ The Solid and React gallery's **InputField** pages demonstrate editing,
 search, disabled state, and submit behavior in
 [Solid](../../apps/gallery/src/solid/input-field-page.tsx) and
 [React](../../apps/gallery/src/react/input-field-page.tsx). Rust editor
-behavior is covered by the [text-input tests](../../crates/argui-ui/tests/text_input.rs)
-and the tests under `crates/argui-ui/tests/text_input/`. For GUI checks, follow
+behavior is covered by the [text-input tests](../../crates/nullui-ui/tests/text_input.rs)
+and the tests under `crates/nullui-ui/tests/text_input/`. For GUI checks, follow
 the [private display procedure](../contributing/linux-testing.md) and inspect
 saved captures.

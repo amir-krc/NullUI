@@ -72,7 +72,7 @@ export class NativeHost {
   constructor(private readonly bridge: NativeBridge, expectedAbiHash: string) {
     this.contract = bridge.contract()
     if (this.contract.abiHash !== expectedAbiHash) {
-      throw new Error(`Argui schema hash mismatch: application ${expectedAbiHash}, native ${this.contract.abiHash}`)
+      throw new Error(`NullUI schema hash mismatch: application ${expectedAbiHash}, native ${this.contract.abiHash}`)
     }
     const publicName = /^[a-z][a-zA-Z0-9]*$/
     for (const type of this.contract.natives) {
@@ -102,7 +102,7 @@ export class NativeHost {
     }
     this.enqueue({ kind: 'create', id: node.id, nativeType: type.id })
     if (type.properties.some((property) => property.name === 'id')) {
-      const generated = `argui-${node.id.slot}-${node.id.generation}`
+      const generated = `nullui-${node.id.slot}-${node.id.generation}`
       this.autoIdentities.set(node, generated)
       this.setProperty(node, 'id', generated)
     }
@@ -143,7 +143,7 @@ export class NativeHost {
   /** Sets a schema property or event handler on `node`. */
   setProperty(node: NativeNode, name: string, value: unknown): void {
     if (name === 'id' && value == null) {
-      value = `argui-${node.id.slot}-${node.id.generation}`
+      value = `nullui-${node.id.slot}-${node.id.generation}`
       this.autoIdentities.set(node, value as string)
     }
     if (node.type.name === 'Text' && name === 'text'
@@ -442,8 +442,8 @@ export class NativeHost {
     if (identity) {
       const previousAuto = this.autoIdentities.get(node)
       if (previousAuto) {
-        node.values.set(identity.id, { type: 'String', value: `argui-${node.id.slot}-${node.id.generation}` })
-        this.autoIdentities.set(node, `argui-${node.id.slot}-${node.id.generation}`)
+        node.values.set(identity.id, { type: 'String', value: `nullui-${node.id.slot}-${node.id.generation}` })
+        this.autoIdentities.set(node, `nullui-${node.id.slot}-${node.id.generation}`)
       }
       const value = node.values.get(identity.id)?.value
       if (typeof value === 'string') this.identities.delete(value)
@@ -505,7 +505,7 @@ export class NativeHost {
     }
     const identity = node.type.properties.find((entry) => entry.name === 'id')
     if (identity) {
-      const generated = `argui-${node.id.slot}-${node.id.generation}`
+      const generated = `nullui-${node.id.slot}-${node.id.generation}`
       this.autoIdentities.set(node, generated)
       this.setProperty(node, 'id', generated)
     }

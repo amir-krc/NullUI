@@ -115,17 +115,17 @@ jobs:
       - name: Compare existing crate APIs with crates.io
         run: >-
           cargo semver-checks check-release --workspace --release-type major
-          --exclude argui-media --exclude argui-schema --exclude argui-host
-          --exclude argui-automation --exclude argui-cli
+          --exclude nullui-media --exclude nullui-schema --exclude nullui-host
+          --exclude nullui-automation --exclude nullui-cli
 
   coverage:
     name: Rust coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      ARGUI_NATIVE_TESTS: '1'
-      ARGUI_COVERAGE_TOOLCHAIN: nightly-2026-08-21
-      ARGUI_KEEP_COVERAGE_ARTIFACTS: '1'
+      NULLUI_NATIVE_TESTS: '1'
+      NULLUI_COVERAGE_TOOLCHAIN: nightly-2026-08-21
+      NULLUI_KEEP_COVERAGE_ARTIFACTS: '1'
       LIBGL_ALWAYS_SOFTWARE: '1'
       CARGO_INCREMENTAL: '0'
       CARGO_PROFILE_DEV_DEBUG: '0'
@@ -151,7 +151,7 @@ jobs:
         with:
           version: v0.16.0
       - name: Install pinned coverage toolchain
-        run: rustup toolchain install "$ARGUI_COVERAGE_TOOLCHAIN" --profile minimal --component llvm-tools-preview
+        run: rustup toolchain install "$NULLUI_COVERAGE_TOOLCHAIN" --profile minimal --component llvm-tools-preview
       - uses: taiki-e/install-action@3f74d7c16a4242f1c95561e98edc25d36adb4375 # v2
         with:
           tool: cargo-nextest@0.9.143,cargo-llvm-cov@0.9.0
@@ -252,11 +252,11 @@ jobs:
       - name: Build the generated counter and run the same TSX test
         run: |
           bun install --frozen-lockfile
-          cargo run --locked -p argui-cli -- init solid --dir apps/counter-native --targets native --feature automation --yes --no-install
+          cargo run --locked -p nullui-cli -- init solid --dir apps/counter-native --targets native --feature automation --yes --no-install
           if [ "$RUNNER_OS" = Windows ]; then python_cmd=python; else python_cmd=python3; fi
           "$python_cmd" scripts/ci-local-crates.py >> "$HOME/.cargo/config.toml"
           (cd apps/counter-native && bun install --no-save)
-          if [ "$RUNNER_OS" = Windows ]; then exe=target/debug/argui.exe; else exe=target/debug/argui; fi
+          if [ "$RUNNER_OS" = Windows ]; then exe=target/debug/nullui.exe; else exe=target/debug/nullui; fi
           if [ "$RUNNER_OS" = Linux ]; then
             ./scripts/linux-hidden-display.sh "$exe" test apps/counter-native tests/automation/counter.test.ts --out target/automation-counter
           else
@@ -326,12 +326,12 @@ jobs:
       - name: Generate and verify a browser app
         run: |
           bun install --frozen-lockfile
-          cargo run --locked -p argui-cli -- init solid --dir apps/counter-web --targets web --yes --no-install
+          cargo run --locked -p nullui-cli -- init solid --dir apps/counter-web --targets web --yes --no-install
           python3 scripts/ci-local-crates.py >> "$HOME/.cargo/config.toml"
           cd apps/counter-web
           bun install --no-save
-          ../../target/debug/argui check
-          ../../target/debug/argui build release
+          ../../target/debug/nullui check
+          ../../target/debug/nullui build release
           test -s dist/web/index.html
           test -n "$(find dist/web -name '*.wasm' -print -quit)"
 
@@ -376,7 +376,7 @@ jobs:
           bun run typecheck
           bun run build
           test -s .output/server/index.mjs
-          NUXT_APP_BASE_URL=/argui/ bun run generate
+          NUXT_APP_BASE_URL=/nullui/ bun run generate
           test -s .output/public/index.html
           test -s .output/public/components/index.html
           test -s .output/public/docs/index.html
@@ -431,12 +431,12 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Check Android engine
         run: |
-          cargo check --locked --target aarch64-linux-android -p argui-runtime --features android
-          cargo check --locked --target aarch64-linux-android -p argui-runtime --features android --test mobile
+          cargo check --locked --target aarch64-linux-android -p nullui-runtime --features android
+          cargo check --locked --target aarch64-linux-android -p nullui-runtime --features android --test mobile
       - name: Check iOS engine
         run: |
-          cargo check --locked --target aarch64-apple-ios -p argui-runtime --features ios
-          cargo check --locked --target aarch64-apple-ios -p argui-runtime --features ios --test mobile
+          cargo check --locked --target aarch64-apple-ios -p nullui-runtime --features ios
+          cargo check --locked --target aarch64-apple-ios -p nullui-runtime --features ios --test mobile
 
   android-package:
     name: Android APK and AAB
@@ -479,7 +479,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Build the ARM64 debug APK and release AAB
         env:
-          ARGUI_ANDROID_ABIS: arm64-v8a
+          NULLUI_ANDROID_ABIS: arm64-v8a
         run: |
           ./scripts/android-gallery.sh apk --no-daemon
           ./scripts/android-gallery.sh aab --no-daemon
@@ -490,7 +490,7 @@ jobs:
       - name: Upload installable Android packages
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: argui-solid-gallery-android
+          name: nullui-solid-gallery-android
           path: |
             mobile/android/app/build/outputs/apk/debug/app-debug.apk
             mobile/android/app/build/outputs/bundle/release/app-release.aab
@@ -529,7 +529,7 @@ jobs:
     needs: [security, quality, semver, coverage, desktop, automation, gallery, web, site, mobile, android-package, packages]
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.repository == 'ExtraBinoss/argui' && github.actor == 'ExtraBinoss' &&
+      github.repository == 'kakaxvpn-ctrl/NullUI' && github.actor == 'kakaxvpn-ctrl' &&
       contains(github.event.head_commit.message, '[PUBLISH]')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -608,7 +608,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: ${{ matrix.python }} -m scripts.cli_release check --target ${{ matrix.target }}
       - name: Build CLI
-        run: cargo build --release --locked -p argui-cli --target ${{ matrix.target }}
+        run: cargo build --release --locked -p nullui-cli --target ${{ matrix.target }}
       - name: Package and upload verified CLI
         env:
           GH_TOKEN: ${{ github.token }}

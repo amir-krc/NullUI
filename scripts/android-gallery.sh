@@ -26,7 +26,7 @@ case "$command_name" in
     exec adb "$@" shell am start -W \
       -a android.intent.action.MAIN \
       -c android.intent.category.LAUNCHER \
-      -n 'dev.argui.solidgallery.debug/dev.argui.gallery.EdgeToEdgeNativeActivity'
+      -n 'dev.nullui.solidgallery.debug/dev.nullui.gallery.EdgeToEdgeNativeActivity'
     ;;
   *)
     echo "unknown command: $command_name" >&2

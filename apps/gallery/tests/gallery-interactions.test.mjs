@@ -254,7 +254,7 @@ for (const [adapter, mount] of [['Solid', mountSolid], ['React', mountReact]]) {
         if (previousWindow === undefined) delete globalThis.window
         else globalThis.window = previousWindow
       }
-      assert.deepEqual(opened, [['https://extrabinoss.github.io/argui/']])
+      assert.deepEqual(opened, [['https://kakaxvpn-ctrl.github.io/NullUI/']])
     } finally { dispose() }
   })
 

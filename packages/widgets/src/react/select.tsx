@@ -1,9 +1,9 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
-import { useTheme } from '@argui/react'
+import { useTheme } from '@nullui/react'
 import type { WidgetTheme } from '../shared/theme'
 import { keyName, nextEnabledOption, type SelectOptions } from '../shared/types'
-import type { AssetRef } from '@argui/host'
+import type { AssetRef } from '@nullui/host'
 import { ScrollShadow } from './scroll-shadow'
 import { selectMarqueePeriod, selectMenuOffset } from '../shared/select-layout'
 
@@ -18,7 +18,7 @@ export type SelectProps = SelectOptions & {
 
 /** Renders a keyboard-accessible native option list with controlled or local value. */
 export function Select(props: SelectProps): ReactElement {
-  const generatedId = `argui-select-${useId().replaceAll(':', '')}`
+  const generatedId = `nullui-select-${useId().replaceAll(':', '')}`
   const [id] = useState(() => props.id ?? generatedId)
   const popupId = `${id}-popup`
   const theme = useTheme<WidgetTheme>()

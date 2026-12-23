@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Version-gate and package the Argui CLI for a coordinated GitHub release."""
+"""Version-gate and package the NullUI CLI for a coordinated GitHub release."""
 
 import argparse
 import hashlib
@@ -31,11 +31,11 @@ def run(*args):
 def current_version():
     """Return the shared Rust version after verifying the CLI inherits it."""
     workspace = tomllib.loads((ROOT / 'Cargo.toml').read_text())
-    cli = tomllib.loads((ROOT / 'crates/argui-cli/Cargo.toml').read_text())
+    cli = tomllib.loads((ROOT / 'crates/nullui-cli/Cargo.toml').read_text())
     version = workspace['workspace']['package']['version']
     version_key(version)
     if cli['package'].get('version') != {'workspace': True}:
-        raise ValueError('argui-cli must inherit workspace.package.version')
+        raise ValueError('nullui-cli must inherit workspace.package.version')
     return version
 
 
@@ -54,7 +54,7 @@ def asset_name(tag, target):
     if tag != f'v{current_version()}':
         raise ValueError(f'CLI tag {tag} must match workspace v{current_version()}')
     suffix = 'zip' if 'windows' in target else 'tar.gz'
-    return f'argui-cli-{tag}-{target}.{suffix}'
+    return f'nullui-cli-{tag}-{target}.{suffix}'
 
 
 def verify_release(tag, target):
@@ -87,7 +87,7 @@ def make_archive(tag, target, binary, output):
         raise FileNotFoundError(binary)
     output.mkdir(parents=True, exist_ok=True)
     archive = output / name
-    executable = 'argui.exe' if 'windows' in target else 'argui'
+    executable = 'nullui.exe' if 'windows' in target else 'nullui'
     if name.endswith('.zip'):
         with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as package:
             info = zipfile.ZipInfo(executable)
@@ -117,7 +117,7 @@ def main():
     if args.command == 'check':
         print(f'CLI release verified: {name}')
     elif args.command == 'package':
-        binary = ROOT / 'target' / args.target / 'release' / ('argui.exe' if 'windows' in args.target else 'argui')
+        binary = ROOT / 'target' / args.target / 'release' / ('nullui.exe' if 'windows' in args.target else 'nullui')
         archive, checksum = make_archive(tag, args.target, binary, ROOT / 'target/cli-assets')
         print(f'Packaged {archive} and {checksum}')
     else:

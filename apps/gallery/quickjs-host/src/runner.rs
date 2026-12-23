@@ -31,14 +31,14 @@ use crate::{
     native_metrics::forward_profile,
     telemetry::{ProfileSummary, mark_commit_for_presentation, observe_profile, report_remaining},
 };
-use argui_host::Host;
+use nullui_host::Host;
 #[cfg(target_os = "android")]
-use argui_platform::WindowConfig;
-use argui_platform::WindowKey;
-use argui_render::{BlurAlgorithm, EffectRegistry, RendererConfig};
+use nullui_platform::WindowConfig;
+use nullui_platform::WindowKey;
+use nullui_render::{BlurAlgorithm, EffectRegistry, RendererConfig};
 #[cfg(any(target_os = "linux", target_os = "windows", target_os = "macos"))]
-use argui_runtime::{NativeHostApplicationChannels, run_native_host_application};
-use argui_runtime::{
+use nullui_runtime::{NativeHostApplicationChannels, run_native_host_application};
+use nullui_runtime::{
     NativeHostAssets, NativeHostBatch, NativeHostControl, NativeHostDelivery, RuntimeError,
     WireOperation,
 };
@@ -50,12 +50,12 @@ use js_loop::{JsLoopInbox, ReloadControl, run_js_loop};
 #[cfg(target_os = "android")]
 const NOTO_SANS: &[u8] = include_bytes!("../../../../assets/fonts/NotoSans-Regular.ttf");
 
-/// Returns the gallery blur mode selected by `ARGUI_GALLERY_BLUR`.
+/// Returns the gallery blur mode selected by `NULLUI_GALLERY_BLUR`.
 ///
 /// The default and unrecognized values select automatic mode. This setting
 /// lets native gallery runs compare fixed Gaussian and dual-filter rendering.
 fn gallery_blur_algorithm() -> BlurAlgorithm {
-    match std::env::var("ARGUI_GALLERY_BLUR").as_deref() {
+    match std::env::var("NULLUI_GALLERY_BLUR").as_deref() {
         Ok("gaussian") => BlurAlgorithm::Gaussian,
         Ok("dual") => BlurAlgorithm::DualKawase,
         _ => BlurAlgorithm::Auto,
@@ -73,7 +73,7 @@ pub fn run_desktop() -> Result<(), Box<dyn std::error::Error>> {
 
 /// Runs the desktop gallery with application-registered native services.
 /// `services` contains the operations available to its TSX components.
-/// When `ARGUI_VALIDATE_ONLY` is set, validates `ARGUI_APP_BUNDLE` without
+/// When `NULLUI_VALIDATE_ONLY` is set, validates `NULLUI_APP_BUNDLE` without
 /// creating a window and does not use `services`.
 ///
 /// # Errors
@@ -83,14 +83,14 @@ pub fn run_desktop_with_services(
     services: Arc<ServiceRegistry>,
 ) -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(feature = "automation")]
-    if std::env::var_os("ARGUI_AUTOMATION_TEST").is_some() {
+    if std::env::var_os("NULLUI_AUTOMATION_TEST").is_some() {
         return crate::automation::run();
     }
-    if std::env::var_os("ARGUI_VALIDATE_ONLY").is_some() {
+    if std::env::var_os("NULLUI_VALIDATE_ONLY").is_some() {
         return crate::validate::validate_app_bundle();
     }
     let mut config = gallery_config()?;
-    if let Ok(title) = std::env::var("ARGUI_APP_TITLE") {
+    if let Ok(title) = std::env::var("NULLUI_APP_TITLE") {
         config.windows[0].window.title = title;
     }
     let (application_sender, application_requests) = mpsc::channel();
@@ -100,7 +100,7 @@ pub fn run_desktop_with_services(
     let profiles = Arc::new(Mutex::new(ProfileSummary::default()));
     #[cfg(any(debug_assertions, feature = "dev-metrics"))]
     let observed = Arc::clone(&profiles);
-    let bundle_path = std::env::var_os("ARGUI_APP_BUNDLE")
+    let bundle_path = std::env::var_os("NULLUI_APP_BUNDLE")
         .map(PathBuf::from)
         .or_else(dev_bundle_path);
     let result = run_gallery(
@@ -159,7 +159,7 @@ pub fn run_desktop_with_services(
 /// Returns an error if the schema, gallery bundle, QuickJS engine, or native window cannot start.
 #[cfg(target_os = "android")]
 pub fn run_android(
-    android_app: argui_runtime::mobile::android::AndroidApp,
+    android_app: nullui_runtime::mobile::android::AndroidApp,
 ) -> Result<(), Box<dyn std::error::Error>> {
     #[cfg(any(debug_assertions, feature = "dev-metrics"))]
     let profiles = Arc::new(Mutex::new(ProfileSummary::default()));
@@ -185,16 +185,16 @@ pub fn run_android(
          _service_sender| {
             #[cfg(any(debug_assertions, feature = "dev-metrics"))]
             let frames = AtomicU64::new(0);
-            let text_engine = argui_text::TextEngine::from_embedded_fonts(
+            let text_engine = nullui_text::TextEngine::from_embedded_fonts(
                 [NOTO_SANS],
                 "Noto Sans",
                 "Noto Sans",
                 "Noto Sans",
             );
-            argui_runtime::run_android_native_host_with_text_engine(
+            nullui_runtime::run_android_native_host_with_text_engine(
                 android_app,
                 WindowConfig {
-                    title: "Argui Gallery / QuickJS".into(),
+                    title: "NullUI Gallery / QuickJS".into(),
                     ..WindowConfig::default()
                 },
                 RendererConfig::default()
@@ -251,7 +251,7 @@ fn run_gallery(
     if contract["abiHash"].as_str() != Some(&host.abi_hash().to_string()) {
         return Err("generated JavaScript contract is stale; run bun run generate:jsx".into());
     }
-    let source = match std::env::var_os("ARGUI_APP_BUNDLE") {
+    let source = match std::env::var_os("NULLUI_APP_BUNDLE") {
         Some(path) => std::fs::read_to_string(&path)
             .map_err(|error| format!("{}: {error}", PathBuf::from(path).display()))?,
         None => include_str!("../../dist/gallery-core.mjs").to_owned(),
@@ -343,7 +343,7 @@ fn run_gallery(
         {
             let (startup_batches, startup_operations) = counts.startup();
             eprintln!(
-                "argui-gallery-profile mode=quickjs startup_batches={startup_batches} startup_operations={startup_operations}"
+                "nullui-gallery-profile mode=quickjs startup_batches={startup_batches} startup_operations={startup_operations}"
             );
         }
         let effects = gallery
@@ -385,7 +385,7 @@ fn run_gallery(
     });
     let effects = ready.recv().map_err(|error| error.to_string())??;
 
-    let assets = argui_gallery_assets::load()?;
+    let assets = nullui_gallery_assets::load()?;
     let result = launch(
         host,
         assets,

@@ -204,89 +204,89 @@ dependencies = [
 ]
 
 [[package]]
-name = "argui-accessibility"
+name = "nullui-accessibility"
 version = "0.4.0"
 dependencies = [
  "accesskit",
- "argui-core",
+ "nullui-core",
  "wasm-bindgen",
  "web-sys",
 ]
 
 [[package]]
-name = "argui-animation"
+name = "nullui-animation"
 version = "0.4.0"
 dependencies = [
- "argui-core",
+ "nullui-core",
 ]
 
 [[package]]
-name = "argui-core"
+name = "nullui-core"
 version = "0.4.0"
 
 [[package]]
-name = "argui-effects"
+name = "nullui-effects"
 version = "0.4.0"
 dependencies = [
- "argui-paint",
- "argui-render",
- "argui-ui",
+ "nullui-paint",
+ "nullui-render",
+ "nullui-ui",
 ]
 
 [[package]]
-name = "argui-gallery-assets"
+name = "nullui-gallery-assets"
 version = "0.4.0"
 dependencies = [
- "argui-media",
- "argui-paint",
- "argui-runtime",
+ "nullui-media",
+ "nullui-paint",
+ "nullui-runtime",
 ]
 
 [[package]]
-name = "argui-host"
+name = "nullui-host"
 version = "0.4.0"
 dependencies = [
- "argui-schema",
- "argui-ui",
+ "nullui-schema",
+ "nullui-ui",
  "thiserror 2.0.20",
 ]
 
 [[package]]
-name = "argui-layout"
+name = "nullui-layout"
 version = "0.4.0"
 dependencies = [
- "argui-core",
- "argui-paint",
- "argui-text",
- "argui-ui",
+ "nullui-core",
+ "nullui-paint",
+ "nullui-text",
+ "nullui-ui",
  "taffy",
 ]
 
 [[package]]
-name = "argui-media"
+name = "nullui-media"
 version = "0.4.0"
 dependencies = [
- "argui-core",
- "argui-paint",
+ "nullui-core",
+ "nullui-paint",
  "image",
  "thiserror 2.0.20",
  "usvg",
 ]
 
 [[package]]
-name = "argui-paint"
+name = "nullui-paint"
 version = "0.4.0"
 dependencies = [
- "argui-core",
+ "nullui-core",
 ]
 
 [[package]]
-name = "argui-platform"
+name = "nullui-platform"
 version = "0.4.0"
 dependencies = [
  "android-activity",
  "arboard",
- "argui-core",
+ "nullui-core",
  "ashpd",
  "base64",
  "block2 0.6.2",
@@ -306,12 +306,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "argui-render"
+name = "nullui-render"
 version = "0.4.0"
 dependencies = [
- "argui-core",
- "argui-paint",
- "argui-text",
+ "nullui-core",
+ "nullui-paint",
+ "nullui-text",
  "bytemuck",
  "naga",
  "resvg",
@@ -321,23 +321,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "argui-runtime"
+name = "nullui-runtime"
 version = "0.4.0"
 dependencies = [
  "accesskit",
  "accesskit_winit",
- "argui-accessibility",
- "argui-animation",
- "argui-core",
- "argui-host",
- "argui-layout",
- "argui-paint",
- "argui-platform",
- "argui-render",
- "argui-schema",
- "argui-text",
- "argui-theme",
- "argui-ui",
+ "nullui-accessibility",
+ "nullui-animation",
+ "nullui-core",
+ "nullui-host",
+ "nullui-layout",
+ "nullui-paint",
+ "nullui-platform",
+ "nullui-render",
+ "nullui-schema",
+ "nullui-text",
+ "nullui-theme",
+ "nullui-ui",
  "pollster",
  "serde",
  "serde_json",
@@ -347,46 +347,46 @@ dependencies = [
 ]
 
 [[package]]
-name = "argui-schema"
+name = "nullui-schema"
 version = "0.4.0"
 dependencies = [
- "argui-animation",
- "argui-core",
- "argui-effects",
- "argui-media",
- "argui-paint",
- "argui-text",
- "argui-ui",
+ "nullui-animation",
+ "nullui-core",
+ "nullui-effects",
+ "nullui-media",
+ "nullui-paint",
+ "nullui-text",
+ "nullui-ui",
  "thiserror 2.0.20",
 ]
 
 [[package]]
-name = "argui-text"
+name = "nullui-text"
 version = "0.4.0"
 dependencies = [
- "argui-core",
+ "nullui-core",
  "cosmic-text",
  "swash",
  "unicode-segmentation",
 ]
 
 [[package]]
-name = "argui-theme"
+name = "nullui-theme"
 version = "0.4.0"
 dependencies = [
- "argui-core",
- "argui-paint",
+ "nullui-core",
+ "nullui-paint",
 ]
 
 [[package]]
-name = "argui-ui"
+name = "nullui-ui"
 version = "0.4.0"
 dependencies = [
- "argui-accessibility",
- "argui-animation",
- "argui-core",
- "argui-paint",
- "argui-text",
+ "nullui-accessibility",
+ "nullui-animation",
+ "nullui-core",
+ "nullui-paint",
+ "nullui-text",
  "taffy",
  "unicode-segmentation",
  "web-time",

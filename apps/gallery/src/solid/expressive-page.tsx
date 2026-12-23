@@ -1,7 +1,7 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import type { BrushValue } from '@argui/host'
-import { Button, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import type { BrushValue } from '@nullui/host'
+import { Button, type WidgetTheme } from '@nullui/widgets/solid'
 
 const edge: BrushValue = { kind: 'linear', angle: 0, space: 'oklab', stops: [
   { offset: 0, color: '#35383d' }, { offset: 0.36, color: '#35383d' },

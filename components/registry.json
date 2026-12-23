@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "arguiVersion": "0.4.0",
+  "nulluiVersion": "0.4.0",
   "files": {
     "react/button-group.tsx": "ed7b30bcdf94e17301e7295e513c77878c228118d99823fd263503caaa081d31",
     "react/button.tsx": "fe45a0d836c75cc2580aa6cff4b995d39df191915fbb06ff5a4869ab4c9116ab",
@@ -28,8 +28,8 @@
     "button": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/button.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/button.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/button.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/button.tsx"
       },
       "solid": [
         "shared/button-paint.ts",
@@ -49,8 +49,8 @@
     "button-group": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/button-group.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/button-group.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/button-group.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/button-group.tsx"
       },
       "solid": [
         "shared/theme.ts",
@@ -66,8 +66,8 @@
     "input-field": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/input-field.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/input-field.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/input-field.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/input-field.tsx"
       },
       "solid": [
         "shared/button-paint.ts",
@@ -93,8 +93,8 @@
     "popover": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/popover.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/popover.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/popover.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/popover.tsx"
       },
       "solid": [
         "shared/button-paint.ts",
@@ -116,8 +116,8 @@
     "scroll-shadow": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/scroll-shadow.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/scroll-shadow.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/scroll-shadow.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/scroll-shadow.tsx"
       },
       "solid": [
         "shared/theme.ts",
@@ -131,8 +131,8 @@
     "select": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/select.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/select.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/select.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/select.tsx"
       },
       "solid": [
         "shared/theme.ts",
@@ -148,8 +148,8 @@
     "tooltip": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/tooltip.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/tooltip.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/tooltip.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/tooltip.tsx"
       },
       "solid": [
         "shared/theme.ts",
@@ -165,8 +165,8 @@
     "virtual-list": {
       "version": "0.4.0",
       "source": {
-        "solid": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/solid/virtual-list.tsx",
-        "react": "https://github.com/ExtraBinoss/argui/blob/v0.4.0/packages/widgets/src/react/virtual-list.tsx"
+        "solid": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/solid/virtual-list.tsx",
+        "react": "https://github.com/kakaxvpn-ctrl/NullUI/blob/v0.4.0/packages/widgets/src/react/virtual-list.tsx"
       },
       "solid": [
         "solid/virtual-list.tsx"

@@ -1,7 +1,7 @@
 # GPU canvases
 
 A GPU canvas embeds application-authored WGPU compute and render commands in
-the normal retained Argui scene. It is intended for editor viewports, maps,
+the normal retained NullUI scene. It is intended for editor viewports, maps,
 games, scientific visualization and other bounded views whose pixels are more
 naturally produced on the GPU than as ordinary UI primitives.
 
@@ -11,10 +11,10 @@ Use the smallest rendering boundary that fits the content:
 | --- | --- |
 | Text, fills, borders, images or vectors | normal `Element` primitives |
 | New renderer-independent layout or paint behavior | `CustomElement` |
-| Post-process an Argui layer | a registered custom effect |
+| Post-process an NullUI layer | a registered custom effect |
 | Encode application compute/render work into a retained texture | `Element::gpu_canvas` |
 
-A canvas does not give the application a second window surface. Argui still
+A canvas does not give the application a second window surface. NullUI still
 selects the backend and adapter, creates the device, acquires the surface,
 submits command buffers in order and presents. The application receives a
 borrowed encoder and an offscreen target view only while a dirty canvas is
@@ -50,7 +50,7 @@ Registry labels are stable diagnostic names; they are not cache keys.
 
 ```rust,ignore
 use std::sync::{Arc, RwLock};
-use argui_render::{
+use nullui_render::{
     GpuCanvasDeviceContext, GpuCanvasError, GpuCanvasFactory,
     GpuCanvasRegistration, GpuCanvasRegistry, GpuCanvasRenderContext,
     GpuCanvasRenderer, RendererConfig, wgpu,
@@ -97,7 +97,7 @@ impl GpuCanvasRenderer for CanvasRenderer {
                 view: target,
                 depth_slice: None,
                 resolve_target: None,
-                // Argui already cleared dirty targets to transparent.
+                // NullUI already cleared dirty targets to transparent.
                 ops: wgpu::Operations {
                     load: wgpu::LoadOp::Load,
                     store: wgpu::StoreOp::Store,
@@ -123,7 +123,7 @@ let renderer = RendererConfig::default()
     .gpu_canvases(registry);
 ```
 
-Use `argui_render::wgpu`, not a separately versioned direct WGPU dependency.
+Use `nullui_render::wgpu`, not a separately versioned direct WGPU dependency.
 The re-export is the exact version used by the public contexts and descriptor
 types.
 
@@ -137,7 +137,7 @@ format are unchanged; a new device creates factories and textures again.
 Pass the registration ID and the scene's current pixel-content revision:
 
 ```rust,ignore
-use argui_ui::{Element, GpuCanvasSpec, percent};
+use nullui_ui::{Element, GpuCanvasSpec, percent};
 
 let viewport = Element::gpu_canvas(
     GpuCanvasSpec::new(canvas_id)
@@ -153,7 +153,7 @@ It is an ordinary leaf. Width, height, transforms, opacity, rounded corners,
 overflow clips, effect layers, hit testing, gestures, focus and semantics use
 the same APIs as other elements. Later siblings and higher `z_index` content
 compose above it. Canvas pixels do not generate semantics: give the leaf a
-label and focus policy, and provide accessible Argui controls or semantic
+label and focus policy, and provide accessible NullUI controls or semantic
 overlays for important actions.
 
 ## Place a native viewport from TSX
@@ -198,14 +198,14 @@ when no surface displays it. On playback stop, call `mailbox.clear()`. No
 decoded pixels, texture handles or player clock cross the JS host boundary.
 When layout or DPI changes, `GpuCanvasRenderContext::physical_extent()` gives
 the exact new target size to the callback. The producer may use that size to
-request a different decoder output resolution. Argui reallocates the retained
+request a different decoder output resolution. NullUI reallocates the retained
 target only when its physical extent changes.
 
 `CustomPaintContext::gpu_canvas(slot, bounds, spec)` is the advanced path for a
 custom element that emits several primitives. The local `slot` distinguishes
 canvases owned by the same retained node. Reusing a slot in one frame is a
 recoverable descriptor conflict. The helper deliberately remains WGPU-free so
-`argui-ui`, custom layout, tests and paint caching do not depend on renderer
+`nullui-ui`, custom layout, tests and paint caching do not depend on renderer
 handles or device lifetime.
 
 ## Context ownership and submission
@@ -224,7 +224,7 @@ The lifetime boundary is strict:
 
 - Do not retain the encoder or target view after `render` returns.
 - Do not call `Queue::submit`, acquire a surface, present, or block in device
-  polling. Argui submits successful canvas command buffers before the
+  polling. NullUI submits successful canvas command buffers before the
   compositor in one ordered submission.
 - Queue `write_buffer` and `write_texture` calls are supported. Release model
   locks before returning so submission and presentation never wait on user
@@ -233,7 +233,7 @@ The lifetime boundary is strict:
   `GpuCanvasError`, that entire encoder is discarded and other canvases and UI
   still render.
 
-Each dirty canvas gets a separately labelled encoder. Argui clears a newly
+Each dirty canvas gets a separately labelled encoder. NullUI clears a newly
 allocated or dirty target to transparent before calling the renderer.
 
 On native targets a canvas renderer is `Send + Sync`, preserving the native
@@ -244,7 +244,7 @@ method names are otherwise identical.
 ## Revisions, resize and animation
 
 `content_revision` is application-owned. Increment it whenever data read by the
-callback changes. Keep it fixed for an unchanged scene. Argui invokes the
+callback changes. Keep it fixed for an unchanged scene. NullUI invokes the
 callback when any pixel-producing input changes:
 
 - no successful texture exists yet;
@@ -260,7 +260,7 @@ are invalidated when canvas content or composition changes.
 
 Animation remains model-driven. While running, request animation frames,
 advance the scene and revision, then notify the model. While paused, request no
-frames and keep the revision fixed. Unrelated Argui redraws then count as cache
+frames and keep the revision fixed. Unrelated NullUI redraws then count as cache
 hits and do not invoke custom GPU work.
 
 ## Texture size and memory
@@ -293,7 +293,7 @@ that measurement is required.
 
 The target uses the renderer surface's sRGB view format and is sampled with
 `ImageSampling::Linear` by default. `Nearest` is available for pixel art and
-discrete data. Shader outputs follow Argui's primitive contract: straight
+discrete data. Shader outputs follow NullUI's primitive contract: straight
 linear RGBA, with normal alpha blending into premultiplied linear intermediate
 targets. Return transparent colors with RGB already describing their straight
 color; do not pre-darken edges by premultiplying them in the shader.
@@ -309,7 +309,7 @@ Factories that need more than the WebGPU baseline declare requirements before
 device creation:
 
 ```rust,ignore
-use argui_render::{GpuCanvasRequirements, wgpu};
+use nullui_render::{GpuCanvasRequirements, wgpu};
 
 fn requirements(&self) -> GpuCanvasRequirements {
     GpuCanvasRequirements::default()
@@ -346,7 +346,7 @@ after main-window and native-popup renders and emits
 `RuntimeEvent::GpuCanvasFailed` / `GpuCanvasRecovered`, or the corresponding
 window-scoped variants. Identical failures are not repeated every frame. A
 later successful revision emits one recovery event. Applications can use that
-event to place a normal Argui error panel above the canvas.
+event to place a normal NullUI error panel above the canvas.
 
 Native popups localize canvas transforms and clips like images and vectors.
 Each popup owns its surface-local renderer/cache and reports its diagnostic
@@ -354,16 +354,16 @@ through the runtime rather than silently dropping the canvas.
 
 ## Input, accessibility and testing
 
-A GPU canvas introduces no private input system. Attach normal Argui pointer,
+A GPU canvas introduces no private input system. Attach normal NullUI pointer,
 wheel, gesture, focus, keyboard and semantic handlers. Always provide keyboard
 alternatives for visible navigation controls. Expose important scene actions
-as Argui buttons or semantic overlays; pixels alone have no accessible meaning.
+as NullUI buttons or semantic overlays; pixels alone have no accessible meaning.
 
 GPU-free UI/layout tests treat the element as an opaque leaf and can verify
 layout, hit testing, focus, handlers and semantics without a renderer.
 Downstream GPU-free harnesses should keep that boundary rather than execute
 WGPU callbacks. Renderer pixel, blending, effect and callback-order correctness
-belongs in `argui-render` GPU tests. On Linux, run graphical checks through
+belongs in `nullui-render` GPU tests. On Linux, run graphical checks through
 `scripts/linux-hidden-display.sh` and inspect saved captures.
 
 ## Acceptance measurements
@@ -376,7 +376,7 @@ benchmarks:
 | --- | --- |
 | First 48×32 canvas creation and callback, debug GPU test | 7.182 ms CPU prepare/encode |
 | Same canvas after a content-revision change, pipelines already warm | 0.517 ms CPU prepare/encode |
-| Unchanged Argui redraw | callback count stayed at 1; one cache hit and zero dirty renders |
+| Unchanged NullUI redraw | callback count stayed at 1; one cache hit and zero dirty renders |
 | Retained 48×32 BGRA target | 6,144 bytes, unchanged across the cache hit |
 | Browser pause after pending frames settled | zero new `requestAnimationFrame` callbacks over 700 ms |
 | Native release executable | 29,784,472 bytes |

@@ -35,8 +35,8 @@ During implementation, run the smallest affected crate with the final feature
 set so Cargo can reuse its artifacts:
 
 ```sh
-cargo nextest run -p argui-ui --all-features
-cargo clippy -p argui-ui --all-targets --all-features -- -D warnings
+cargo nextest run -p nullui-ui --all-features
+cargo clippy -p nullui-ui --all-targets --all-features -- -D warnings
 ```
 
 For a graphical change, follow [Linux graphical testing](linux-testing.md).
@@ -64,7 +64,7 @@ cargo install cargo-nextest --locked
 ./scripts/check-coverage.sh
 ```
 
-Set `ARGUI_NATIVE_TESTS=1` to include native lifecycle, WebView, popup, input,
+Set `NULLUI_NATIVE_TESTS=1` to include native lifecycle, WebView, popup, input,
 and renderer checks. Run that mode inside the private display.
 
 ## Final gate
@@ -73,7 +73,7 @@ Run the complete gate exactly once after implementation and immediately before
 committing:
 
 ```sh
-./scripts/linux-hidden-display.sh env ARGUI_NATIVE_TESTS=1 ./scripts/quality.sh
+./scripts/linux-hidden-display.sh env NULLUI_NATIVE_TESTS=1 ./scripts/quality.sh
 ```
 
 The script runs:

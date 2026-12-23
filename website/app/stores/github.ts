@@ -8,7 +8,7 @@ export const useGithubStore = defineStore('github', {
       this.loading = true
       this.fetchedAt = Date.now()
       try {
-        const response = await fetch('https://api.github.com/repos/ExtraBinoss/argui', {
+        const response = await fetch('https://api.github.com/repos/kakaxvpn-ctrl/NullUI', {
           headers: { Accept: 'application/vnd.github+json' },
         })
         if (!response.ok) throw new Error(`GitHub returned ${response.status}`)

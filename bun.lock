@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "argui-js",
+      "name": "nullui-js",
       "devDependencies": {
         "@types/bun": "1.3.11",
         "@types/react": "19.2.0",
@@ -13,13 +13,13 @@
       },
     },
     "apps/gallery": {
-      "name": "@argui/gallery",
+      "name": "@nullui/gallery",
       "version": "0.4.0",
       "dependencies": {
-        "@argui/host": "workspace:*",
-        "@argui/react": "workspace:*",
-        "@argui/solid": "workspace:*",
-        "@argui/widgets": "workspace:*",
+        "@nullui/host": "workspace:*",
+        "@nullui/react": "workspace:*",
+        "@nullui/solid": "workspace:*",
+        "@nullui/widgets": "workspace:*",
         "react": "19.2.0",
         "solid-js": "1.9.15",
       },
@@ -28,14 +28,14 @@
       },
     },
     "packages/host": {
-      "name": "@argui/host",
+      "name": "@nullui/host",
       "version": "0.4.0",
       "bin": {
-        "argui-generate-jsx": "./scripts/generate-custom-jsx.mjs",
+        "nullui-generate-jsx": "./scripts/generate-custom-jsx.mjs",
       },
     },
     "packages/i18n": {
-      "name": "@argui/i18n",
+      "name": "@nullui/i18n",
       "version": "0.4.0",
       "peerDependencies": {
         "react": "19.2.0",
@@ -47,10 +47,10 @@
       ],
     },
     "packages/react": {
-      "name": "@argui/react",
+      "name": "@nullui/react",
       "version": "0.4.0",
       "dependencies": {
-        "@argui/host": "workspace:*",
+        "@nullui/host": "workspace:*",
         "react": "19.2.0",
         "react-reconciler": "0.33.0",
       },
@@ -60,43 +60,43 @@
       },
     },
     "packages/solid": {
-      "name": "@argui/solid",
+      "name": "@nullui/solid",
       "version": "0.4.0",
       "dependencies": {
-        "@argui/host": "workspace:*",
+        "@nullui/host": "workspace:*",
         "solid-js": "1.9.15",
       },
     },
     "packages/test": {
-      "name": "@argui/test",
+      "name": "@nullui/test",
       "version": "0.4.0",
     },
     "packages/widgets": {
-      "name": "@argui/widgets",
+      "name": "@nullui/widgets",
       "version": "0.4.0",
       "dependencies": {
-        "@argui/host": "workspace:*",
-        "@argui/react": "workspace:*",
-        "@argui/solid": "workspace:*",
+        "@nullui/host": "workspace:*",
+        "@nullui/react": "workspace:*",
+        "@nullui/solid": "workspace:*",
         "react": "19.2.0",
         "solid-js": "1.9.15",
       },
     },
   },
   "packages": {
-    "@argui/gallery": ["@argui/gallery@workspace:apps/gallery"],
+    "@nullui/gallery": ["@nullui/gallery@workspace:apps/gallery"],
 
-    "@argui/host": ["@argui/host@workspace:packages/host"],
+    "@nullui/host": ["@nullui/host@workspace:packages/host"],
 
-    "@argui/i18n": ["@argui/i18n@workspace:packages/i18n"],
+    "@nullui/i18n": ["@nullui/i18n@workspace:packages/i18n"],
 
-    "@argui/react": ["@argui/react@workspace:packages/react"],
+    "@nullui/react": ["@nullui/react@workspace:packages/react"],
 
-    "@argui/solid": ["@argui/solid@workspace:packages/solid"],
+    "@nullui/solid": ["@nullui/solid@workspace:packages/solid"],
 
-    "@argui/test": ["@argui/test@workspace:packages/test"],
+    "@nullui/test": ["@nullui/test@workspace:packages/test"],
 
-    "@argui/widgets": ["@argui/widgets@workspace:packages/widgets"],
+    "@nullui/widgets": ["@nullui/widgets@workspace:packages/widgets"],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 

@@ -119,7 +119,7 @@ export interface WireValue {
   value: unknown
 }
 
-/** One operation matching a variant of `argui_host::Operation`. */
+/** One operation matching a variant of `nullui_host::Operation`. */
 export type Operation =
   | { kind: 'create'; id: HostId; nativeType: number }
   | { kind: 'setProperty'; id: HostId; property: number; value: WireValue | null }
@@ -168,12 +168,12 @@ export interface NativeDelivery {
   payload?: unknown
 }
 
-/** The QuickJS binding to `argui_host::Host`. */
+/** The QuickJS binding to `nullui_host::Host`. */
 export interface NativeBridge {
   contract(): NativeContract
   commit(operations: readonly Operation[]): void
   subscribe(deliver: (event: NativeDelivery) => void): () => void
-  /** Application-owned theme session backed by `argui-theme`. */
+  /** Application-owned theme session backed by `nullui-theme`. */
   theme?: ThemeBridge
   /** Starts an application request separately from UI transactions. */
   request?(request: ServiceRequest): void

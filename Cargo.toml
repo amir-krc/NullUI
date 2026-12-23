@@ -1,26 +1,26 @@
 [workspace]
 members = [
-    "crates/argui-accessibility",
-    "crates/argui-animation",
-    "crates/argui-automation",
-    "crates/argui-core",
-    "crates/argui-cli",
-    "crates/argui-effects",
-    "crates/argui-host",
-    "crates/argui-i18n",
-    "crates/argui-media",
-    "crates/argui-inspect",
-    "crates/argui-layout",
-    "crates/argui-paint",
-    "crates/argui-platform",
-    "crates/argui-render",
-    "crates/argui-runtime",
-    "crates/argui-schema",
-    "crates/argui-text",
-    "crates/argui-theme",
-    "crates/argui-ui",
-    "crates/argui-updater",
-    "crates/argui-webview",
+    "crates/nullui-accessibility",
+    "crates/nullui-animation",
+    "crates/nullui-automation",
+    "crates/nullui-core",
+    "crates/nullui-cli",
+    "crates/nullui-effects",
+    "crates/nullui-host",
+    "crates/nullui-i18n",
+    "crates/nullui-media",
+    "crates/nullui-inspect",
+    "crates/nullui-layout",
+    "crates/nullui-paint",
+    "crates/nullui-platform",
+    "crates/nullui-render",
+    "crates/nullui-runtime",
+    "crates/nullui-schema",
+    "crates/nullui-text",
+    "crates/nullui-theme",
+    "crates/nullui-ui",
+    "crates/nullui-updater",
+    "crates/nullui-webview",
 ]
 resolver = "3"
 
@@ -29,31 +29,31 @@ version = "0.4.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/ExtraBinoss/argui"
-homepage = "https://extrabinoss.github.io/argui/"
+repository = "https://github.com/kakaxvpn-ctrl/NullUI"
+homepage = "https://kakaxvpn-ctrl.github.io/NullUI/"
 readme = "README.md"
 
 [workspace.dependencies]
-argui-accessibility = { path = "crates/argui-accessibility", version = "0.4.0" }
-argui-animation = { path = "crates/argui-animation", version = "0.4.0" }
-argui-automation = { path = "crates/argui-automation", version = "0.4.0" }
-argui-core = { path = "crates/argui-core", version = "0.4.0" }
-argui-effects = { path = "crates/argui-effects", version = "0.4.0" }
-argui-host = { path = "crates/argui-host", version = "0.4.0" }
-argui-layout = { path = "crates/argui-layout", version = "0.4.0" }
-argui-media = { path = "crates/argui-media", version = "0.4.0", default-features = false }
-argui-i18n = { path = "crates/argui-i18n", version = "0.4.0" }
-argui-inspect = { path = "crates/argui-inspect", version = "0.4.0" }
-argui-paint = { path = "crates/argui-paint", version = "0.4.0" }
-argui-platform = { path = "crates/argui-platform", version = "0.4.0" }
-argui-render = { path = "crates/argui-render", version = "0.4.0" }
-argui-runtime = { path = "crates/argui-runtime", version = "0.4.0" }
-argui-schema = { path = "crates/argui-schema", version = "0.4.0" }
-argui-text = { path = "crates/argui-text", version = "0.4.0" }
-argui-theme = { path = "crates/argui-theme", version = "0.4.0" }
-argui-ui = { path = "crates/argui-ui", version = "0.4.0" }
-argui-updater = { path = "crates/argui-updater", version = "0.4.0" }
-argui-webview = { path = "crates/argui-webview", version = "0.4.0" }
+nullui-accessibility = { path = "crates/nullui-accessibility", version = "0.4.0" }
+nullui-animation = { path = "crates/nullui-animation", version = "0.4.0" }
+nullui-automation = { path = "crates/nullui-automation", version = "0.4.0" }
+nullui-core = { path = "crates/nullui-core", version = "0.4.0" }
+nullui-effects = { path = "crates/nullui-effects", version = "0.4.0" }
+nullui-host = { path = "crates/nullui-host", version = "0.4.0" }
+nullui-layout = { path = "crates/nullui-layout", version = "0.4.0" }
+nullui-media = { path = "crates/nullui-media", version = "0.4.0", default-features = false }
+nullui-i18n = { path = "crates/nullui-i18n", version = "0.4.0" }
+nullui-inspect = { path = "crates/nullui-inspect", version = "0.4.0" }
+nullui-paint = { path = "crates/nullui-paint", version = "0.4.0" }
+nullui-platform = { path = "crates/nullui-platform", version = "0.4.0" }
+nullui-render = { path = "crates/nullui-render", version = "0.4.0" }
+nullui-runtime = { path = "crates/nullui-runtime", version = "0.4.0" }
+nullui-schema = { path = "crates/nullui-schema", version = "0.4.0" }
+nullui-text = { path = "crates/nullui-text", version = "0.4.0" }
+nullui-theme = { path = "crates/nullui-theme", version = "0.4.0" }
+nullui-ui = { path = "crates/nullui-ui", version = "0.4.0" }
+nullui-updater = { path = "crates/nullui-updater", version = "0.4.0" }
+nullui-webview = { path = "crates/nullui-webview", version = "0.4.0" }
 
 bytemuck = { version = "=1.25.2", features = ["derive"] }
 arboard = { version = "=3.6.1", default-features = false, features = ["wayland-data-control"] }

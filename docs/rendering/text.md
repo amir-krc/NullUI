@@ -1,6 +1,6 @@
 # Text fidelity
 
-Argui shapes logical text with `cosmic-text 0.19` and renders physical glyphs
+NullUI shapes logical text with `cosmic-text 0.19` and renders physical glyphs
 with `wgpu 30`. Widgets and native primitives use the same renderer. Text layout,
 CPU raster images, and GPU atlas residency have independent caches.
 
@@ -30,7 +30,7 @@ Authored transform changes on text subtrees repaint as well. This resolves
 the resting text at its final physical size instead of keeping a scaled layer.
 
 The renderer uses Cosmic's horizontal subpixel bins and vertical hinting
-policy. It does not introduce a second subpixel grid. It also keeps Argui's
+policy. It does not introduce a second subpixel grid. It also keeps NullUI's
 backdrop-aware coverage correction for consistent stroke weight over opaque
 light, dark, and colored surfaces. Paint colors retain their floating-point
 precision rather than passing through an 8-bit shaping color.
@@ -73,7 +73,7 @@ before and after an operation.
 `RenderProfile::text_atlas` exposes current GPU entries and allocated bytes,
 plus per-frame hits, raster requests, uploaded bytes, and page evictions.
 DevTools shows these in Rendering & memory and includes glyph texture bytes
-in its tracked GPU total. Trace export uses `argui-gpu-trace-v5` to preserve
+in its tracked GPU total. Trace export uses `nullui-gpu-trace-v5` to preserve
 the additional counters.
 
 After warmup, an unchanged scene should require no shaping, rasterization,
@@ -94,7 +94,7 @@ Inspect the saved PNGs; successful GPU submission alone is insufficient.
 ## Design references
 
 The implementation adapts the supplied cosmic-text/WGPU renderer plan to
-Argui's existing boundaries. The comparison with Warp used revision
+NullUI's existing boundaries. The comparison with Warp used revision
 `f4f9b8838f65b106cfafadc0f622f0c72d82beef`:
 
 - [Warp glyph cache](https://github.com/warpdotdev/warp/blob/f4f9b8838f65b106cfafadc0f622f0c72d82beef/crates/warpui/src/rendering/glyph_cache.rs)
@@ -106,5 +106,5 @@ Argui's existing boundaries. The comparison with Warp used revision
 
 The separate R8 atlas, explicit memory limits, and bounded CPU raster tier
 come from the supplied plan; they are not claims about features in Warp's
-referenced implementation. Argui retains its own shaping, clipping,
+referenced implementation. NullUI retains its own shaping, clipping,
 compositing, and backdrop correction rather than replacing them wholesale.

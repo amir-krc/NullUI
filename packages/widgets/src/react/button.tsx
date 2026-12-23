@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
-import { useTheme } from '@argui/react'
+import { useTheme } from '@nullui/react'
 import type { WidgetTheme } from '../shared/theme'
 import { buttonPaint, buttonRadius, buttonSize } from '../shared/button-paint'
 import type { ButtonOptions } from '../shared/types'
@@ -11,7 +11,7 @@ export type ButtonProps = ButtonOptions & { children: ReactNode }
 
 /** Renders a native button whose hover and press colors stay in the renderer. */
 export function Button(props: ButtonProps): ReactElement {
-  const generatedId = `argui-button-${useId().replaceAll(':', '')}`
+  const generatedId = `nullui-button-${useId().replaceAll(':', '')}`
   const [id] = useState(() => props.id ?? generatedId)
   const theme = useTheme<WidgetTheme>()
   const paint = buttonPaint(props.variant, theme, props.pressed)

@@ -1,9 +1,9 @@
 # Native Android and iOS
 
-Argui's Rust engine can be embedded in native applications. The repository's
+NullUI's Rust engine can be embedded in native applications. The repository's
 maintained mobile sample is the Solid TSX gallery on Android: its Gradle shell
 starts a Rust QuickJS host, which runs the gallery bundle through the shared
-host contract. Optional `argui-runtime` entry modules support applications
+host contract. Optional `nullui-runtime` entry modules support applications
 that build their own native integrations. This repository does
 not include an iOS app shell or Xcode project.
 
@@ -11,9 +11,9 @@ not include an iOS app shell or Xcode project.
 
 CI currently proves that:
 
-- the `argui-runtime/android` entry and gallery QuickJS host cross-compile for Android;
+- the `nullui-runtime/android` entry and gallery QuickJS host cross-compile for Android;
 - Gradle creates a debug APK and unsigned release AAB for the Android gallery;
-- the `argui-runtime/ios` entry cross-compiles for iOS.
+- the `nullui-runtime/ios` entry cross-compiles for iOS.
 
 CI does not package an iOS application. Physical-device startup, input,
 lifecycle, TalkBack/VoiceOver, document services, and owner signing still need
@@ -24,7 +24,7 @@ until those checks are complete.
 
 For a Rust application, keep its `AppModel`, `ApplicationConfig`, renderer
 configuration, and optional `TextEngine` in a library shared by launchers.
-A desktop launcher calls `argui_runtime::run_application_with_text_engine`;
+A desktop launcher calls `nullui_runtime::run_application_with_text_engine`;
 mobile launchers use the target-specific entry points below. Embed resources
 needed at startup with `include_bytes!`.
 
@@ -33,14 +33,14 @@ the engine and platform features it uses:
 
 ```toml
 [dependencies]
-argui-core = "0.4.0"
-argui-runtime = "0.4.0"
+nullui-core = "0.4.0"
+nullui-runtime = "0.4.0"
 
 [target.'cfg(target_os = "android")'.dependencies]
-argui-runtime = { version = "0.4.0", features = ["android"] }
+nullui-runtime = { version = "0.4.0", features = ["android"] }
 
 [target.'cfg(target_os = "ios")'.dependencies]
-argui-runtime = { version = "0.4.0", features = ["ios"] }
+nullui-runtime = { version = "0.4.0", features = ["ios"] }
 ```
 
 The TSX application path is separate: `apps/gallery` shares the Rust host and
@@ -49,7 +49,7 @@ renderer while its Solid or React bundle defines the application UI. See the
 
 ## Android
 
-`argui-runtime::mobile::android` connects Android's `NativeActivity` to the Winit lifecycle.
+`nullui-runtime::mobile::android` connects Android's `NativeActivity` to the Winit lifecycle.
 A Rust application crate builds a `cdylib` named `main` and exports the activity
 entry symbol:
 
@@ -59,16 +59,16 @@ name = "main"
 crate-type = ["cdylib"]
 ```
 
-Export the entry with `argui_runtime::android_main!(launch)`, where `launch`
-accepts `argui_runtime::mobile::android::AndroidApp` and returns a `Result`.
-Inside it, call `argui_runtime::mobile::android::run_application_with_text_engine`
+Export the entry with `nullui_runtime::android_main!(launch)`, where `launch`
+accepts `nullui_runtime::mobile::android::AndroidApp` and returns a `Result`.
+Inside it, call `nullui_runtime::mobile::android::run_application_with_text_engine`
 with the activity, application configuration, renderer configuration, text
 engine, model, and runtime-event callback. The repository's concrete Android
 host is [the gallery runner](../apps/gallery/quickjs-host/src/runner.rs) with
 its [entry macro](../apps/gallery/quickjs-host/src/lib.rs).
 
 The repository shell is in `mobile/android`. Its small Java `NativeActivity`
-subclass sets up the edge-to-edge gallery; Winit and Argui render the UI. The
+subclass sets up the edge-to-edge gallery; Winit and NullUI render the UI. The
 Gradle build compiles `apps/gallery/quickjs-host` for the selected ABIs and
 packages it as `libmain.so`. Bun builds the Solid or React TSX bundle; it is not
 embedded in the app.
@@ -93,7 +93,7 @@ losing window focus hides it. A custom iOS host using Winit uses its UIKit
 first-responder path when the app loses and regains focus.
 
 The Android shell also packages a `dataSync` foreground service for explicitly
-started background work. `argui_platform::mobile::MobileActivity` starts it
+started background work. `nullui_platform::mobile::MobileActivity` starts it
 with an ongoing progress notification and a monochrome icon. On Android 13 and
 later, the app asks for notification permission before starting; if the user
 declines, enable notifications in system settings and try again. Start this API
@@ -101,13 +101,13 @@ from a visible user action. For apps targeting Android 15 or later, Android
 limits background `dataSync` foreground-service use to a cumulative six hours
 per 24-hour period; see [Android's foreground-service timeout rules](https://developer.android.com/develop/background-work/services/fgs/timeout).
 The notification does not make indefinite background work permitted.
-Other Android shells do not need the repository helper to run Argui, but must
-package `crates/argui-runtime/src/mobile/android/java` and declare the service,
+Other Android shells do not need the repository helper to run NullUI, but must
+package `crates/nullui-runtime/src/mobile/android/java` and declare the service,
 permissions, and notification icon before calling `MobileActivity::begin`.
 
 ## iOS
 
-`argui-runtime::mobile::ios` exports a C-callable Rust entry point. A consuming application
+`nullui-runtime::mobile::ios` exports a C-callable Rust entry point. A consuming application
 builds a static library:
 
 ```toml
@@ -115,12 +115,12 @@ builds a static library:
 crate-type = ["staticlib"]
 ```
 
-Export an entry with `argui_runtime::ios_main!(name, launch)`, where `launch`
+Export an entry with `nullui_runtime::ios_main!(name, launch)`, where `launch`
 takes no arguments and returns a `Result`. The launch function can call
-`argui_runtime::mobile::ios::run_application_with_text_engine` with the
+`nullui_runtime::mobile::ios::run_application_with_text_engine` with the
 application configuration, renderer configuration, text engine, model, and
 runtime-event callback. The macro contract is cross-compiled in
-[the runtime mobile tests](../crates/argui-runtime/tests/mobile/ios.rs).
+[the runtime mobile tests](../crates/nullui-runtime/tests/mobile/ios.rs).
 
 The consuming Xcode project calls the exported `name`; Winit starts
 `UIApplicationMain` and owns the UIKit window. The application owner provides
@@ -135,8 +135,8 @@ and left insets. Apply them to readable content while keeping a full-bleed
 background outside:
 
 ```rust
-use argui_runtime::WindowEnvironment;
-use argui_ui::Element;
+use nullui_runtime::WindowEnvironment;
+use nullui_ui::Element;
 
 /// Insets `content` using the safe area reported for this window.
 /// Returns an element whose background still paints behind system bars.
@@ -164,13 +164,13 @@ Touch scrolling follows the finger and keeps momentum by default. This affects
 direct touch only; mouse wheels and trackpads retain their platform direction.
 The runtime keeps a contact pending until it exceeds
 `PointerSettings::touch_slop`: small finger jitter therefore remains a tap.
-Once scrolling starts, Argui locks the contact to the topmost scroll viewport
+Once scrolling starts, NullUI locks the contact to the topmost scroll viewport
 matching its dominant axis. A captured drag, such as a slider or table column
 separator, wins over default scrolling for that contact. Applications that
 intentionally want reversed touch movement can opt out per scroll region:
 
 ```rust
-use argui_ui::ScrollConfig;
+use nullui_ui::ScrollConfig;
 
 let config = ScrollConfig::default().natural_touch_scroll(false);
 ```
@@ -181,7 +181,7 @@ The shared API offers one owner for a native progress surface and a cloneable
 reporter suitable for background work:
 
 ```rust
-use argui_platform::mobile::{MobileActivity, MobileActivityError};
+use nullui_platform::mobile::{MobileActivity, MobileActivityError};
 
 /// Reports one mobile background operation and finishes its native status surface.
 /// Returns an error if the OS cannot start, update, or finish that surface.
@@ -219,18 +219,18 @@ gallery currently packages desktop and Android hosts; CI only cross-checks the
 iOS entry module. Desktop backdrops, native popovers, tray, desktop WebView, and
 updater are platform integrations. File-picker requests have no mobile
 document-provider adapter, and clipboard requests report unavailable. One
-full-screen Argui window is the supported mobile application model.
+full-screen NullUI window is the supported mobile application model.
 
 ## Verify cross-compilation
 
 ```sh
 rustup target add aarch64-linux-android aarch64-apple-ios
 
-cargo check --locked --target aarch64-linux-android -p argui-runtime --features android
+cargo check --locked --target aarch64-linux-android -p nullui-runtime --features android
 cargo ndk -t arm64-v8a -P 26 check --locked \
   --manifest-path apps/gallery/quickjs-host/Cargo.toml --lib
 
-cargo check --locked --target aarch64-apple-ios -p argui-runtime --features ios
+cargo check --locked --target aarch64-apple-ios -p nullui-runtime --features ios
 ```
 
 CI packages Android artifacts only. Device validation must cover startup,

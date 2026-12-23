@@ -34,9 +34,9 @@ def main():
             for label in labels:
                 mode = ("normal" if label == "before" else "isolated") if case == "boundary" else case
                 command = ["taskset", "-c", str(args.cpu), str((directories[label] / binary).resolve()), mode, str(args.frames)]
-                measured = subprocess.run(["/usr/bin/time", "-f", "ARGUI_RESOURCE %U %S %M", *command], capture_output=True, text=True, check=True)
+                measured = subprocess.run(["/usr/bin/time", "-f", "NULLUI_RESOURCE %U %S %M", *command], capture_output=True, text=True, check=True)
                 sample = json.loads(measured.stdout)
-                user, system, rss = re.search(r"ARGUI_RESOURCE ([\d.]+) ([\d.]+) (\d+)", measured.stderr).groups()
+                user, system, rss = re.search(r"NULLUI_RESOURCE ([\d.]+) ([\d.]+) (\d+)", measured.stderr).groups()
                 sample.update(user_s=float(user), system_s=float(system), rss_kib=int(rss))
                 if run:
                     samples[label].append(sample)

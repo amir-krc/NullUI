@@ -39,8 +39,8 @@ contain `[PUBLISH]`:
 ```sh
 git add --all
 ./scripts/check-secrets.sh
-./scripts/linux-hidden-display.sh env ARGUI_NATIVE_TESTS=1 ./scripts/quality.sh
-git commit -m '[PUBLISH] Argui VERSION'
+./scripts/linux-hidden-display.sh env NULLUI_NATIVE_TESTS=1 ./scripts/quality.sh
+git commit -m '[PUBLISH] NullUI VERSION'
 git push origin main
 ```
 
@@ -49,13 +49,13 @@ An ordinary commit never publishes, even when it changes the version.
 ## CI publication
 
 Publication runs only for a push to this repository's `main` branch by
-`ExtraBinoss`. It:
+`kakaxvpn-ctrl`. It:
 
 1. repeats manifest and package validation;
 2. checks ownership and existing versions on crates.io;
 3. publishes missing crates in dependency order;
 4. creates `vVERSION` and a GitHub release at the checked commit;
-5. builds and attaches the Linux, macOS, and Windows `argui` CLI archives and
+5. builds and attaches the Linux, macOS, and Windows `nullui` CLI archives and
    SHA-256 files after the release is created.
 
 The website job also uploads the static Nuxt output to GitHub Pages after its

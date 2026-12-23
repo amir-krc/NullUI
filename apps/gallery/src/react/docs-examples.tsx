@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { Button } from '@argui/widgets/react'
+import { Button } from '@nullui/widgets/react'
 
 type MetricCardProps = { id: string; label: string; value: string; accent: string }
 

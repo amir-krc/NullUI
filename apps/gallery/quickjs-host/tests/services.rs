@@ -3,7 +3,7 @@ use std::{
     time::Duration,
 };
 
-use argui_gallery_quickjs::{QuickJsGallery, ServiceOutcome, ServiceRegistry};
+use nullui_gallery_quickjs::{QuickJsGallery, ServiceOutcome, ServiceRegistry};
 use serde_json::json;
 
 #[test]

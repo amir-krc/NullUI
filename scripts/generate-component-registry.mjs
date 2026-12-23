@@ -51,15 +51,15 @@ function dependencies(entry, visited = new Set()) {
 const components = Object.fromEntries(names.map((name) => [name, {
   version,
   source: Object.fromEntries(['solid', 'react'].map((framework) => [framework,
-    `https://github.com/ExtraBinoss/argui/blob/v${version}/packages/widgets/src/${framework}/${name}.tsx`,
+    `https://github.com/kakaxvpn-ctrl/NullUI/blob/v${version}/packages/widgets/src/${framework}/${name}.tsx`,
   ])),
   solid: [...dependencies(`solid/${name}.tsx`)].sort(),
   react: [...dependencies(`react/${name}.tsx`)].sort(),
 }]))
 const files = Object.fromEntries([...sourceFiles].sort(([a], [b]) => a.localeCompare(b)))
-const registry = { version: 2, arguiVersion: version, files, components }
+const registry = { version: 2, nulluiVersion: version, files, components }
 const output = `${JSON.stringify(registry, null, 2)}\n`
-const registryPaths = ['components/registry.json', 'crates/argui-cli/registry.json']
+const registryPaths = ['components/registry.json', 'crates/nullui-cli/registry.json']
 if (process.argv.includes('--check')) {
   if (registryPaths.some((path) => readFileSync(join(root, path), 'utf8') !== output)) {
     throw new Error('Component registry is stale; run node scripts/generate-component-registry.mjs')

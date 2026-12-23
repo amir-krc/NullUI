@@ -48,7 +48,7 @@ test('automatic IDs are stable while mounted, explicit IDs replace them and coll
   expect(batches[0]!.filter((op) => op.kind === 'setProperty' && op.property === 1)).toHaveLength(2)
   expect(() => host.setProperty(child, 'id', 'screen')).toThrow('Duplicate native id')
   host.setProperty(child, 'id', null)
-  expect(child.values.get(1)?.value).toBe(`argui-${child.id.slot}-${child.id.generation}`)
+  expect(child.values.get(1)?.value).toBe(`nullui-${child.id.slot}-${child.id.generation}`)
   const ref = host.handle(child)
   expect(ref.mounted).toBe(true)
   expect(ref.id).toBe(child.values.get(1)?.value as string)

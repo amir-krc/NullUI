@@ -2,13 +2,13 @@
 
 use std::sync::mpsc;
 
-use argui_gallery_quickjs::{GalleryApp, ServiceOutcome};
-use argui_platform::{
+use nullui_gallery_quickjs::{GalleryApp, ServiceOutcome};
+use nullui_platform::{
     GlobalShortcutEvent, GlobalShortcutId, GlobalShortcutState, TrayAction, TrayEvent, TrayItemId,
     WindowKey,
 };
-use argui_runtime::{AppCommand, AppEvent, AppModel, ViewUpdate};
-use argui_ui::{ClickEvent, Element, ElementKind, UiEvent, UiEventKind, UiTree};
+use nullui_runtime::{AppCommand, AppEvent, AppModel, ViewUpdate};
+use nullui_ui::{ClickEvent, Element, ElementKind, UiEvent, UiEventKind, UiTree};
 
 #[test]
 fn companion_receives_main_message_and_returns_click_to_quickjs() {

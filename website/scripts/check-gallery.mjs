@@ -11,7 +11,7 @@ for (const adapter of ['solid', 'react']) {
   for (const asset of manifest.assets) await access(resolve(directory, 'assets', asset.path))
   const html = await readFile(resolve(directory, 'index.html'), 'utf8')
   const files = await readdir(directory, { recursive: true })
-  if (!html.includes('argui-root') || !files.some(file => file.endsWith('.wasm'))) {
+  if (!html.includes('nullui-root') || !files.some(file => file.endsWith('.wasm'))) {
     throw new Error(`${adapter} gallery is missing its renderer. Run bun run gallery:build.`)
   }
 }

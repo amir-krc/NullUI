@@ -1,2 +1,2 @@
-export { VirtualList } from '@argui/solid'
-export type { VirtualListProps } from '@argui/solid'
+export { VirtualList } from '@nullui/solid'
+export type { VirtualListProps } from '@nullui/solid'

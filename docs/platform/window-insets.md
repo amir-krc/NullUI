@@ -1,9 +1,9 @@
 # Window safe-area insets
 
-Argui exposes `argui_core::Insets` as renderer-independent window geometry.
+NullUI exposes `nullui_core::Insets` as renderer-independent window geometry.
 `WindowEnvironment::safe_area_insets` makes it available to `AppModel::view`
 and `Render` through `Context::environment()`. Values use logical pixels,
-matching Argui layout coordinates. `Element::safe_area(insets)` wraps an element
+matching NullUI layout coordinates. `Element::safe_area(insets)` wraps an element
 with padding on those four edges, moving the child content into the safe region.
 It copies the element's background onto the wrapper so that background can
 continue under transparent system bars while text and controls remain inset.
@@ -27,7 +27,7 @@ also change or clear the override at runtime with `AppCommand::SetSafeAreaInsets
 passing `None` restores native detection where supported and zero elsewhere.
 This gives browser and custom native adapters the same injection API.
 
-The host exposes the safe rectangle reported by its platform; Argui does not
+The host exposes the safe rectangle reported by its platform; NullUI does not
 label the cause of an Android inset or synthesize browser CSS viewport values.
 A browser adapter can read those values and pass them through the same command.
 Convert physical measurements to logical pixels before injecting them.

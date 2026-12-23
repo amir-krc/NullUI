@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'argui-android-gallery'
+rootProject.name = 'nullui-android-gallery'
 include ':app'

@@ -19,9 +19,9 @@ use crate::{
     services::{ServiceChannels, ServiceResponse},
     telemetry::JsCounts,
 };
-use argui_runtime::NativeHostDelivery;
+use nullui_runtime::NativeHostDelivery;
 #[cfg(any(debug_assertions, feature = "dev-metrics"))]
-use argui_ui::UiEventKind;
+use nullui_ui::UiEventKind;
 
 /// Development bundle state owned by the QuickJS actor.
 pub(super) struct ReloadControl<'a> {
@@ -94,18 +94,18 @@ pub(super) fn run_js_loop(
                         },
                     ) {
                         eprintln!(
-                            "argui-hot-reload: {}: {error}; keeping previous scene",
+                            "nullui-hot-reload: {}: {error}; keeping previous scene",
                             watcher.path.display()
                         );
                     } else {
                         eprintln!(
-                            "argui-hot-reload: bundle applied from {}",
+                            "nullui-hot-reload: bundle applied from {}",
                             watcher.path.display()
                         );
                     }
                 }
                 Ok(None) => {}
-                Err(error) => eprintln!("argui-hot-reload: {error}"),
+                Err(error) => eprintln!("nullui-hot-reload: {error}"),
             }
         }
         let generation = dispatch.borrow().generation;
@@ -147,7 +147,7 @@ pub(super) fn run_js_loop(
                 && matches!(delivery.kind, UiEventKind::Click(_))
             {
                 eprintln!(
-                    "argui-gallery-profile click_js_callback_ms={:.3}",
+                    "nullui-gallery-profile click_js_callback_ms={:.3}",
                     entered.elapsed().as_secs_f64() * 1000.0
                 );
             }
@@ -186,7 +186,7 @@ pub(super) fn run_js_loop(
         #[cfg(any(debug_assertions, feature = "dev-metrics"))]
         if profile_enabled.load(Ordering::Relaxed) && ticks.is_multiple_of(5) {
             counts.report(deliveries, ticks, work, started.elapsed());
-            eprintln!("argui-gallery-profile virtual_window_deliveries={window_deliveries}");
+            eprintln!("nullui-gallery-profile virtual_window_deliveries={window_deliveries}");
         }
     }
     #[cfg(any(debug_assertions, feature = "dev-metrics"))]

@@ -1,6 +1,6 @@
 import { createSignal, createUniqueId } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
 import { Button } from './button'
 import { ButtonGroupBoundary } from './button-group'
 import type { WidgetTheme } from '../shared/theme'
@@ -11,7 +11,7 @@ export type PopoverProps = PopoverOptions & { children: JSX.Element; leading?: J
 
 /** Anchors arbitrary content to a simple trigger button and supports native dismissal. */
 export function Popover(props: PopoverProps): JSX.Element {
-  const generatedId = `argui-popover-${createUniqueId()}`
+  const generatedId = `nullui-popover-${createUniqueId()}`
   const id = props.id ?? generatedId
   const popupId = `${id}-popup`
   const theme = useTheme<WidgetTheme>()

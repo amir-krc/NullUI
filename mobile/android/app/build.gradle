@@ -9,36 +9,36 @@ abstract class CargoNdkBuild extends Exec {
 
 def repositoryRoot = rootProject.projectDir.toPath().resolve('../..').normalize().toFile()
 def cargoManifest = new File(repositoryRoot, 'apps/gallery/quickjs-host/Cargo.toml')
-def rustPackage = 'argui-gallery-quickjs'
-def rustLibrary = 'libargui_gallery_quickjs.so'
-def devTabler = providers.gradleProperty('arguiDevTabler').getOrElse('false').toBoolean()
-def requestedAbis = providers.gradleProperty('arguiAbis')
-        .orElse(providers.environmentVariable('ARGUI_ANDROID_ABIS'))
+def rustPackage = 'nullui-gallery-quickjs'
+def rustLibrary = 'libnullui_gallery_quickjs.so'
+def devTabler = providers.gradleProperty('nulluiDevTabler').getOrElse('false').toBoolean()
+def requestedAbis = providers.gradleProperty('nulluiAbis')
+        .orElse(providers.environmentVariable('NULLUI_ANDROID_ABIS'))
         .getOrElse('arm64-v8a,x86_64')
         .split(',')
         .collect { it.trim() }
         .findAll { !it.isEmpty() }
 def supportedAbis = ['arm64-v8a', 'x86_64']
 if (requestedAbis.isEmpty() || requestedAbis.any { !supportedAbis.contains(it) }) {
-    throw new GradleException("arguiAbis must contain arm64-v8a and/or x86_64; got ${requestedAbis}")
+    throw new GradleException("nulluiAbis must contain arm64-v8a and/or x86_64; got ${requestedAbis}")
 }
 
 android {
-    namespace = 'dev.argui.gallery'
+    namespace = 'dev.nullui.gallery'
     compileSdk = 36
     ndkVersion = '28.2.13676358'
 
     sourceSets {
         main {
-            java.srcDir(new File(repositoryRoot, 'crates/argui-runtime/src/mobile/android/java'))
+            java.srcDir(new File(repositoryRoot, 'crates/nullui-runtime/src/mobile/android/java'))
         }
     }
 
     defaultConfig {
-        applicationId = 'dev.argui.solidgallery'
+        applicationId = 'dev.nullui.solidgallery'
         manifestPlaceholders = [
-                galleryLabel: 'Argui Solid Gallery',
-                galleryActivity: 'dev.argui.gallery.EdgeToEdgeNativeActivity'
+                galleryLabel: 'NullUI Solid Gallery',
+                galleryActivity: 'dev.nullui.gallery.EdgeToEdgeNativeActivity'
         ]
         minSdk = 26
         targetSdk = 36
@@ -65,12 +65,12 @@ def prepareJsGallery = tasks.register('prepareJsGallery', Exec) {
 }
 
 def registerRustBuild = { String variant, boolean optimized ->
-    tasks.register("buildArguiRust${variant.capitalize()}", CargoNdkBuild) {
+    tasks.register("buildNullUIRust${variant.capitalize()}", CargoNdkBuild) {
         workingDir repositoryRoot
         inputs.file(cargoManifest)
         inputs.file(new File(cargoManifest.parentFile, 'Cargo.lock'))
         inputs.dir(new File(repositoryRoot, 'crates'))
-        inputs.dir(new File(repositoryRoot, 'crates/argui-runtime/src/mobile/android/java'))
+        inputs.dir(new File(repositoryRoot, 'crates/nullui-runtime/src/mobile/android/java'))
         inputs.dir(new File(repositoryRoot, '.cargo'))
         dependsOn prepareJsGallery
         inputs.dir(new File(repositoryRoot, 'apps/gallery/quickjs-host/src'))
@@ -122,7 +122,7 @@ registerRustBuild('release', true)
 
 androidComponents {
     onVariants(selector().all()) { variant ->
-        def task = tasks.named("buildArguiRust${variant.name.capitalize()}", CargoNdkBuild)
+        def task = tasks.named("buildNullUIRust${variant.name.capitalize()}", CargoNdkBuild)
         variant.sources.jniLibs.addGeneratedSourceDirectory(task, { rustTask ->
             rustTask.outputDirectory
         })

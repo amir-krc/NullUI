@@ -18,8 +18,8 @@ interface TestI18nBridge {
 }
 
 const previousBridge = (globalThis as typeof globalThis & {
-  __arguiBridge?: { i18n?: TestI18nBridge }
-}).__arguiBridge
+  __nulluiBridge?: { i18n?: TestI18nBridge }
+}).__nulluiBridge
 let calls: unknown[]
 let locale: string
 
@@ -42,13 +42,13 @@ beforeEach(() => {
       return `${locale}:${id}:${args?.name ?? ''}`
     },
   }
-  ;(globalThis as typeof globalThis & { __arguiBridge?: { i18n?: TestI18nBridge } }).__arguiBridge = { i18n }
+  ;(globalThis as typeof globalThis & { __nulluiBridge?: { i18n?: TestI18nBridge } }).__nulluiBridge = { i18n }
 })
 
 afterEach(() => {
-  const root = globalThis as typeof globalThis & { __arguiBridge?: { i18n?: TestI18nBridge } }
-  if (previousBridge) root.__arguiBridge = previousBridge
-  else delete root.__arguiBridge
+  const root = globalThis as typeof globalThis & { __nulluiBridge?: { i18n?: TestI18nBridge } }
+  if (previousBridge) root.__nulluiBridge = previousBridge
+  else delete root.__nulluiBridge
 })
 
 test('loads catalogs, formats messages, and changes locale only through the native bridge', () => {

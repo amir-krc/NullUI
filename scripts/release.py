@@ -107,7 +107,7 @@ def package_archives():
     # Keep package artifacts out of the checkout's shared target. In
     # particular, never clean that target: it may be shared by an IDE, other
     # worktrees, or sccache-backed builds running at the same time.
-    with tempfile.TemporaryDirectory(prefix='argui-package-target-') as directory:
+    with tempfile.TemporaryDirectory(prefix='nullui-package-target-') as directory:
         target = Path(directory)
         environment = os.environ.copy()
         environment['CARGO_TARGET_DIR'] = str(target)
@@ -122,7 +122,7 @@ def package_archives():
 
 def verify_staged_archives(current, names, package_target):
     """Compile packaged sources together against only the staged archives."""
-    with tempfile.TemporaryDirectory(prefix='argui-package-') as directory:
+    with tempfile.TemporaryDirectory(prefix='nullui-package-') as directory:
         staged = Path(directory)
         config = staged / '.cargo' / 'config.toml'
         config.parent.mkdir()
@@ -165,7 +165,7 @@ def verify_staged_archives(current, names, package_target):
 
 def registry_versions(name):
     headers = {
-        'User-Agent': 'Argui release automation (https://github.com/ExtraBinoss/argui)',
+        'User-Agent': 'NullUI release automation (https://github.com/kakaxvpn-ctrl/NullUI)',
     }
     request = urllib.request.Request(REGISTRY + name, headers=headers)
     try:
@@ -178,8 +178,8 @@ def registry_versions(name):
     owners = urllib.request.Request(REGISTRY + name + '/owners', headers=headers)
     with urllib.request.urlopen(owners, timeout=30) as response:
         users = json.load(response)['users']
-    if not any(user['login'].lower() == 'extrabinoss' for user in users):
-        raise ValueError(f'{name}: the existing crate is not owned by ExtraBinoss')
+    if not any(user['login'].lower() == 'kakaxvpn-ctrl' for user in users):
+        raise ValueError(f'{name}: the existing crate is not owned by kakaxvpn-ctrl')
     return versions
 
 
@@ -260,13 +260,13 @@ def release_plan(base, fetch=registry_versions):
 def release_notes(plan):
     """Describe the published crates and the CLI assets added after the release."""
     version = plan['version']
-    return (f'Argui {version} is available on crates.io.\n\n'
-            f'```toml\n[dependencies]\nargui-runtime = "{version}"\n```\n\n'
+    return (f'NullUI {version} is available on crates.io.\n\n'
+            f'```toml\n[dependencies]\nnullui-runtime = "{version}"\n```\n\n'
             'The CLI archives for Linux, macOS, and Windows are attached after '
             'the release pipeline finishes. Then install the verified CLI on '
             'Linux or macOS with:\n\n'
-            '```sh\ncurl -fsSL https://raw.githubusercontent.com/ExtraBinoss/argui/main/scripts/install-cli.sh | bash\n```\n\n'
-            '[Website and live widget gallery](https://extrabinoss.github.io/argui/)\n\n'
+            '```sh\ncurl -fsSL https://raw.githubusercontent.com/kakaxvpn-ctrl/NullUI/main/scripts/install-cli.sh | bash\n```\n\n'
+            '[Website and live widget gallery](https://kakaxvpn-ctrl.github.io/NullUI/)\n\n'
             'Published crates:\n\n' + '\n'.join(
                 f'- [{name}](https://crates.io/crates/{name}/{version})'
                 for name in plan['all_packages']))
@@ -317,7 +317,7 @@ def publish(plan):
         body.write(notes)
         body.flush()
         args = ['gh', 'release', 'create', plan['tag'], '--target', plan['sha'],
-                '--title', f'Argui {plan["version"]}', '--generate-notes', '--notes-file', body.name]
+                '--title', f'NullUI {plan["version"]}', '--generate-notes', '--notes-file', body.name]
         if '-' in plan['version']:
             args.append('--prerelease')
         run(*args)

@@ -1,6 +1,6 @@
 import { createUniqueId, untrack } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
 import type { WidgetTheme } from '../shared/theme'
 import { buttonPaint, buttonRadius, buttonSize } from '../shared/button-paint'
 import type { ButtonOptions } from '../shared/types'
@@ -11,7 +11,7 @@ export type ButtonProps = ButtonOptions & { children: JSX.Element }
 
 /** Renders a native button whose hover and press colors stay in the renderer. */
 export function Button(props: ButtonProps): JSX.Element {
-  const id = props.id ?? `argui-button-${createUniqueId()}`
+  const id = props.id ?? `nullui-button-${createUniqueId()}`
   const theme = useTheme<WidgetTheme>()
   const paint = () => buttonPaint(props.variant, theme(), props.pressed)
   const sizing = () => buttonSize(props.size)

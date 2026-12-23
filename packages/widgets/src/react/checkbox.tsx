@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import type { AssetRef } from '@argui/host'
+import { useTheme } from '@nullui/react'
+import type { AssetRef } from '@nullui/host'
 import type { WidgetTheme } from '../shared/theme'
 import type { BooleanControlOptions } from '../shared/new-controls'
 

@@ -7,12 +7,12 @@ use std::sync::{
     mpsc::Sender,
 };
 
-use argui_render::DamageTracking;
+use nullui_render::DamageTracking;
 #[cfg(any(debug_assertions, feature = "dev-metrics"))]
-use argui_render::{DamageMode, RenderProfile};
-use argui_runtime::NativeHostControl;
+use nullui_render::{DamageMode, RenderProfile};
+use nullui_runtime::NativeHostControl;
 #[cfg(any(debug_assertions, feature = "dev-metrics"))]
-use argui_runtime::RuntimeEvent;
+use nullui_runtime::RuntimeEvent;
 use serde_json::Value;
 #[cfg(any(debug_assertions, feature = "dev-metrics"))]
 use serde_json::json;
@@ -42,9 +42,9 @@ pub fn parse_control(json: &str) -> Result<NativeHostControl, String> {
             .and_then(Value::as_str)
             .filter(|svg| svg.len() <= 65536)
             .ok_or("registerSvg.svg must be a string under 64 KiB")?;
-        let assets = argui_gallery_assets::decode_assets(&[argui_gallery_assets::AssetInput {
+        let assets = nullui_gallery_assets::decode_assets(&[nullui_gallery_assets::AssetInput {
             key: "development SVG",
-            kind: argui_gallery_assets::AssetKind::Svg,
+            kind: nullui_gallery_assets::AssetKind::Svg,
             id,
             bytes: svg.as_bytes(),
         }])?;

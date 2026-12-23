@@ -1,9 +1,9 @@
 import { createMemo, createSignal, createUniqueId, For } from 'solid-js'
-import type { JSX } from '@argui/solid/jsx-runtime'
-import { useTheme } from '@argui/solid'
+import type { JSX } from '@nullui/solid/jsx-runtime'
+import { useTheme } from '@nullui/solid'
 import type { WidgetTheme } from '../shared/theme'
 import { keyName, nextEnabledOption, type SelectOptions } from '../shared/types'
-import type { AssetRef } from '@argui/host'
+import type { AssetRef } from '@nullui/host'
 import { ScrollShadow } from './scroll-shadow'
 import { selectMarqueePeriod, selectMenuOffset } from '../shared/select-layout'
 
@@ -42,7 +42,7 @@ function SelectLabel(props: { label: string; viewportWidth: number; onHover: () 
 
 /** Renders a keyboard-accessible native option list with controlled or local value. */
 export function Select(props: SelectProps): JSX.Element {
-  const generatedId = `argui-select-${createUniqueId()}`
+  const generatedId = `nullui-select-${createUniqueId()}`
   const id = props.id ?? generatedId
   const popupId = `${id}-popup`
   const theme = useTheme<WidgetTheme>()

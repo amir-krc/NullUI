@@ -33,9 +33,9 @@ pub use wire::decode_wire_operations;
 pub use runner::{run_desktop, run_desktop_with_services};
 
 #[cfg(target_os = "android")]
-argui_runtime::android_main!(runner::run_android);
+nullui_runtime::android_main!(runner::run_android);
 
-use argui_runtime::ThemeBridge;
+use nullui_runtime::ThemeBridge;
 use rquickjs::{CaughtError, Context, Ctx, Error, Function, Module, Object, Runtime};
 use std::{cell::RefCell, rc::Rc, time::Duration};
 
@@ -119,7 +119,7 @@ impl QuickJsGallery {
         )
     }
 
-    /// Mounts `source` as an app imported by a `@argui/test` module.
+    /// Mounts `source` as an app imported by a `@nullui/test` module.
     /// `contract_json` supplies the host ABI, `commit` applies host transactions,
     /// and `automation` queues native test actions in the same bridge session.
     ///
@@ -135,7 +135,7 @@ impl QuickJsGallery {
         Self::new_internal(
             source,
             contract_json,
-            "__arguiTest",
+            "__nulluiTest",
             commit,
             |_| "native controls unavailable".into(),
             |_| "application services unavailable".into(),
@@ -167,42 +167,42 @@ impl QuickJsGallery {
         let i18n = Rc::new(RefCell::new(i18n::NativeI18n::default()));
         let theme = Rc::new(RefCell::new(ThemeBridge::default()));
         theme.borrow_mut().set_system_scheme(
-            argui_platform::SystemPreferences::detect(Default::default())
+            nullui_platform::SystemPreferences::detect(Default::default())
                 .color_scheme
                 .value,
         )?;
         context.with(|ctx| {
             let globals = ctx.globals();
             globals
-                .set("__arguiMobile", cfg!(target_os = "android"))
+                .set("__nulluiMobile", cfg!(target_os = "android"))
                 .map_err(|error| js_context_error(&ctx, error))?;
             globals
-                .set("__arguiContractJson", contract_json)
+                .set("__nulluiContractJson", contract_json)
                 .map_err(|error| js_context_error(&ctx, error))?;
             globals
                 .set(
-                    "__arguiSend",
+                    "__nulluiSend",
                     Function::new(ctx.clone(), commit)
                         .map_err(|error| js_context_error(&ctx, error))?,
                 )
                 .map_err(|error| js_context_error(&ctx, error))?;
             globals
                 .set(
-                    "__arguiControl",
+                    "__nulluiControl",
                     Function::new(ctx.clone(), control)
                         .map_err(|error| js_context_error(&ctx, error))?,
                 )
                 .map_err(|error| js_context_error(&ctx, error))?;
             globals
                 .set(
-                    "__arguiService",
+                    "__nulluiService",
                     Function::new(ctx.clone(), request)
                         .map_err(|error| js_context_error(&ctx, error))?,
                 )
                 .map_err(|error| js_context_error(&ctx, error))?;
             globals
                 .set(
-                    "__arguiCancelService",
+                    "__nulluiCancelService",
                     Function::new(ctx.clone(), cancel)
                         .map_err(|error| js_context_error(&ctx, error))?,
                 )
@@ -210,7 +210,7 @@ impl QuickJsGallery {
             #[cfg(feature = "automation")]
             globals
                 .set(
-                    "__arguiRequest",
+                    "__nulluiRequest",
                     Function::new(ctx.clone(), automation)
                         .map_err(|error| js_context_error(&ctx, error))?,
                 )
@@ -218,7 +218,7 @@ impl QuickJsGallery {
             let loader = Rc::clone(&i18n);
             globals
                 .set(
-                    "__arguiI18nLoad",
+                    "__nulluiI18nLoad",
                     Function::new(ctx.clone(), move |json: String| {
                         loader.borrow_mut().load(&json)
                     })
@@ -228,7 +228,7 @@ impl QuickJsGallery {
             let selector = Rc::clone(&i18n);
             globals
                 .set(
-                    "__arguiI18nSelect",
+                    "__nulluiI18nSelect",
                     Function::new(ctx.clone(), move |locale: String| {
                         selector.borrow_mut().select(&locale)
                     })
@@ -237,7 +237,7 @@ impl QuickJsGallery {
                 .map_err(|error| js_context_error(&ctx, error))?;
             globals
                 .set(
-                    "__arguiI18nTr",
+                    "__nulluiI18nTr",
                     Function::new(ctx.clone(), move |id: String, args: String| {
                         i18n.borrow().translate(&id, &args)
                     })
@@ -247,7 +247,7 @@ impl QuickJsGallery {
             let create_theme = Rc::clone(&theme);
             globals
                 .set(
-                    "__arguiThemeCreate",
+                    "__nulluiThemeCreate",
                     Function::new(ctx.clone(), move |json: String| {
                         theme_result(create_theme.borrow_mut().create(&json))
                     })
@@ -257,7 +257,7 @@ impl QuickJsGallery {
             let update_theme = Rc::clone(&theme);
             globals
                 .set(
-                    "__arguiThemeUpdate",
+                    "__nulluiThemeUpdate",
                     Function::new(ctx.clone(), move |id: u32, json: String| {
                         theme_result(update_theme.borrow_mut().update(u64::from(id), &json))
                     })
@@ -267,7 +267,7 @@ impl QuickJsGallery {
             let dispose_theme = Rc::clone(&theme);
             globals
                 .set(
-                    "__arguiThemeDispose",
+                    "__nulluiThemeDispose",
                     Function::new(ctx.clone(), move |id: u32| {
                         dispose_theme.borrow_mut().dispose(u64::from(id));
                     })
@@ -284,9 +284,9 @@ impl QuickJsGallery {
             CaughtError::catch(&ctx, evaluated.finish::<()>())
                 .map_err(|error| format!("QuickJS module: {}", caught_error(error)))?;
             #[cfg(feature = "automation")]
-            let mount: Function = if entry == "__arguiTest" {
+            let mount: Function = if entry == "__nulluiTest" {
                 let test: Object = globals
-                    .get("__arguiTest")
+                    .get("__nulluiTest")
                     .map_err(|error| js_context_error(&ctx, error))?;
                 test.get("app")
                     .map_err(|error| js_context_error(&ctx, error))?
@@ -300,15 +300,15 @@ impl QuickJsGallery {
                 .get(entry)
                 .map_err(|error| js_context_error(&ctx, error))?;
             let bridge: Object = globals
-                .get("__arguiBridge")
+                .get("__nulluiBridge")
                 .map_err(|error| js_context_error(&ctx, error))?;
             let hash: String = ctx
-                .eval("JSON.parse(__arguiContractJson).abiHash")
+                .eval("JSON.parse(__nulluiContractJson).abiHash")
                 .map_err(|error| js_context_error(&ctx, error))?;
             let dispose: Function = CaughtError::catch(&ctx, mount.call((bridge, hash)))
                 .map_err(|error| format!("QuickJS: {}", caught_error(error)))?;
             globals
-                .set("__arguiDispose", dispose)
+                .set("__nulluiDispose", dispose)
                 .map_err(|error| js_context_error(&ctx, error))
         })?;
         let gallery = Self { runtime, context };
@@ -322,7 +322,7 @@ impl QuickJsGallery {
     /// Returns a QuickJS error when the module did not define a test.
     #[cfg(feature = "automation")]
     pub fn automation_viewport(&self) -> Result<String, String> {
-        self.context.with(|ctx| ctx.eval("JSON.stringify(globalThis.__arguiTest?.viewport ?? {width:800,height:600,scale:1})").map_err(|error| js_context_error(&ctx, error)))
+        self.context.with(|ctx| ctx.eval("JSON.stringify(globalThis.__nulluiTest?.viewport ?? {width:800,height:600,scale:1})").map_err(|error| js_context_error(&ctx, error)))
     }
 
     /// Starts the async test body after its real application has mounted.
@@ -332,7 +332,7 @@ impl QuickJsGallery {
     #[cfg(feature = "automation")]
     pub fn start_automation(&self) -> Result<(), String> {
         self.context.with(|ctx| {
-            ctx.eval::<(), _>("globalThis.__arguiStartTest()")
+            ctx.eval::<(), _>("globalThis.__nulluiStartTest()")
                 .map_err(|error| js_context_error(&ctx, error))
         })?;
         self.drain_jobs()
@@ -345,7 +345,7 @@ impl QuickJsGallery {
     #[cfg(feature = "automation")]
     pub fn automation_state(&self) -> Result<String, String> {
         self.context.with(|ctx| {
-            ctx.eval("JSON.stringify(globalThis.__arguiTestState)")
+            ctx.eval("JSON.stringify(globalThis.__nulluiTestState)")
                 .map_err(|error| js_context_error(&ctx, error))
         })
     }
@@ -361,7 +361,7 @@ impl QuickJsGallery {
         self.context.with(|ctx| {
             let resolve: Function = ctx
                 .globals()
-                .get("__arguiResolve")
+                .get("__nulluiResolve")
                 .map_err(|error| js_context_error(&ctx, error))?;
             resolve
                 .call::<_, ()>((id, error, result))
@@ -378,7 +378,7 @@ impl QuickJsGallery {
         self.context.with(|ctx| {
             let deliver: Function = ctx
                 .globals()
-                .get("__arguiDeliver")
+                .get("__nulluiDeliver")
                 .map_err(|error| js_context_error(&ctx, error))?;
             deliver
                 .call::<_, ()>((delivery_json,))
@@ -399,7 +399,7 @@ impl QuickJsGallery {
         self.context.with(|ctx| {
             let deliver: Function = ctx
                 .globals()
-                .get("__arguiDeliverProfile")
+                .get("__nulluiDeliverProfile")
                 .map_err(|error| js_context_error(&ctx, error))?;
             deliver
                 .call::<_, ()>((profile_json,))
@@ -417,7 +417,7 @@ impl QuickJsGallery {
         self.context.with(|ctx| {
             let deliver: Function = ctx
                 .globals()
-                .get("__arguiDeliverService")
+                .get("__nulluiDeliverService")
                 .map_err(|error| js_context_error(&ctx, error))?;
             deliver
                 .call::<_, ()>((response_json,))
@@ -434,7 +434,7 @@ impl QuickJsGallery {
     /// Returns an error if the QuickJS registry cannot be serialized.
     pub fn effect_definitions_json(&self) -> Result<String, String> {
         self.context.with(|ctx| {
-            ctx.eval("JSON.stringify(globalThis.__arguiNativeEffects)")
+            ctx.eval("JSON.stringify(globalThis.__nulluiNativeEffects)")
                 .map_err(|error| js_context_error(&ctx, error))
         })
     }
@@ -447,7 +447,7 @@ impl QuickJsGallery {
         self.context.with(|ctx| {
             let tick: Function = ctx
                 .globals()
-                .get("__arguiTick")
+                .get("__nulluiTick")
                 .map_err(|error| js_context_error(&ctx, error))?;
             tick.call::<_, ()>((elapsed_ms,))
                 .map_err(|error| js_context_error(&ctx, error))
@@ -463,7 +463,7 @@ impl QuickJsGallery {
         let remaining: Option<f64> = self.context.with(|ctx| {
             let next: Function = ctx
                 .globals()
-                .get("__arguiNextTimer")
+                .get("__nulluiNextTimer")
                 .map_err(|error| js_context_error(&ctx, error))?;
             next.call((elapsed_ms,))
                 .map_err(|error| js_context_error(&ctx, error))
@@ -480,7 +480,7 @@ impl QuickJsGallery {
         self.context.with(|ctx| {
             let dispose: Function = ctx
                 .globals()
-                .get("__arguiDispose")
+                .get("__nulluiDispose")
                 .map_err(|error| js_context_error(&ctx, error))?;
             dispose
                 .call::<_, ()>(())
@@ -501,7 +501,7 @@ impl QuickJsGallery {
         })? {}
         let microtask_error: Option<String> = self.context.with(|ctx| {
             ctx.globals()
-                .get("__arguiMicrotaskError")
+                .get("__nulluiMicrotaskError")
                 .map_err(|error| js_context_error(&ctx, error))
         })?;
         if let Some(error) = microtask_error {

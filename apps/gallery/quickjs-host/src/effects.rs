@@ -1,7 +1,7 @@
 //! Converts imported JavaScript WGSL modules to validated renderer effects.
 
-use argui_paint::EffectId;
-use argui_render::{
+use nullui_paint::EffectId;
+use nullui_render::{
     EffectDefinition, EffectParameter, EffectParameterType, EffectPassDefinition, EffectRegistry,
 };
 use serde_json::Value;
@@ -21,7 +21,7 @@ pub fn registry_from_json(json: &str) -> Result<EffectRegistry, String> {
         .iter()
         .map(parse_definition)
         .collect::<Result<Vec<_>, _>>()?;
-    let engine = argui_effects::registry().map_err(|error| error.to_string())?;
+    let engine = nullui_effects::registry().map_err(|error| error.to_string())?;
     EffectRegistry::new(engine.definitions().iter().cloned().chain(definitions))
         .map_err(|error| error.to_string())
 }

@@ -9,7 +9,7 @@ use std::{
     },
 };
 
-use argui_platform::{
+use nullui_platform::{
     Clipboard,
     file_picker::{FileDialog, FilePickerMode},
 };
@@ -254,7 +254,7 @@ impl ServiceRegistry {
             )))
         } else if handler.is_none() {
             let message = match (service, method) {
-                ("menus", "set") => "Application menus are not connected to this QuickJS gallery host. Argui supports native tray menus through its Rust application runtime, but this host has no menu service.".to_owned(),
+                ("menus", "set") => "Application menus are not connected to this QuickJS gallery host. NullUI supports native tray menus through its Rust application runtime, but this host has no menu service.".to_owned(),
                 ("shortcuts", "set") => "Global shortcuts are not enabled in this QuickJS gallery host. The Rust API requires the global-shortcuts feature and startup registration; this host has no shortcut service or event routing.".to_owned(),
                 _ => format!("{service}.{method} is not registered in this host"),
             };

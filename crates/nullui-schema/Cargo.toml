@@ -1,0 +1,37 @@
+[package]
+name = "nullui-schema"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Canonical declarative native schema and adapters for NullUI"
+
+[features]
+default = []
+media = []
+serde = ["dep:serde"]
+
+[dependencies]
+nullui-animation.workspace = true
+nullui-media.workspace = true
+nullui-core.workspace = true
+nullui-effects = { workspace = true, features = ["scroll", "liquid-glass"] }
+nullui-paint.workspace = true
+nullui-text.workspace = true
+nullui-ui.workspace = true
+thiserror.workspace = true
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+nullui-layout = { path = "../nullui-layout" }
+serde_json.workspace = true
+
+[[example]]
+name = "export_contract"
+required-features = ["serde"]
+
+[lints]
+workspace = true

@@ -21,11 +21,11 @@ class CliInstallerTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.asset = self.root / 'argui-cli-v9.9.9-x86_64-unknown-linux-gnu.tar.gz'
-        executable = self.root / 'argui'
-        executable.write_text('#!/bin/sh\necho argui\n')
+        self.asset = self.root / 'nullui-cli-v9.9.9-x86_64-unknown-linux-gnu.tar.gz'
+        executable = self.root / 'nullui'
+        executable.write_text('#!/bin/sh\necho nullui\n')
         with tarfile.open(self.asset, 'w:gz') as package:
-            package.add(executable, arcname='argui')
+            package.add(executable, arcname='nullui')
         self.checksum = self.root / (self.asset.name + '.sha256')
         self.checksum.write_text(hashlib.sha256(self.asset.read_bytes()).hexdigest() + '  ' + self.asset.name + '\n')
         bin_dir = self.root / 'bin'
@@ -35,8 +35,8 @@ class CliInstallerTests(unittest.TestCase):
         curl.chmod(0o755)
         self.environment = os.environ | {
             'PATH': str(bin_dir) + os.pathsep + os.environ['PATH'],
-            'ARGUI_VERSION': 'v9.9.9',
-            'ARGUI_INSTALL_DIR': str(self.root / 'install'),
+            'NULLUI_VERSION': 'v9.9.9',
+            'NULLUI_INSTALL_DIR': str(self.root / 'install'),
             'TEST_ARCHIVE': str(self.asset),
             'TEST_CHECKSUM': str(self.checksum),
         }
@@ -49,15 +49,15 @@ class CliInstallerTests(unittest.TestCase):
     def test_installs_verified_binary(self):
         result = self.install()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual((self.root / 'install/argui').read_text(), '#!/bin/sh\necho argui\n')
+        self.assertEqual((self.root / 'install/nullui').read_text(), '#!/bin/sh\necho nullui\n')
 
     def test_rejects_bad_checksum_and_invalid_version(self):
         self.checksum.write_text('0' * 64 + '  ' + self.asset.name + '\n')
         result = self.install()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('checksum mismatch', result.stderr)
-        self.assertFalse((self.root / 'install/argui').exists())
-        self.environment['ARGUI_VERSION'] = 'v9.9.9/../../bad'
+        self.assertFalse((self.root / 'install/nullui').exists())
+        self.environment['NULLUI_VERSION'] = 'v9.9.9/../../bad'
         result = self.install()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('invalid release version', result.stderr)

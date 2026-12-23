@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { Button, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { Button, type WidgetTheme } from '@nullui/widgets/solid'
 import { mediaAssets } from '../../assets.generated'
 
 /** Shows every button variant, a toggle icon, and optional press motion. */
@@ -11,7 +11,7 @@ export function ButtonPage() {
   const theme = useTheme<WidgetTheme>()
   const activate = () => setClicks(clicks() + 1)
   const openProjectSite = () => {
-    if (typeof window !== 'undefined') window.location.assign('https://extrabinoss.github.io/argui/')
+    if (typeof window !== 'undefined') window.location.assign('https://kakaxvpn-ctrl.github.io/NullUI/')
   }
   return <column width="100%" gap={16}>
     <text color={theme().text} fontSize={24}>Button</text>

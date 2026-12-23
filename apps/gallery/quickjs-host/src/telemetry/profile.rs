@@ -1,8 +1,8 @@
 //! Development-only native frame and GPU profile aggregation.
 
-use argui_paint::RenderObjectId;
-use argui_render::DamageMode;
-use argui_runtime::{RuntimeEvent, WindowRuntimeEvent};
+use nullui_paint::RenderObjectId;
+use nullui_render::DamageMode;
+use nullui_runtime::{RuntimeEvent, WindowRuntimeEvent};
 use std::{
     collections::HashMap,
     sync::{Arc, Mutex, OnceLock},
@@ -44,7 +44,7 @@ pub(crate) fn observe_profile(
         let elapsed = entered.elapsed();
         std::thread::spawn(move || {
             eprintln!(
-                "argui-comparison commit_to_first_render_ms={:.3}",
+                "nullui-comparison commit_to_first_render_ms={:.3}",
                 elapsed.as_secs_f64() * 1000.0
             )
         });
@@ -204,7 +204,7 @@ impl ProfileSample {
         let frames = u128::from(self.frames.max(1));
         let renders = u128::from(self.renders.max(1));
         eprintln!(
-            "argui-comparison mode={label} frames={} renders={} interval_p95_ms={:.3} model_mean_ms={:.3} tree_mean_ms={:.3} paint_mean_ms={:.3} render_mean_ms={:.3} render_p95_ms={:.3} render_max_ms={:.3} render_over_8ms={} render_over_16ms={} damaged_fraction={:.3} damage_full={} damage_partial={} cached_layers_mean={:.2} offscreen_layers_mean={:.2} filter_passes_mean={:.2} draw_batches_mean={:.2} offscreen_pixels_mean={:.0} timestamp_queries={} gpu_frames={} gpu_total_mean_ms={:.3} gpu_total_p95_ms={:.3}",
+            "nullui-comparison mode={label} frames={} renders={} interval_p95_ms={:.3} model_mean_ms={:.3} tree_mean_ms={:.3} paint_mean_ms={:.3} render_mean_ms={:.3} render_p95_ms={:.3} render_max_ms={:.3} render_over_8ms={} render_over_16ms={} damaged_fraction={:.3} damage_full={} damage_partial={} cached_layers_mean={:.2} offscreen_layers_mean={:.2} filter_passes_mean={:.2} draw_batches_mean={:.2} offscreen_pixels_mean={:.0} timestamp_queries={} gpu_frames={} gpu_total_mean_ms={:.3} gpu_total_p95_ms={:.3}",
             self.frames,
             self.renders,
             p95.as_secs_f64() * 1000.0,
@@ -233,7 +233,7 @@ impl ProfileSample {
         passes.sort_unstable_by_key(|entry| std::cmp::Reverse(entry.1.duration_ns));
         for ((pass_label, object), sample) in passes.into_iter().take(12) {
             eprintln!(
-                "argui-gpu-pass mode={label} label={pass_label} object={object:?} count={} mean_per_gpu_frame_ms={:.3} mean_pixels={:.0}",
+                "nullui-gpu-pass mode={label} label={pass_label} object={object:?} count={} mean_per_gpu_frame_ms={:.3} mean_pixels={:.0}",
                 sample.count,
                 sample.duration_ns as f64 / self.gpu_frames.max(1) as f64 / 1e6,
                 sample.pixels as f64 / sample.count.max(1) as f64,

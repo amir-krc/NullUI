@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { InputField, Popover, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { InputField, Popover, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Shows popover surfaces, including a desktop-only outside-window sample. */
 export function PopoverPage(props: { desktop: boolean }) {

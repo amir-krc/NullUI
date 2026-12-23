@@ -1,13 +1,13 @@
 # Application updates
 
-`argui-updater` checks, downloads, verifies, and installs application updates.
+`nullui-updater` checks, downloads, verifies, and installs application updates.
 It is UI-independent and blocking; run operations on a worker and forward cloned
 `State` values to the UI thread.
 
 | Capability | Feature |
 | --- | --- |
-| Custom backend | `argui-updater` with no feature |
-| HTTPS and desktop installation | `argui-updater/native` |
+| Custom backend | `nullui-updater` with no feature |
+| HTTPS and desktop installation | `nullui-updater/native` |
 
 The engine contains no Rust UI. A TSX application can show update state with
 its own components; the native host must call the engine on a worker and send
@@ -18,11 +18,11 @@ state changes to the UI. Web deployment owns browser application updates.
 Build `Config` from your deployed HTTPS feed, current semantic version, and
 Minisign public key. The following function validates those inputs and sends
 cloned states back to the caller while checking on a worker. Its receiver can
-be connected to an Argui model's event channel.
+be connected to an NullUI model's event channel.
 
 ```rust
 use std::{sync::mpsc, thread};
-use argui_updater::{Result, State, Updater, http::{Config, HttpBackend}, install::NativeInstaller};
+use nullui_updater::{Result, State, Updater, http::{Config, HttpBackend}, install::NativeInstaller};
 
 /// Starts a release check against `endpoint` using `public_key`.
 /// Returns a state receiver and worker; validation errors are returned immediately.
@@ -61,7 +61,7 @@ matching public-key file as two positional arguments. The signed local-server
 tests can be run without a deployed feed:
 
 ```sh
-cargo nextest run -p argui-updater --all-features
+cargo nextest run -p nullui-updater --all-features
 ```
 
 ## Manifest and signatures
@@ -70,7 +70,7 @@ The JSON manifest contains a semantic `version`, optional `notes`, and a
 `platforms` map. Each platform entry has the artifact `url`, the full Minisign
 `signature`, and an installer `format` from the table below. The map key
 defaults to `OS-ARCH`, such as `linux-x86_64` on that target. See
-`crates/argui-updater/tests/http.rs` for the repository's signed local-server
+`crates/nullui-updater/tests/http.rs` for the repository's signed local-server
 fixture and parsed manifest.
 
 `Config::target` can select a package or

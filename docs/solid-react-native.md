@@ -1,7 +1,7 @@
 # Solid and React host contract
 
-Solid Universal and React describe Argui elements through the same transaction
-protocol. `@argui/host` sends typed operations to `argui-host`; `argui-schema`
+Solid Universal and React describe NullUI elements through the same transaction
+protocol. `@nullui/host` sends typed operations to `nullui-host`; `nullui-schema`
 defines their names and values. The Rust host reconciles those operations into
 the retained `UiTree`. JavaScript does not calculate layout, shape text, paint,
 or own the accessibility tree. The [architecture guide](architecture.md)
@@ -11,7 +11,7 @@ The desktop gallery embeds QuickJS. Bun builds and tests its TSX bundles; it
 is not the application runtime. The browser gallery initializes the WASM host
 and renders to a WebGPU canvas. `apps/gallery/src/web-mount.ts` bridges the
 same generated ABI to the browser host. A Rust application can use
-`argui-runtime` without either TSX adapter or QuickJS.
+`nullui-runtime` without either TSX adapter or QuickJS.
 
 ## Identity and state
 
@@ -22,8 +22,8 @@ stable across updates. Controlled widgets receive `value` and
 [widget guide](ui/README.md) for the current component exports.
 
 Each framework adapter mounts one shared root and disposes it when the host
-ends. The CLI templates show the exact [Solid](../crates/argui-cli/assets/templates/solid-main.tsx)
-and [React](../crates/argui-cli/assets/templates/react-main.tsx) bootstrap
+ends. The CLI templates show the exact [Solid](../crates/nullui-cli/assets/templates/solid-main.tsx)
+and [React](../crates/nullui-cli/assets/templates/react-main.tsx) bootstrap
 functions. The native gallery uses the corresponding
 [Solid](../apps/gallery/src/solid/main.tsx) and
 [React](../apps/gallery/src/react/main.tsx) entry points.

@@ -1,6 +1,6 @@
-# Argui documentation
+# NullUI documentation
 
-Argui is a retained Rust UI engine with Solid and React TSX adapters. The
+NullUI is a retained Rust UI engine with Solid and React TSX adapters. The
 desktop TSX host embeds QuickJS; the Web host runs the same Rust renderer in
 WebAssembly on a WebGPU canvas. Rust applications can use the runtime directly.
 These guides document the current 0.4 source and its platform limits.
@@ -11,7 +11,7 @@ the repository root explicitly.
 
 1. [Getting started](getting-started.md): prerequisites, CLI projects, native
    and browser runs, and the checked-in Rust and TSX templates.
-2. [Argui CLI](cli.md): 0.4 installation, every application command, build
+2. [NullUI CLI](cli.md): 0.4 installation, every application command, build
    targets, tests, and component installation.
 3. [Crates and features](crates.md): which Rust dependencies to add and how
    optional Cargo features affect an application.

@@ -1,5 +1,5 @@
 import { createRenderer } from 'solid-js/universal'
-import type { NativeHost, NativeNode } from '@argui/host'
+import type { NativeHost, NativeNode } from '@nullui/host'
 
 let activeHost: NativeHost | null = null
 
@@ -10,7 +10,7 @@ export function useNativeHost(host: NativeHost): void {
 
 /** Returns the configured native host or reports a missing bootstrap. */
 export function nativeHost(): NativeHost {
-  if (!activeHost) throw new Error('Argui Solid renderer has no native host')
+  if (!activeHost) throw new Error('NullUI Solid renderer has no native host')
   return activeHost
 }
 

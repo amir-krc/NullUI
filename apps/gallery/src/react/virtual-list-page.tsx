@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import type { ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import { VirtualList, type WidgetTheme } from '@argui/widgets/react'
+import { useTheme } from '@nullui/react'
+import { VirtualList, type WidgetTheme } from '@nullui/widgets/react'
 
 const entries = Array.from({ length: 5000 }, (_, index) => ({
   id: `record-${index + 1}`,

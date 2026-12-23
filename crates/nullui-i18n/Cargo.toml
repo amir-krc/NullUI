@@ -1,0 +1,23 @@
+[package]
+name = "nullui-i18n"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Fluent localization and locale negotiation for NullUI applications"
+
+[dependencies]
+fluent-bundle.workspace = true
+fluent-langneg.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+unic-langid.workspace = true
+
+[dev-dependencies]
+nullui-ui = { path = "../nullui-ui" }
+
+[lints]
+workspace = true

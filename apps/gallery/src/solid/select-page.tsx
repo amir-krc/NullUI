@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { Select, type SelectOption, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { Select, type SelectOption, type WidgetTheme } from '@nullui/widgets/solid'
 import { mediaAssets } from '../../assets.generated'
 
 const languages: SelectOption[] = [

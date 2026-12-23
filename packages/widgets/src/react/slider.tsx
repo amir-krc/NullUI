@@ -1,7 +1,7 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useRef, useState, type ReactElement } from 'react'
-import { useTheme } from '@argui/react'
-import type { NativeEventPayload } from '@argui/host'
+import { useTheme } from '@nullui/react'
+import type { NativeEventPayload } from '@nullui/host'
 import type { WidgetTheme } from '../shared/theme'
 import { sliderPointerValue, snapValue, type SliderOptions } from '../shared/new-controls'
 import { keyName } from '../shared/types'

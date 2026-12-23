@@ -1,5 +1,5 @@
-import type { ThemeRuntime } from '@argui/host'
-import type { WidgetTheme } from '@argui/widgets/solid'
+import type { ThemeRuntime } from '@nullui/host'
+import type { WidgetTheme } from '@nullui/widgets/solid'
 
 // Tailwind v4 color-700 and color-400 values. Neutral keeps shadcn's own tokens.
 export const tailwindFamilies = {

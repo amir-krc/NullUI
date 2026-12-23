@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { Button, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { Button, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Demonstrates native loops with explanatory labels inside the moving surfaces. */
 export function AnimationPage() {

@@ -29,7 +29,7 @@ onMounted(() => window.addEventListener('keydown', searchShortcut))
 onUnmounted(() => window.removeEventListener('keydown', searchShortcut))
 useSeoMeta({
   title: 'Components',
-  description: 'Explore 12 live Argui widget pages rendered by the Rust WebAssembly host. Switch between Solid and React TSX examples.',
+  description: 'Explore 12 live NullUI widget pages rendered by the Rust WebAssembly host. Switch between Solid and React TSX examples.',
 })
 </script>
 

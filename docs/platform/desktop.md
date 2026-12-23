@@ -1,6 +1,6 @@
 # Desktop windows and native surfaces
 
-Argui renders the UI inside an operating-system window. The platform crate
+NullUI renders the UI inside an operating-system window. The platform crate
 creates windows from `WindowConfig`; the runtime owns their lifecycle and input;
 the UI crate describes content and anchored overlays. A native JavaScript host
 can expose window operations to Solid or React through `ApplicationServices`.
@@ -15,8 +15,8 @@ window. From an `AppModel::update`, return an `AppCommand::OpenWindow` to create
 one later. The model's `view` must return content for that window key.
 
 ```rust
-use argui_platform::{CloseBehavior, WindowConfig, WindowKey, WindowLevel, WindowSpec};
-use argui_runtime::{AppCommand, AppUpdate};
+use nullui_platform::{CloseBehavior, WindowConfig, WindowKey, WindowLevel, WindowSpec};
+use nullui_runtime::{AppCommand, AppUpdate};
 
 let inspector = WindowSpec::new(
     WindowKey::new("inspector"),
@@ -40,7 +40,7 @@ let update = AppUpdate::none().command(AppCommand::OpenWindow(inspector));
 `resizable` controls user resize at creation. `decorations` requests the OS title
 bar and border. `transparent` must be chosen at creation; there is no
 `setWindowTransparent` service. Transparent pixels reveal the desktop only when
-the window compositor supports alpha. A translucent Argui element alone cannot
+the window compositor supports alpha. A translucent NullUI element alone cannot
 make an opaque native window transparent. `native_shadow` applies to undecorated
 windows on Windows and macOS; it is ignored elsewhere. A GPU-drawn shadow stays
 inside the window and is part of its hit area.
@@ -53,9 +53,9 @@ window, while `ApplicationServices` has no generic `openWindow` method.
 
 ```tsx solid
 import { createSignal } from 'solid-js'
-import type { ApplicationServices } from '@argui/host'
-import { useTheme } from '@argui/solid'
-import { Button, type WidgetTheme } from '@argui/widgets/solid'
+import type { ApplicationServices } from '@nullui/host'
+import { useTheme } from '@nullui/solid'
+import { Button, type WidgetTheme } from '@nullui/widgets/solid'
 
 export function WindowControls(props: { services: ApplicationServices }) {
   const theme = useTheme<WidgetTheme>()
@@ -103,7 +103,7 @@ These values use different coordinate systems:
 | `WindowConfig::physical_position` | Initial outer top-left position in physical desktop pixels, where supported |
 | `WindowConfig` size, `getWindowInfo()` size, `setWindowSize()` | Native logical client pixels |
 | `getWindowInfo()` `x`, `y`, `setWindowPosition()` | Native logical outer screen coordinates, when reported/supported |
-| Argui layout and `WindowInputRegion::Exclude` | UI logical units, after application zoom |
+| NullUI layout and `WindowInputRegion::Exclude` | UI logical units, after application zoom |
 
 `getWindowInfo()` reports native `scaleFactor` and `uiZoomFactor` separately.
 One UI unit occupies approximately `scaleFactor × uiZoomFactor` physical pixels.
@@ -129,8 +129,8 @@ that hit region. The current generated TSX primitive schema has no equivalent
 change where supported, but that is not a native pointer drag.
 
 ```rust
-use argui_core::Color;
-use argui_ui::{Element, Interaction, WindowDragBehavior, length};
+use nullui_core::Color;
+use nullui_ui::{Element, Interaction, WindowDragBehavior, length};
 
 let title_bar = Element::container([])
     .width(length(320.0))
@@ -139,14 +139,14 @@ let title_bar = Element::container([])
     .interaction(Interaction::default().window_drag(WindowDragBehavior::MoveAndToggleMaximize));
 ```
 
-Window alpha and an Argui element's `pointerEvents` affect paint and UI hit
+Window alpha and an NullUI element's `pointerEvents` affect paint and UI hit
 testing, not OS-level pointer routing. `WindowInputRegion` controls whether
 other applications receive pointer events:
 
 - `Full`: the complete window receives input.
 - `PassThrough`: the complete window lets input reach windows underneath.
 - `Exclude(rect)`: only the rectangle lets input through; the rest receives
-  input. The rectangle is in Argui UI logical units.
+  input. The rectangle is in NullUI UI logical units.
 
 The Rust model can return an input-region command. Paint the clear hole from
 the same rectangle used here; changing native input does not paint it. During
@@ -154,9 +154,9 @@ a drag across the hole, temporarily install `Full` and restore `Exclude` on
 release so the drag keeps its pointer stream.
 
 ```rust
-use argui_core::{Point, Rect, Size};
-use argui_platform::{WindowInputRegion, WindowKey};
-use argui_runtime::{AppCommand, AppUpdate};
+use nullui_core::{Point, Rect, Size};
+use nullui_platform::{WindowInputRegion, WindowKey};
+use nullui_runtime::{AppCommand, AppUpdate};
 
 let hole = Rect::new(Point::new(80.0, 60.0), Size::new(320.0, 200.0));
 let update = AppUpdate::none().command(AppCommand::SetWindowInputRegion {
@@ -180,12 +180,12 @@ the outer edge. It is a preference: without the runtime's `native-popups`
 feature, on WebAssembly, on native Wayland, and on unsupported hosts, the
 content stays in-window. The supplied CLI native host currently enables
 `window-input-regions` but does **not** enable `native-popups`; enable that
-feature in its `argui-runtime` dependency to request detached popups.
+feature in its `nullui-runtime` dependency to request detached popups.
 
 ```tsx solid
-import { useTheme } from '@argui/solid'
-import { Popover } from '@argui/widgets/solid'
-import type { WidgetTheme } from '@argui/widgets/solid'
+import { useTheme } from '@nullui/solid'
+import { Popover } from '@nullui/widgets/solid'
+import type { WidgetTheme } from '@nullui/widgets/solid'
 
 export function OutsidePopover() {
   const theme = useTheme<WidgetTheme>()
@@ -200,7 +200,7 @@ export function OutsidePopover() {
 The same surface preference exists in Rust after constructing a portal:
 
 ```rust
-use argui_ui::{Element, FloatingPlacement, OverlaySurface, Placement, WindowLayer};
+use nullui_ui::{Element, FloatingPlacement, OverlaySurface, Placement, WindowLayer};
 
 let popup = Element::container([Element::text("Window settings")])
     .anchored_portal(
@@ -214,7 +214,7 @@ let popup = Element::container([Element::text("Window settings")])
 The anchor must exist with that stable native `id` in TSX or matching element
 key in Rust. Native placement uses the parent monitor's work area; in-window
 placement uses the viewport. Parent movement, resize, DPI, and UI zoom update
-popup geometry. If native creation fails at runtime, Argui restores in-window
+popup geometry. If native creation fails at runtime, NullUI restores in-window
 content and emits `RuntimeEvent::PopupFallback`. Detached surfaces use opaque
 panel rendering: they cannot blur the desktop, and shadows cannot paint beyond
 the popup surface. Use in-window layers for modal and full-screen UI.
@@ -229,7 +229,7 @@ the popup surface. Use in-window layers for modal and full-screen UI.
 | Linux Wayland | No portable absolute top-level placement or stacking guarantee | Available, subject to backend result | Unsupported | In-window fallback |
 | Web, Android, iOS | No desktop window positioning or overlay contract | Unsupported for desktop overlays | Unsupported | In-window fallback |
 
-On X11, `transparentCompositing` is true only when Argui detects an active
+On X11, `transparentCompositing` is true only when NullUI detects an active
 compositing manager; that detection is built with `window-input-regions`.
 For a screen-spanning translucent overlay with a click-through hole, require
 `backend === 'x11'`, `inputRegions`, `absolutePosition`, and

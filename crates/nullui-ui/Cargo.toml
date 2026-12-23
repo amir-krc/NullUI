@@ -1,0 +1,23 @@
+[package]
+name = "nullui-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Retained interface elements, styles and events for NullUI"
+
+[dependencies]
+nullui-accessibility.workspace = true
+nullui-animation.workspace = true
+nullui-core.workspace = true
+nullui-paint.workspace = true
+nullui-text.workspace = true
+taffy.workspace = true
+unicode-segmentation.workspace = true
+web-time.workspace = true
+
+[lints]
+workspace = true

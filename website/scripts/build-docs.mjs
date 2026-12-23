@@ -10,7 +10,7 @@ const docsRoot = resolve(repository, 'docs')
 const indexOutput = resolve(website, 'app/data/docs-index.json')
 const pagesOutput = resolve(website, 'app/data/doc-pages')
 const searchOutput = resolve(website, 'public/search-index.json')
-const sourceBase = 'https://github.com/ExtraBinoss/argui/blob/main/'
+const sourceBase = 'https://github.com/kakaxvpn-ctrl/NullUI/blob/main/'
 const sectionNames = {
   root: 'Start',
   ui: 'Interface',

@@ -1,6 +1,6 @@
 # Retained compositor
 
-Argui separates content changes from presentation-only changes. A transform or
+NullUI separates content changes from presentation-only changes. A transform or
 group-opacity animation updates a stable `CompositorLayer`; it does not rebuild
 layout, reshape text, record primitives, or upload unchanged quad, glyph, image,
 and vector buffers.
@@ -56,7 +56,7 @@ Renderer-neutral display commands contain no WGPU, window, or OS handles. That
 keeps the scene snapshot suitable for a native render-owner thread without
 changing UI semantics, while the same architecture continues to work on
 WebAssembly targets where thread availability differs. Surface ownership remains
-inside `argui-render`; application and widget code never synchronize GPU state.
+inside `nullui-render`; application and widget code never synchronize GPU state.
 
 ## Cache identity
 

@@ -1,6 +1,6 @@
-/** @jsxImportSource @argui/react */
+/** @jsxImportSource @nullui/react */
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
-import { useTheme } from '@argui/react'
+import { useTheme } from '@nullui/react'
 import type { WidgetTheme } from '../shared/theme'
 import { nextEnabledTab, type TabsOptions } from '../shared/new-controls'
 import { keyName } from '../shared/types'
@@ -10,7 +10,7 @@ export type TabsProps = TabsOptions<ReactNode>
 
 /** Renders accessible tabs with pointer and keyboard selection. */
 export function Tabs(props: TabsProps): ReactElement {
-  const generatedId = `argui-tabs-${useId().replaceAll(':', '')}`
+  const generatedId = `nullui-tabs-${useId().replaceAll(':', '')}`
   const [id] = useState(() => props.id ?? generatedId)
   const theme = useTheme<WidgetTheme>()
   const [localValue, setLocalValue] = useState(() => props.items.find(

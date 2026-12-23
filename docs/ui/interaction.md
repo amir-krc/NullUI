@@ -1,9 +1,9 @@
 # Interaction in TSX and Rust
 
-Argui sends platform input through the runtime to a retained UI tree. A native
+NullUI sends platform input through the runtime to a retained UI tree. A native
 node handles focus, hit testing, and event delivery; Solid and React callbacks
-receive payloads from that same host. These are Argui events, not browser DOM
-events or React synthetic events. `@argui/host` defines their public payloads
+receive payloads from that same host. These are NullUI events, not browser DOM
+events or React synthetic events. `@nullui/host` defines their public payloads
 in [`events.ts`](../../packages/host/src/events.ts).
 
 ## Build a clickable surface
@@ -14,8 +14,8 @@ the child `rectangle` carries the hover, press, and focus paint. This Solid
 example is a named keyboard and pointer action:
 
 ```tsx solid
-import { useTheme } from '@argui/solid'
-import type { WidgetTheme } from '@argui/widgets/solid'
+import { useTheme } from '@nullui/solid'
+import type { WidgetTheme } from '@nullui/widgets/solid'
 
 export function SaveControl(props: { onSave: () => void }) {
   const theme = useTheme<WidgetTheme>()
@@ -51,7 +51,7 @@ doing geometry. A key payload includes `key`, `state`, modifiers, and `repeat`.
 The `Slider` widget is the maintained example of pointer, keyboard, and
 semantic value input sharing one state transition.
 
-In Rust, `argui-ui` dispatches listeners attached with `Element::on` through
+In Rust, `nullui-ui` dispatches listeners attached with `Element::on` through
 capture, target, and bubble phases. `Context::listener` creates model
 callbacks. `prevent_default`, `stop_propagation`, and
 `stop_immediate_propagation` control that shared dispatch; passive listeners
@@ -76,8 +76,8 @@ apply `onValueChange` updates promptly so the displayed value can follow the
 edit. A controlled field with no change callback must say `readOnly`.
 
 ```tsx solid
-import { createSignal } from '@argui/solid'
-import { InputField } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { InputField } from '@nullui/widgets/solid'
 
 export function SearchField(props: { search: (query: string) => void }) {
   const [query, setQuery] = createSignal('')
@@ -104,8 +104,8 @@ content. `closeLabel` can add a close button inside the popup. `placement`
 chooses the preferred side and alignment before viewport fitting.
 
 ```tsx solid
-import { createSignal } from '@argui/solid'
-import { InputField, Popover } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { InputField, Popover } from '@nullui/widgets/solid'
 
 export function Filters() {
   const [open, setOpen] = createSignal(false)

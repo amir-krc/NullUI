@@ -1,7 +1,7 @@
 import { mountGallery } from '../../apps/counter-native/src/main'
-import { defineArguiTest } from '@argui/test'
+import { defineNullUITest } from '@nullui/test'
 
-export default defineArguiTest({
+export default defineNullUITest({
   app: mountGallery,
   viewport: { width: 800, height: 600, scale: 1 },
   async run(ui) {

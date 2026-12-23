@@ -1,5 +1,5 @@
-/** @jsxImportSource @argui/solid */
-import type { JSX } from '@argui/solid/jsx-runtime'
+/** @jsxImportSource @nullui/solid */
+import type { JSX } from '@nullui/solid/jsx-runtime'
 
 /** Solid consumes the same generated native layout contract as React. */
 export const layoutFixture: JSX.Element = <column gap={12} padding={{ top: 8, start: 16 }}>

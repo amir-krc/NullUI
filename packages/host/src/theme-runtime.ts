@@ -6,7 +6,7 @@ export type ThemeValues = Record<string, ThemeWireValue>
 /** Smallest engine phase affected by a token change. */
 export type ThemeImpact = 'Semantics' | 'Composite' | 'Paint' | 'Scroll' | 'Layout'
 
-/** The `argui-theme` type assigned to a declarative token. */
+/** The `nullui-theme` type assigned to a declarative token. */
 export type ThemeTokenType =
   | 'Color' | 'Brush' | 'Float' | 'Int' | 'Bool' | 'Length'
   | 'Percentage' | 'Duration' | 'Angle' | 'FontFamily'
@@ -67,7 +67,7 @@ export function mergeThemeOverrides<T extends object>(base: Readonly<T>, overrid
 
 type ThemeListener<T extends object> = (snapshot: ThemeSnapshot<T>, change: ThemeChange<T>) => void
 
-/** One app or window theme session; resolution remains in the host's `argui-theme` runtime. */
+/** One app or window theme session; resolution remains in the host's `nullui-theme` runtime. */
 export class ThemeRuntime<T extends object> {
   private readonly bridge: ThemeBridge
   private readonly id: number
@@ -78,7 +78,7 @@ export class ThemeRuntime<T extends object> {
 
   /** Creates a native theme session from `definition` on `bridge`. */
   constructor(bridge: NativeBridge, definition: ThemeDefinition<T>) {
-    if (!bridge.theme) throw new Error('Argui host does not expose the theme runtime')
+    if (!bridge.theme) throw new Error('NullUI host does not expose the theme runtime')
     this.bridge = bridge.theme
     const created = this.bridge.create(definition)
     this.id = created.id

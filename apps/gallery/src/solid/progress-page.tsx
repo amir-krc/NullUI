@@ -1,6 +1,6 @@
-import { createSignal } from '@argui/solid'
-import { useTheme } from '@argui/solid'
-import { Button, Progress, type WidgetTheme } from '@argui/widgets/solid'
+import { createSignal } from '@nullui/solid'
+import { useTheme } from '@nullui/solid'
+import { Button, Progress, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Demonstrates bounded progress and a user-driven update. */
 export function ProgressPage() {

@@ -1,7 +1,7 @@
 import { createSignal, onMount } from 'solid-js'
-import type { ApplicationServices } from '@argui/host'
-import { useTheme } from '@argui/solid'
-import { Button, type WidgetTheme } from '@argui/widgets/solid'
+import type { ApplicationServices } from '@nullui/host'
+import { useTheme } from '@nullui/solid'
+import { Button, type WidgetTheme } from '@nullui/widgets/solid'
 
 /** Exercises a monitor-sized transparent X11 window with a native input hole. */
 export function ScreenSpotlightPage(props: { services: ApplicationServices }) {

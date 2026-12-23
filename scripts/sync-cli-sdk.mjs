@@ -32,14 +32,14 @@ function syncDirectory(source, snapshot, pattern, preserved = new Set()) {
 for (const adapter of adapters) {
   syncDirectory(
     join(root, 'packages', adapter, 'src'),
-    join(root, 'crates/argui-cli/assets/sdk', adapter),
+    join(root, 'crates/nullui-cli/assets/sdk', adapter),
     /\.(?:ts|tsx|json)$/,
     new Set(['package.json']),
   )
 }
 syncDirectory(
   join(root, 'packages/host/scripts'),
-  join(root, 'crates/argui-cli/assets/sdk/host/scripts'),
+  join(root, 'crates/nullui-cli/assets/sdk/host/scripts'),
   /\.mjs$/,
 )
 

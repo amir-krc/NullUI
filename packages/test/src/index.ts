@@ -1,29 +1,29 @@
-import type { NativeBridge } from '@argui/host'
+import type { NativeBridge } from '@nullui/host'
 
 type Request = (method: string, target: string, args: string) => number
 type Resolver = { resolve: (value: unknown) => void; reject: (error: Error) => void }
 
 const native = globalThis as typeof globalThis & {
-  __arguiRequest?: Request
-  __arguiResolve?: (id: number, error: string, result: string) => void
-  __arguiTest?: ArguiTest
-  __arguiTestState?: { done: boolean; error: string }
-  __arguiStartTest?: () => void
+  __nulluiRequest?: Request
+  __nulluiResolve?: (id: number, error: string, result: string) => void
+  __nulluiTest?: NullUITest
+  __nulluiTestState?: { done: boolean; error: string }
+  __nulluiStartTest?: () => void
 }
 const pending = new Map<number, Resolver>()
 
 function request(method: string, target = '', args: unknown = {}): Promise<unknown> {
   return new Promise((resolve, reject) => {
-    if (!native.__arguiRequest) {
-      reject(new Error('Argui automation is available only in `argui test`'))
+    if (!native.__nulluiRequest) {
+      reject(new Error('NullUI automation is available only in `nullui test`'))
       return
     }
-    const id = native.__arguiRequest(method, target, JSON.stringify(args))
+    const id = native.__nulluiRequest(method, target, JSON.stringify(args))
     pending.set(id, { resolve, reject })
   })
 }
 
-native.__arguiResolve = (id, error, result) => {
+native.__nulluiResolve = (id, error, result) => {
   const step = pending.get(id)
   if (!step) return
   pending.delete(id)
@@ -91,7 +91,7 @@ export class Locator {
     await request('scroll', this.target, options)
   }
 
-  /** Replaces a text input through Argui's editing path. */
+  /** Replaces a text input through NullUI's editing path. */
   async fill(value: string): Promise<void> {
     await request('fill', this.target, { value })
   }
@@ -109,7 +109,7 @@ export interface TestUi {
   at(x: number, y: number): Locator
   keyboard: { press(key: string): Promise<void> }
   expectText(text: string): Promise<void>
-  /** Waits while Argui timers, animations, and native commits keep advancing. */
+  /** Waits while NullUI timers, animations, and native commits keep advancing. */
   wait(ms: number): Promise<void>
   /** Sleeps for wall time while application timers and animations stay frozen. */
   sleep(ms: number): Promise<void>
@@ -135,27 +135,27 @@ const ui: TestUi = {
   expectPerformance: async budget => { await request('performance', '', budget) },
 }
 
-export interface ArguiTest {
+export interface NullUITest {
   app: (bridge: NativeBridge, expectedAbiHash: string) => () => void
   viewport?: Viewport
   run: (ui: TestUi) => Promise<void> | void
 }
 
 /** Defines a test that mounts the real application in one QuickJS session. */
-export function defineArguiTest(test: ArguiTest): ArguiTest {
-  native.__arguiTest = test
+export function defineNullUITest(test: NullUITest): NullUITest {
+  native.__nulluiTest = test
   return test
 }
 
 /** Starts the configured test after the native host has mounted. */
-export function startArguiTest(): void {
-  const test = native.__arguiTest
-  if (!test) throw new Error('Test module must export defineArguiTest({ app, run })')
-  native.__arguiTestState = { done: false, error: '' }
+export function startNullUITest(): void {
+  const test = native.__nulluiTest
+  if (!test) throw new Error('Test module must export defineNullUITest({ app, run })')
+  native.__nulluiTestState = { done: false, error: '' }
   Promise.resolve().then(() => test.run(ui)).then(
-    () => { native.__arguiTestState = { done: true, error: '' } },
-    error => { native.__arguiTestState = { done: true, error: String(error) } },
+    () => { native.__nulluiTestState = { done: true, error: '' } },
+    error => { native.__nulluiTestState = { done: true, error: String(error) } },
   )
 }
 
-native.__arguiStartTest = startArguiTest
+native.__nulluiStartTest = startNullUITest

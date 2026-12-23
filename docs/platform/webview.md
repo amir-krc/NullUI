@@ -1,13 +1,13 @@
 # WebView integration
 
-`argui-webview` provides retained WebView sessions, a bounded residency pool,
-an Argui layout slot, native Wry views, and browser iframes. Enable the
-`webview` feature on `argui-runtime` and depend on `argui-webview` for its
+`nullui-webview` provides retained WebView sessions, a bounded residency pool,
+an NullUI layout slot, native Wry views, and browser iframes. Enable the
+`webview` feature on `nullui-runtime` and depend on `nullui-webview` for its
 session and layout types.
 
 ```toml
-argui-runtime = { version = "0.4.0", features = ["webview"] }
-argui-webview = "0.4.0"
+nullui-runtime = { version = "0.4.0", features = ["webview"] }
+nullui-webview = "0.4.0"
 ```
 
 | Host | Backend | Status |
@@ -40,10 +40,10 @@ Create `WebViewState` outside `render()`, then place its view in the element
 tree:
 
 ```rust
-use argui_ui::Element;
-use argui_webview::{WebView, WebViewError, WebViewSource, WebViewState};
+use nullui_ui::Element;
+use nullui_webview::{WebView, WebViewError, WebViewSource, WebViewState};
 
-/// Creates one retained webpage session and its Argui layout slot.
+/// Creates one retained webpage session and its NullUI layout slot.
 /// `url` must be an HTTP(S) page; invalid URLs return an error.
 pub fn webpage_slot(url: &str) -> Result<(WebViewState, Element), WebViewError> {
     let state = WebViewState::new(WebViewSource::url(url)?);
@@ -54,7 +54,7 @@ pub fn webpage_slot(url: &str) -> Result<(WebViewState, Element), WebViewError> 
 
 The runtime reads final layout bounds and mounts the native or browser view above
 the canvas. Bounds follow canvas scaling and page movement. Unsupported
-transforms or occluding Argui layers hide the native content conservatively.
+transforms or occluding NullUI layers hide the native content conservatively.
 
 The pool keeps at most two native views by default. Inactive entries expire
 after 30 seconds or are evicted least-recently-used. Visible entries are never
@@ -81,14 +81,14 @@ viewer rather than a complete email renderer.
 
 Browser pages may refuse framing through CSP or `X-Frame-Options`. Cross-origin
 browser restrictions also prevent dependable title, navigation, and load-error
-inspection. Argui does not report a false remote `Loaded` event.
+inspection. NullUI does not report a false remote `Loaded` event.
 
 ## Explicit webpage options
 
 `WebViewState::with_options` validates immutable permissions:
 
 ```rust
-use argui_webview::{
+use nullui_webview::{
     PopupPolicy, WebCompatibility, WebViewError, WebViewOptions, WebViewSource, WebViewState,
 };
 
@@ -116,11 +116,11 @@ inner page keeps its own origin. It can support origin-dependent APIs such as
 `localStorage`, but cannot bypass third-party cookie, authentication, or
 framing restrictions.
 
-The included `crates/argui-webview/src/browser/relay/server.py` server is a
+The included `crates/nullui-webview/src/browser/relay/server.py` server is a
 development reference. Run it with the actual application, relay, and allowed
 website origins; `--help` describes the required options. A production relay must keep
 its response CSP, exact HTTP(S) allowlist, message origin checks, and dedicated
-origin. It never proxies destination pages or grants Argui IPC.
+origin. It never proxies destination pages or grants NullUI IPC.
 
 ## Linux surface boundary
 
@@ -129,7 +129,7 @@ remains the input owner; the WGPU child has an empty input region. The canvas is
 reattached when GTK recreates its parent surface after hide/show.
 
 `gtk_host/canvas.rs` contains the narrow unsafe boundary for borrowed GTK
-display/surface handles. The Tao window owns the foreign handles; Argui owns only
+display/surface handles. The Tao window owns the foreign handles; NullUI owns only
 its child surface. WGPU retains the child until the swapchain is dropped. This
 lifetime needs native lifecycle tests and must not spread into UI or renderer
 data types.
@@ -137,14 +137,14 @@ data types.
 ## Verification
 
 ```sh
-cargo nextest run -p argui-webview --all-features
-python3 crates/argui-webview/tests/browser/relay/server.py
+cargo nextest run -p nullui-webview --all-features
+python3 crates/nullui-webview/tests/browser/relay/server.py
 ```
 
-Rust tests in `crates/argui-webview/tests` cover sanitization, navigation,
+Rust tests in `crates/nullui-webview/tests` cover sanitization, navigation,
 mounts, options, and cache policy. The browser checks are
-`crates/argui-webview/tests/browser/dom.mjs` and
-`crates/argui-webview/tests/browser/relay/client.mjs`; both require an installed
+`crates/nullui-webview/tests/browser/dom.mjs` and
+`crates/nullui-webview/tests/browser/relay/client.mjs`; both require an installed
 Puppeteer module and a Chrome or Chromium executable. Set `PUPPETEER_MODULE`
 and `CHROME_PATH` to those actual locations and run each Node script through
 the [private Linux display](../contributing/linux-testing.md). The relay client
