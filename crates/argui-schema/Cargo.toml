@@ -1,0 +1,37 @@
+[package]
+name = "argui-schema"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+description = "Canonical declarative native schema and adapters for Argui"
+
+[features]
+default = []
+media = []
+serde = ["dep:serde"]
+
+[dependencies]
+argui-animation.workspace = true
+argui-media.workspace = true
+argui-core.workspace = true
+argui-effects = { workspace = true, features = ["scroll", "liquid-glass"] }
+argui-paint.workspace = true
+argui-text.workspace = true
+argui-ui.workspace = true
+thiserror.workspace = true
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+argui-layout = { path = "../argui-layout" }
+serde_json.workspace = true
+
+[[example]]
+name = "export_contract"
+required-features = ["serde"]
+
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+{
+  "name": "@argui/widgets",
+  "version": "0.4.0",
+  "type": "module",
+  "exports": {
+    "./theme": "./src/shared/theme.ts",
+    "./react": "./src/react/index.ts",
+    "./solid": "./src/solid/index.ts"
+  },
+  "dependencies": {
+    "@argui/host": "workspace:*",
+    "@argui/react": "workspace:*",
+    "@argui/solid": "workspace:*",
+    "react": "19.2.0",
+    "solid-js": "1.9.15"
+  }
+}

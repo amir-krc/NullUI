@@ -1,0 +1,13 @@
+NullUI
+
+This project is a modified version of Argui (https://github.com/ExtraBinoss/argui),
+Copyright (c) 2026 ExtraBinoss and the Argui contributors, licensed MIT OR Apache-2.0.
+Changes include the liquid glass effects, spring transitions and tab bar droplet.
+
+Liquid glass code also derives from:
+- @moerat/liquid-glass, Copyright (c) 2026 Glass HQ and unzoid, MIT
+  (see crates/argui-effects/LICENSE-moerat-liquid-glass)
+- Kyant's lens design, Apache-2.0
+- liquid-rust, MIT OR Apache-2.0
+
+Bundled fonts keep their own licenses (see assets/fonts).

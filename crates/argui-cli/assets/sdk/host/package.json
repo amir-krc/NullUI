@@ -1,0 +1,11 @@
+{
+  "name": "@argui/host",
+  "version": "0.4.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "bin": {
+    "argui-generate-jsx": "./scripts/generate-custom-jsx.mjs"
+  }
+}
