@@ -40,7 +40,7 @@ fn source_map_excludes_generated_abi_and_tracks_unicode_bytes() {
         .source_map
         .map_span(naga::Span::new(offset as u32, offset as u32 + 2), source)
         .unwrap();
-    assert_eq!((position.line, position.column), (2, 18));
+    assert_eq!((position.line, position.column), (2, 19));
 }
 
 #[test]

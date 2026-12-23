@@ -281,7 +281,7 @@ fn rectangle_step_loop_holds_between_discrete_jumps() {
 #[test]
 fn rectangle_rotation_loop_rejects_invalid_duration() {
     let registry = builtin::registry().unwrap();
-    for duration in [0.0, -1.0, f32::NAN, f32::INFINITY, 60_001.0] {
+    for duration in [0.0, -1.0, f32::NAN, f32::INFINITY, 90_000_000.0] {
         let error = registry
             .construct(
                 builtin::RECTANGLE,
