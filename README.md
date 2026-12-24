@@ -2,19 +2,36 @@
 
 # NullUI
 
-**A retained-mode UI engine in Rust, rendered with WGPU, with real liquid glass.**
+**Native UI in Rust, drawn by your own GPU pipeline, with real liquid glass.**
+
+![Rust](https://img.shields.io/badge/Rust-2024_edition-b7410e)
+![Renderer](https://img.shields.io/badge/renderer-WGPU-4c6ef5)
+![License](https://img.shields.io/badge/license-MIT_OR_Apache--2.0-2f9e44)
+![Status](https://img.shields.io/badge/status-early_preview-f08c00)
 
 ![Liquid glass tab bar](docs/media/tab-bar.gif)
 
+[Highlights](#highlights) · [Quick start](#quick-start) · [NullUI vs Tauri](#nullui-vs-tauri) · [Status](#status) · [Docs](docs/README.md)
+
 </div>
 
+---
+
+NullUI is a retained-mode UI engine. You describe the interface, the engine reconciles it with a persistent tree, recomputes only what changed and paints it with WGPU. No webview is needed to draw your app.
+
+## Highlights
+
+| | |
+| --- | --- |
+| **Liquid glass** | Refraction at the rim, frost, chromatic aberration, lens droplets |
+| **Spring motion** | Interruptible springs for layout, transforms and paint |
+| **Own renderer** | Damage tracking, compositor layers, custom effects and GPU canvases |
+| **Layout and text** | Flex and grid, RTL, text editing and selection, virtualized lists |
+| **Accessibility** | Semantic tree with AccessKit on native and a DOM adapter on the web |
+| **Platform services** | Windows, tray, global shortcuts, file picker, clipboard, updater |
+| **Targets** | Linux, macOS, Windows, WebAssembly; Android and iOS in preview |
+
 ## Liquid glass
-
-Glass that refracts what is behind it, bends light at the rim and moves on springs.
-
-- **Materials:** regular, clear, dark and soft
-- **Tab bar droplet:** the selection lifts into a magnifying lens, stretches while it travels and settles with a spring
-- **Glass slider:** the thumb turns into a lens while dragged
 
 ![Materials on a desert backdrop](docs/media/materials-desert.png)
 ![Materials on white dunes](docs/media/materials-dunes.png)
@@ -25,26 +42,85 @@ Glass that refracts what is behind it, bends light at the rim and moves on sprin
 
 Full-rate recordings: [tab bar](docs/media/tab-bar.mp4), [slider, desert](docs/media/slider-desert.mp4), [slider, dunes](docs/media/slider-dunes.mp4).
 
-```rust,ignore
-use nullui_effects::{GlassAppearance, LiquidGlass};
+## Quick start
 
-// Register once: RendererConfig::default().effects(nullui_effects::registry()?)
-LiquidGlass::regular().paint(&mut display_list, bounds, 24.0);
-let pane = pane.backdrop_filter(LiquidGlass::clear().filter());
+You need a recent stable Rust toolchain (tested with 1.97). The crates are not on crates.io yet, so work from a clone:
+
+```sh
+git clone https://github.com/kakaxvpn-ctrl/NullUI.git
+cd NullUI
+cargo run -p nullui-widgets --example glass
 ```
 
-Enable the `liquid-glass` feature. See the [liquid glass notes](crates/nullui-effects/AGENTS.md).
+Glass on any element (enable the `liquid-glass` feature of `nullui-effects`):
 
-## The engine
+```rust,ignore
+use nullui_effects::LiquidGlass;
 
-A native core for layout, text, input, accessibility, animation and rendering, targeting native windows and WebAssembly. Start with the [documentation index](docs/README.md).
+// Register the effects once.
+let renderer = RendererConfig::default().effects(nullui_effects::registry()?);
+
+// Then use them as backdrop filters.
+let pane = pane.backdrop_filter(LiquidGlass::regular().blur(2.0).filter());
+let lens = lens.backdrop_filter(LiquidGlass::lens().filter());
+```
+
+A glass tab bar in Rust:
+
+```rust,ignore
+use nullui_widgets::{TabBar, TabItem};
+
+let tabs = cx.new_entity(TabBar::new("tabs", ["Home", "Search", "Music"].map(TabItem::new)));
+// In render: cx.entity(&tabs). Subscribe to `TabSelected` for changes.
+```
+
+The complete wiring, including layout forwarding, is in [the example](crates/nullui-widgets/examples/glass.rs).
+
+## How it works
+
+```mermaid
+flowchart LR
+    App[Your app<br/>Rust or TSX] --> Runtime[nullui-runtime]
+    Runtime --> UI[Retained tree<br/>layout and text]
+    UI --> Paint[Paint commands]
+    Paint --> GPU[nullui-render<br/>WGPU]
+```
+
+## NullUI vs Tauri
+
+[Tauri](https://tauri.app/start/) is a mature framework that shows a web frontend in the operating system's webview, with Rust as the backend. NullUI takes the other road and draws every pixel itself.
+
+| | **NullUI** | **Tauri 2** |
+| --- | --- | --- |
+| Rendering | Own WGPU renderer | System webview (WebView2, WKWebView, WebKitGTK, Android WebView) |
+| UI language | Rust, or Solid / React TSX through QuickJS | Any HTML, CSS and JavaScript frontend |
+| Look across platforms | One renderer everywhere | Depends on each system's webview version |
+| Backdrop refraction | Built in as GPU effects | Limited by what each webview supports |
+| Web ecosystem (CSS, npm UI kits) | Not available | Fully available |
+| Desktop | Linux, macOS, Windows | Linux, macOS, Windows |
+| Mobile | Preview; no iOS app shell yet | Android and iOS supported |
+| Accessibility | AccessKit; still needs screen-reader validation | Inherited from the webview |
+| Maturity | Early preview | Stable, large community and plugins |
+| App size | Not measured yet | [Under 600 KB for a minimal app](https://tauri.app/start/), per its docs |
+
+**Choose Tauri** if you have a web frontend or team, need mobile in production today, or depend on the web ecosystem.
+
+**Choose NullUI** if you want a UI written in Rust, identical rendering across platforms, or GPU effects such as liquid glass, and can live with a young project.
+
+<sub>Tauri details come from its [official docs](https://v2.tauri.app/reference/webview-versions/) as of December 2026. No performance benchmarks have been run, so none are claimed.</sub>
 
 ## Status
 
-NullUI is a work in progress.
+NullUI is an early preview. Expect breaking changes.
 
-- The glass tab bar and slider are available in Rust (`crates/nullui-widgets`, try `cargo run -p nullui-widgets --example glass`). The other widgets are still TypeScript (`packages/widgets`); removing TypeScript is the next goal.
-- Parts of `docs/` still describe the upstream project.
+- [x] Liquid glass effects
+- [x] Glass tab bar and slider in Rust (`crates/nullui-widgets`)
+- [ ] Port the remaining widgets from TypeScript (`packages/widgets`)
+- [ ] Remove the TypeScript bridge
+- [ ] Publish crates
+- [ ] Validate on Android and iOS devices
+
+Some pages in `docs/` still describe the upstream project.
 
 ## Credits
 
@@ -56,7 +132,7 @@ The liquid glass work also builds on:
 - Kyant's lens design (Apache-2.0)
 - liquid-rust (MIT / Apache-2.0)
 
-We respect other people's work: original copyright and license notices are kept. See [NOTICE](NOTICE).
+Original copyright and license notices are kept. See [NOTICE](NOTICE).
 
 ## License
 
