@@ -75,7 +75,7 @@ elements observed after layout. A key is identity, not visible copy.
 4. Add or update tests in the owning TypeScript package, and cover gallery
    behavior in `apps/gallery/tests/` when it depends on the native host.
 5. Add a page to `apps/gallery/` when the control needs an interactive example.
-   The [gallery guide](../../apps/gallery/README.md) documents the package
+   The gallery guide documents the package
    imports and native development loop.
 
 Do not put network requests, persistence, or application validation inside a
@@ -124,7 +124,7 @@ investigating. Check in only the results needed to support a maintained guide.
 
 For TSX changes, run `bun run check:ts` and `bun run test:ts`. The native
 gallery's Solid/React hot reload is documented in the
-[gallery guide](../../apps/gallery/README.md); run its desktop window through
+gallery guide; run its desktop window through
 the private-display helper when checking visuals.
 
 When implementation is complete, follow the one-time final gate in

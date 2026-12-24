@@ -51,57 +51,7 @@ lets the native editor own subsequent edits. `Select` with `value` but no
 
 This Solid example keeps editable state in the component:
 
-```tsx solid
-import { createSignal } from '@nullui/solid'
-import {
-  Button, Checkbox, InputField, Progress, Select, Slider, Switch,
-  type SelectOption,
-} from '@nullui/widgets/solid'
-
-const languages: SelectOption[] = [
-  { value: 'rust', label: 'Rust' },
-  { value: 'typescript', label: 'TypeScript' },
-]
-
-export function Preferences() {
-  const [name, setName] = createSignal('Ada')
-  const [language, setLanguage] = createSignal('rust')
-  const [updates, setUpdates] = createSignal(true)
-  const [sounds, setSounds] = createSignal(false)
-  const [volume, setVolume] = createSignal(40)
-
-  return <column width="100%" gap={12}>
-    <InputField label="Name" value={name()} onValueChange={setName} required />
-    <Select label="Language" options={languages} value={language()}
-      onValueChange={setLanguage} />
-    <Checkbox accessibleName="Product updates" label="Product updates"
-      value={updates()} onValueChange={setUpdates} />
-    <Switch accessibleName="Sounds" label="Sounds"
-      value={sounds()} onValueChange={setSounds} />
-    <Slider accessibleName="Volume" value={volume()} onValueChange={setVolume}
-      min={0} max={100} step={5} width={280} />
-    <Progress accessibleName="Profile completion" value={60} width={280} />
-    <Button onClick={() => setName('')}>Clear name</Button>
-  </column>
-}
-```
-
 The React adapter uses the same control props and React state:
-
-```tsx react
-/** @jsxImportSource @nullui/react */
-import { useState } from 'react'
-import { Button, InputField } from '@nullui/widgets/react'
-
-export function SearchForm(props: { onSearch: (query: string) => void }) {
-  const [query, setQuery] = useState('')
-  return <row gap={8}>
-    <InputField accessibleName="Search terms" type="search" width={220}
-      value={query} onValueChange={setQuery} onSubmit={props.onSearch} />
-    <Button onClick={() => props.onSearch(query)}>Search</Button>
-  </row>
-}
-```
 
 `InputField` accepts `placeholder`, `description`, `disabled`, `invalid`,
 `required`, `onSubmit`, and application-owned `leading`/`trailing` content.
@@ -132,32 +82,6 @@ icon-only buttons an `accessibleName`; the widget has no icon-pack dependency.
 `pressed` exposes a persistent toggle state to accessibility. It does not own
 that state. `pressAnimation={false}` disables the native press scale.
 
-```tsx solid
-import { createSignal, useTheme } from '@nullui/solid'
-import {
-  Button, ButtonGroup, ButtonGroupSeparator, Tabs, type WidgetTheme,
-} from '@nullui/widgets/solid'
-
-export function DocumentActions() {
-  const [result, setResult] = createSignal('Choose an action')
-  const theme = useTheme<WidgetTheme>()
-  const items = [
-    { value: 'details', label: 'Details', content: <text color={theme().text}>Document details</text> },
-    { value: 'history', label: 'History', content: <text color={theme().text}>Edit history</text> },
-  ]
-
-  return <column gap={12}>
-    <ButtonGroup accessibleName="Document actions">
-      <Button variant="outline" onClick={() => setResult('Archived')}>Archive</Button>
-      <ButtonGroupSeparator />
-      <Button variant="outline" onClick={() => setResult('Shared')}>Share</Button>
-    </ButtonGroup>
-    <text color={theme().text}>{result()}</text>
-    <Tabs accessibleName="Document sections" items={items} />
-  </column>
-}
-```
-
 `ButtonGroup` has horizontal and vertical orientations and accepts
 `directionScope="rtl"`. Its `accessibleName` names the group; each child
 remains its own keyboard target. Group `Button` and `InputField` instances
@@ -181,6 +105,6 @@ preference stops the sweep's frame requests.
 
 The adapters keep visible paint, keyboard focus, and accessibility on native
 nodes. A TypeScript check verifies props, while a host mount verifies the
-schema and platform behavior. The [Solid gallery](../../apps/gallery/src/solid/gallery.tsx)
-and [React gallery](../../apps/gallery/src/react/gallery.tsx) show the widgets
+schema and platform behavior. The Solid gallery
+and React gallery show the widgets
 mounted in the application.

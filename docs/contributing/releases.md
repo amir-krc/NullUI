@@ -81,7 +81,7 @@ The checked-in repository rules require Security, Rust quality, Public API,
 Rust coverage, both desktop compile checks, Mobile cross-check, Solid and React
 gallery, and Crates.io archives, along with a current branch, resolved review
 threads, and code-owner approval. Force pushes and branch deletion are blocked.
-The checked-in policy is [.github/main-ruleset.json](../../.github/main-ruleset.json).
+The checked-in policy is .github/main-ruleset.json.
 
 The current crate graph is documented in
 [repository structure](../repo/structure.md); the script remains the source of

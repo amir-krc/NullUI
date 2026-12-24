@@ -266,7 +266,7 @@ def release_notes(plan):
             'the release pipeline finishes. Then install the verified CLI on '
             'Linux or macOS with:\n\n'
             '```sh\ncurl -fsSL https://raw.githubusercontent.com/kakaxvpn-ctrl/NullUI/main/scripts/install-cli.sh | bash\n```\n\n'
-            '[Website and live widget gallery](https://kakaxvpn-ctrl.github.io/NullUI/)\n\n'
+            '[Documentation](https://github.com/kakaxvpn-ctrl/NullUI/tree/main/docs)\n\n'
             'Published crates:\n\n' + '\n'.join(
                 f'- [{name}](https://crates.io/crates/{name}/{version})'
                 for name in plan['all_packages']))

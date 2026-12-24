@@ -2798,7 +2798,6 @@ version = "0.4.0"
 dependencies = [
  "flate2",
  "image",
- "nullui-automation",
  "reqwest",
  "self-replace",
  "semver",

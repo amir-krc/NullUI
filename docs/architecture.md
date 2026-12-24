@@ -130,7 +130,7 @@ For the Solid and React gallery, QuickJS is the selected embedded JavaScript
 runtime on desktop and Android. Bun builds and tests the TSX bundles; it is not
 embedded in the app. The same Rust transaction host and `UiTree` serve both
 framework adapters. Reusable components live in `@nullui/widgets`. The
-[native gallery architecture and measurements](solid-react-native.md) record
+native gallery architecture and measurements record
 the runtime decision, mobile limits, and performance data.
 
 ## Where to change code

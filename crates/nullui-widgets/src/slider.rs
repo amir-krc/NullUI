@@ -1,4 +1,7 @@
+use std::time::Duration;
+
 use nullui_accessibility::{Role, SemanticValue, Semantics};
+use nullui_animation::Frame;
 use nullui_core::{Key, KeyState, Point, Rect};
 use nullui_effects::LiquidGlass;
 use nullui_paint::{Border, Color, CornerRadii};
@@ -17,6 +20,8 @@ const THUMB: f32 = 16.0;
 const LENS_WIDTH: f32 = 36.0;
 /// Height of the lifted glass thumb and of the slider.
 const LENS_HEIGHT: f32 = 24.0;
+/// How long the thumb stays glass while it lands after release.
+const LAND: Duration = Duration::from_millis(320);
 
 /// Emitted when the user changes the value.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -35,6 +40,7 @@ pub struct Slider {
     palette: Palette,
     bounds: Option<Rect>,
     held: bool,
+    land: Duration,
     disabled: bool,
 }
 
@@ -54,6 +60,7 @@ impl Slider {
             palette: Palette::default(),
             bounds: None,
             held: false,
+            land: Duration::ZERO,
             disabled: false,
         }
     }
@@ -85,6 +92,7 @@ impl Slider {
     pub fn set_disabled(&mut self, disabled: bool) {
         self.disabled = disabled;
         self.held = false;
+        self.land = Duration::ZERO;
     }
 
     /// Returns the current value.
@@ -115,11 +123,64 @@ impl Slider {
         }
     }
 
-    /// Returns the value under the window position `at`, once laid out.
+    /// Returns the value whose thumb centre sits under the window position `at`.
     fn value_at(&self, at: Point) -> Option<f32> {
         let bounds = self.bounds?;
-        let fraction = ((at.x - bounds.origin.x) / self.width).clamp(0.0, 1.0);
+        let travel = (self.width - THUMB).max(1.0);
+        let fraction = ((at.x - bounds.origin.x - THUMB / 2.0) / travel).clamp(0.0, 1.0);
         Some(self.min + fraction * (self.max - self.min))
+    }
+
+    /// Returns the thumb centre in slider-local coordinates.
+    #[must_use]
+    pub fn thumb_center(&self) -> f32 {
+        let span = self.max - self.min;
+        let fraction = if span > 0.0 {
+            (self.value - self.min) / span
+        } else {
+            0.0
+        };
+        THUMB / 2.0 + (self.width - THUMB) * fraction
+    }
+
+    /// Records where the slider sits in the window, as `layout_changed` does.
+    pub fn set_bounds(&mut self, bounds: Rect) {
+        self.bounds = Some(bounds);
+    }
+
+    /// Returns whether the thumb is drawn as glass: held or still landing.
+    #[must_use]
+    pub fn is_glass(&self) -> bool {
+        self.held || !self.land.is_zero()
+    }
+
+    /// Grabs the thumb at the window position `at` and returns whether the value changed.
+    pub fn press(&mut self, at: Point) -> bool {
+        if self.disabled {
+            return false;
+        }
+        self.held = true;
+        self.value_at(at).is_some_and(|value| self.set(value))
+    }
+
+    /// Moves a held thumb to `at` and returns whether the value changed.
+    pub fn drag_to(&mut self, at: Point) -> bool {
+        self.held && self.press(at)
+    }
+
+    /// Lets go of the thumb, which stays glass while it lands.
+    pub fn release(&mut self) {
+        if self.held {
+            self.held = false;
+            self.land = LAND;
+        }
+    }
+
+    /// Advances the landing timer by `elapsed`.
+    pub fn advance(&mut self, elapsed: Duration) {
+        if !self.held {
+            self.land = self.land.saturating_sub(elapsed);
+        }
     }
 
     /// Handles one pointer or key `event`, recording effects in `cx`.
@@ -129,18 +190,19 @@ impl Slider {
         }
         match (&event.kind, kind) {
             (UiEventKind::Pointer(pointer), EventType::PointerDown) => {
-                self.held = true;
-                if let Some(value) = self.value_at(pointer.position) {
-                    self.change(value, cx);
+                if self.press(pointer.position) {
+                    // A closed slider has no subscribers left to tell.
+                    let _ = cx.emit(SliderChanged(self.value));
                 }
             }
             (UiEventKind::Pointer(pointer), EventType::PointerMove) if self.held => {
-                if let Some(value) = self.value_at(pointer.position) {
-                    self.change(value, cx);
+                if self.drag_to(pointer.position) {
+                    let _ = cx.emit(SliderChanged(self.value));
                 }
             }
             (UiEventKind::Pointer(_), EventType::PointerUp | EventType::PointerCancel) => {
-                self.held = false;
+                self.release();
+                cx.request_animation_frame();
             }
             (UiEventKind::KeyInput(input), EventType::Key) if input.state == KeyState::Pressed => {
                 let next = match input.key {
@@ -166,7 +228,8 @@ impl Slider {
         } else {
             (THUMB, THUMB)
         };
-        let color = if self.held {
+        let glass = self.is_glass();
+        let color = if glass {
             Color::TRANSPARENT
         } else {
             self.palette.thumb
@@ -186,7 +249,7 @@ impl Slider {
                     .rule(grow(LayoutTarget::WidthPx))
                     .rule(grow(LayoutTarget::HeightPx)),
             );
-        if self.held {
+        if glass {
             knob = knob.backdrop_filter(LiquidGlass::clear().filter());
         } else {
             knob = knob.border(Border::all(2.0, self.palette.accent));
@@ -205,14 +268,8 @@ impl Slider {
 
 impl Render for Slider {
     fn render(&mut self, cx: &mut Context<Self>) -> Element {
-        let span = self.max - self.min;
-        let fraction = if span > 0.0 {
-            (self.value - self.min) / span
-        } else {
-            0.0
-        };
-        let filled = self.width * fraction;
-        let center = THUMB / 2.0 + (self.width - THUMB) * fraction;
+        let center = self.thumb_center();
+        let filled = if self.value > self.min { center } else { 0.0 };
         let mut touch = place(Element::container([]), 0.0, 0.0, self.width, LENS_HEIGHT)
             .interaction(Interaction {
                 focus_policy: FocusPolicy::TabStop,
@@ -256,9 +313,18 @@ impl Render for Slider {
         root
     }
 
+    fn animation_frame(&mut self, frame: Frame, cx: &mut Context<Self>) {
+        self.advance(frame.elapsed.into());
+        cx.notify();
+    }
+
+    fn wants_animation_frame(&self) -> bool {
+        !self.held && !self.land.is_zero()
+    }
+
     fn layout_changed(&mut self, layout: &LayoutSnapshot, _cx: &mut Context<Self>) {
         if let Some(bounds) = layout.bounds(&self.key) {
-            self.bounds = Some(bounds);
+            self.set_bounds(bounds);
         }
     }
 }

@@ -80,7 +80,7 @@ The complete wiring, including layout forwarding, is in [the example](crates/nul
 
 ```mermaid
 flowchart LR
-    App[Your app<br/>Rust or TSX] --> Runtime[nullui-runtime]
+    App[Your app<br/>Rust] --> Runtime[nullui-runtime]
     Runtime --> UI[Retained tree<br/>layout and text]
     UI --> Paint[Paint commands]
     Paint --> GPU[nullui-render<br/>WGPU]
@@ -93,7 +93,7 @@ flowchart LR
 | | **NullUI** | **Tauri 2** |
 | --- | --- | --- |
 | Rendering | Own WGPU renderer | System webview (WebView2, WKWebView, WebKitGTK, Android WebView) |
-| UI language | Rust, or Solid / React TSX through QuickJS | Any HTML, CSS and JavaScript frontend |
+| UI language | Rust | Any HTML, CSS and JavaScript frontend |
 | Look across platforms | One renderer everywhere | Depends on each system's webview version |
 | Backdrop refraction | Built in as GPU effects | Limited by what each webview supports |
 | Web ecosystem (CSS, npm UI kits) | Not available | Fully available |
@@ -115,8 +115,8 @@ NullUI is an early preview. Expect breaking changes.
 
 - [x] Liquid glass effects
 - [x] Glass tab bar and slider in Rust (`crates/nullui-widgets`)
-- [ ] Port the remaining widgets from TypeScript (`packages/widgets`)
-- [ ] Remove the TypeScript bridge
+- [x] Remove the TypeScript layer
+- [ ] Rebuild the other widgets, a gallery and Android packaging in Rust
 - [ ] Publish crates
 - [ ] Validate on Android and iOS devices
 

@@ -51,39 +51,6 @@ information and mutations. The native host must register the corresponding
 host policy: their `windows.openCompanion` service creates a fixed companion
 window, while `ApplicationServices` has no generic `openWindow` method.
 
-```tsx solid
-import { createSignal } from 'solid-js'
-import type { ApplicationServices } from '@nullui/host'
-import { useTheme } from '@nullui/solid'
-import { Button, type WidgetTheme } from '@nullui/widgets/solid'
-
-export function WindowControls(props: { services: ApplicationServices }) {
-  const theme = useTheme<WidgetTheme>()
-  const [status, setStatus] = createSignal('')
-
-  const inspectAndResize = async () => {
-    try {
-      const [info, monitors] = await Promise.all([
-        props.services.getWindowInfo(),
-        props.services.getMonitors(),
-      ])
-      await props.services.setWindowSize('main', 900, 600)
-      if (info.capabilities.absolutePosition && info.x !== null && info.y !== null) {
-        await props.services.setWindowPosition('main', info.x + 20, info.y + 20)
-      }
-      setStatus(`${monitors.length} monitors; DPI scale ${info.scaleFactor}; UI zoom ${info.uiZoomFactor}`)
-    } catch (error) {
-      setStatus(String(error))
-    }
-  }
-
-  return <column gap={8}>
-    <Button onClick={() => void inspectAndResize()}>Inspect and resize</Button>
-    <text color={theme().text}>{status()}</text>
-  </column>
-}
-```
-
 `setWindowSize` requests a new client size; the OS can apply constraints. Use
 `getWindowInfo()` again to read the resulting size. `setWindowPosition` requests
 the **outer** top-left position and requires
@@ -181,21 +148,6 @@ feature, on WebAssembly, on native Wayland, and on unsupported hosts, the
 content stays in-window. The supplied CLI native host currently enables
 `window-input-regions` but does **not** enable `native-popups`; enable that
 feature in its `nullui-runtime` dependency to request detached popups.
-
-```tsx solid
-import { useTheme } from '@nullui/solid'
-import { Popover } from '@nullui/widgets/solid'
-import type { WidgetTheme } from '@nullui/widgets/solid'
-
-export function OutsidePopover() {
-  const theme = useTheme<WidgetTheme>()
-  return <Popover id="settings-popover" trigger="Settings"
-    placement="rightStart" contentWidth={240}
-    allowOutsideWindow={true} opaque={true}>
-    <text color={theme().text}>Window settings</text>
-  </Popover>
-}
-```
 
 The same surface preference exists in Rust after constructing a portal:
 

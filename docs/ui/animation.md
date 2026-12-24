@@ -13,15 +13,6 @@ The built-in visual primitives expose native loops. The surface and its text
 move together here; the moving rectangle still reserves only its original
 120 pixel width in layout.
 
-```tsx both
-<rectangle width={280} height={56} padding={8} background="#e2e8f0">
-  <rectangle width={120} height={40} padding={8} background="#2563eb"
-    loopMs={900} loopTranslateX={120} loopPlaying={true}>
-    <text color="#ffffff">Moving label</text>
-  </rectangle>
-</rectangle>
-```
-
 `loopMs` is the duration of one leg. Transform targets include
 `loopTranslateX`, `loopTranslateY`, and `loopScale`. Other targets include
 `loopOpacity`, `loopBackground`, `loopWidth`, `loopRadius`, and `loopGap` on
@@ -38,19 +29,11 @@ For a state change or a changed authored value, use a transition. Hover and
 press paint are native on `rectangle`, so JavaScript need not update the tree
 for their intermediate frames:
 
-```tsx both
-<rectangle width={160} height={44} radii={8}
-  background="#e2e8f0" hoverBackground="#bfdbfe"
-  transitionMs={160} transitionTimingFunction="cubic-bezier(0.2, 0, 0, 1)">
-  <text color="#0f172a">Hover me</text>
-</rectangle>
-```
-
 `transitionMs` accepts 1–60,000 ms. `transitionTimingFunction` accepts
 `linear` or `cubic-bezier(x1, y1, x2, y2)` and requires `transitionMs`.
 `transitionSpring` selects the spring driver instead of a timed tween; do
 not combine it with `transitionMs` or `transitionTimingFunction`. See the
-active [animation scenes](../../apps/gallery/src/solid/animation-page.tsx)
+active animation scenes
 for transform, steps, opacity, color, and width loops.
 
 ## Rust: typed property motion

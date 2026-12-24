@@ -22,14 +22,6 @@ as packs and maps individual illustration files:
 
 Reference a file with a literal key in TSX:
 
-```tsx both
-import { mediaAssets } from '../../assets.generated'
-
-export function SearchIcon() {
-  return <svg source={mediaAssets['tabler/search.svg']} width={18} height={18} />
-}
-```
-
 Import `mediaAssets` directly from `assets.generated` in a module that uses it.
 Re-exporting the whole map through another module is rejected because it hides
 the references needed to select release files.

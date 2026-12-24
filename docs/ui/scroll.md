@@ -12,20 +12,6 @@ rows would be expensive.
 appears when content overflows. `scrollbarVisible={false}` hides it without
 disabling wheel, touchpad, or other scroll input.
 
-```tsx both
-<scrollView width="100%" height={160} scrollY={true}
-  scrollbarWidth={6} scrollbarHoverWidth={10}
-  scrollbarThumbColor="#64748b" scrollbarHoverColor="#2563eb">
-  <column width="100%" gap={4}>
-    {Array.from({ length: 10 }, (_, index) =>
-      <rectangle width="100%" height={32} shrink={0}
-        padding={{ start: 8, end: 8 }} background="#f1f5f9">
-        <text color="#0f172a">{`Row ${index + 1}`}</text>
-      </rectangle>)}
-  </column>
-</scrollView>
-```
-
 The track and thumb belong to the same native viewport as scrolling. For the
 vertical bar, `scrollbarSide` selects `"left"` or `"right"`;
 `scrollbarEndInset` controls its top and bottom ends. The thumb's resting,
@@ -34,7 +20,7 @@ hovered, and dragged colors are `scrollbarThumbColor`,
 `scrollbarTrackColor`. `scrollbarHoverWidth` changes the draggable geometry
 with a native 140 ms width transition. Set it equal to `scrollbarWidth` for a
 fixed width. `scrollMomentum` ranges from 0 (direct) to 1 (longer glide); an
-omitted value uses the native default. The active [scrollbar example](../../apps/gallery/src/solid/scrollbar-page.tsx)
+omitted value uses the native default. The active scrollbar example
 lets you compare these controls.
 
 `onScroll` can report position changes to application code, but input,
@@ -76,33 +62,13 @@ only a native-requested visible range with overscan. Give it a viewport bound,
 an extent estimate, and a stable `itemKey` derived from data identity rather
 than the row index. The key is separate from a native `id`.
 
-```tsx solid
-import { VirtualList } from '@nullui/widgets/solid'
-
-const records = Array.from({ length: 1000 }, (_, index) => ({
-  id: `record-${index + 1}`,
-  name: `Record ${index + 1}`,
-}))
-
-export function Records() {
-  return <VirtualList count={records.length} width="100%" height={240}
-    estimate={40} variable={false} overscan={4}
-    itemKey={(index) => records[index]!.id}
-    renderItem={(index) =>
-      <row width="100%" height={40} alignItems="center" padding={8}>
-        <text color="#0f172a">{records[index]!.name}</text>
-      </row>}
-  />
-}
-```
-
 Use `variable={false}` only when the rendered row extent really matches
 `estimate`. The default variable mode measures mounted rows and corrects the
 offset as estimates become known. Lists with at most 12 items intentionally
 mount every row. Increase `overscan` if rapid scrolling exposes the edge of
 the mounted range, while keeping that range bounded. After inserts, removals,
 or reordering in the middle, increment `dataVersion` so the native measurements
-are reset. The active [scrolling example](../../apps/gallery/src/solid/virtual-list-page.tsx)
+are reset. The active scrolling example
 shows both kinds of viewport.
 
 The equivalent Rust API is `VirtualList::fixed` or `VirtualList::variable`:

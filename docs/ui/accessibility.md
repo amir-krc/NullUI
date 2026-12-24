@@ -14,36 +14,6 @@ The following Solid control has one focus target and a description relation.
 Its visible text is inside the painted rectangle, while the surrounding
 `focusScope` owns click and keyboard activation:
 
-```tsx solid
-import { createSignal, useTheme } from '@nullui/solid'
-import type { WidgetTheme } from '@nullui/widgets/solid'
-
-export function SaveAction() {
-  const theme = useTheme<WidgetTheme>()
-  const [saved, setSaved] = createSignal(false)
-
-  return <column gap={8}>
-    <text id="save-help" color={theme().textMuted}>
-      Saves the current document in this window.
-    </text>
-    <focusScope role="button" accessibleName="Save document"
-      describedBy="save-help" focusable keyboardActivation="enterOrSpace"
-      onClick={() => setSaved(true)}>
-      <rectangle width={120} height={36} radii={theme().radius}
-        background={theme().primary} hoverBackground={theme().primaryHover}
-        focusBorderColor={theme().focusRing}>
-        <row width="100%" height="100%" alignItems="center" justifyContent="center">
-          <text color={theme().primaryForeground}>Save</text>
-        </row>
-      </rectangle>
-    </focusScope>
-    <text role="status" live="polite" color={theme().text}>
-      {saved() ? 'Saved' : 'Unsaved changes'}
-    </text>
-  </column>
-}
-```
-
 `focusable` makes a primitive eligible for focus. Set
 `focusOnTabNavigation={false}` if it needs programmatic focus but should not
 be a Tab stop. `keyboardActivation="enterOrSpace"` sends those keys through

@@ -45,7 +45,7 @@ nullui-runtime = { version = "0.4.0", features = ["ios"] }
 
 The TSX application path is separate: `apps/gallery` shares the Rust host and
 renderer while its Solid or React bundle defines the application UI. See the
-[gallery guide](../apps/gallery/README.md).
+gallery guide.
 
 ## Android
 
@@ -64,8 +64,8 @@ accepts `nullui_runtime::mobile::android::AndroidApp` and returns a `Result`.
 Inside it, call `nullui_runtime::mobile::android::run_application_with_text_engine`
 with the activity, application configuration, renderer configuration, text
 engine, model, and runtime-event callback. The repository's concrete Android
-host is [the gallery runner](../apps/gallery/quickjs-host/src/runner.rs) with
-its [entry macro](../apps/gallery/quickjs-host/src/lib.rs).
+host is the gallery runner with
+its entry macro.
 
 The repository shell is in `mobile/android`. Its small Java `NativeActivity`
 subclass sets up the edge-to-edge gallery; Winit and NullUI render the UI. The
@@ -81,9 +81,9 @@ embedded in the app.
 ```
 
 Install the Android SDK, NDK, JDK 17, Rust target, and `cargo-ndk` first. See
-[the Android shell guide](../mobile/android/README.md) for versions, artifact
+the Android shell guide for versions, artifact
 paths, emulator ABIs, and signing. After installing a debug APK once, TSX edits
-can use [native hot reload](../apps/gallery/README.md#native-tsx-hot-reload)
+can use native hot reload
 without rebuilding Rust or reinstalling the app.
 
 The runtime creates the window when Android resumes. Suspension drops the WGPU

@@ -165,17 +165,6 @@ The element accepts the normal width, height, position, rotation, opacity,
 visibility and backdrop filter properties. `alt` supplies accessible image
 semantics; `alt=""` marks purely decorative output.
 
-```tsx both
-<gpuCanvas
-  canvas_id={previewCanvasId}
-  width="100%"
-  height={360}
-  resolution_scale={1}
-  sampling="linear"
-  alt="Video preview"
-/>
-```
-
 TSX sends only the ID and control values. Frames stay in the application's
 native producer. A `GpuCanvasMailbox<Frame>` holds at most one pending frame:
 

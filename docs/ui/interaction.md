@@ -4,7 +4,7 @@ NullUI sends platform input through the runtime to a retained UI tree. A native
 node handles focus, hit testing, and event delivery; Solid and React callbacks
 receive payloads from that same host. These are NullUI events, not browser DOM
 events or React synthetic events. `@nullui/host` defines their public payloads
-in [`events.ts`](../../packages/host/src/events.ts).
+in `events.ts`.
 
 ## Build a clickable surface
 
@@ -12,26 +12,6 @@ Use a widget `Button` for ordinary actions. For a custom control, keep the
 focus and click boundary around the painted surface. `focusScope` is unpainted;
 the child `rectangle` carries the hover, press, and focus paint. This Solid
 example is a named keyboard and pointer action:
-
-```tsx solid
-import { useTheme } from '@nullui/solid'
-import type { WidgetTheme } from '@nullui/widgets/solid'
-
-export function SaveControl(props: { onSave: () => void }) {
-  const theme = useTheme<WidgetTheme>()
-
-  return <focusScope role="button" accessibleName="Save document"
-    focusable keyboardActivation="enterOrSpace" onClick={props.onSave}>
-    <rectangle width={120} height={36} radii={theme().radius}
-      background={theme().secondary} hoverBackground={theme().secondaryHover}
-      pressedBackground={theme().primary} focusBorderColor={theme().focusRing}>
-      <row width="100%" height="100%" alignItems="center" justifyContent="center">
-        <text color={theme().text}>Save</text>
-      </row>
-    </rectangle>
-  </focusScope>
-}
-```
 
 `keyboardActivation="enterOrSpace"` routes keyboard activation to `onClick`.
 The same click path is available to assistive technology. `focusOnTabNavigation`
@@ -75,17 +55,6 @@ text, and `onSubmit` to receive the submitted string. With a controlled value,
 apply `onValueChange` updates promptly so the displayed value can follow the
 edit. A controlled field with no change callback must say `readOnly`.
 
-```tsx solid
-import { createSignal } from '@nullui/solid'
-import { InputField } from '@nullui/widgets/solid'
-
-export function SearchField(props: { search: (query: string) => void }) {
-  const [query, setQuery] = createSignal('')
-  return <InputField label="Search" type="search" value={query()}
-    onValueChange={setQuery} onSubmit={props.search} />
-}
-```
-
 At the lower Rust layer, `EventType::TextEdit` carries a range replacement
 instead of copying the whole text for every keystroke. The native `Input`
 event remains available when a complete edited value is needed. Details of
@@ -102,19 +71,6 @@ keeps its natural size. `accessibleLabel` overrides the visible trigger string
 for its accessible name; `leading` and `trailing` accept application-owned
 content. `closeLabel` can add a close button inside the popup. `placement`
 chooses the preferred side and alignment before viewport fitting.
-
-```tsx solid
-import { createSignal } from '@nullui/solid'
-import { InputField, Popover } from '@nullui/widgets/solid'
-
-export function Filters() {
-  const [open, setOpen] = createSignal(false)
-  return <Popover trigger="Filters" open={open()} onOpenChange={setOpen}
-    contentWidth={280} initialFocus="first">
-    <InputField label="Query" type="search" defaultValue="" />
-  </Popover>
-}
-```
 
 Use `defaultOpen` for a locally managed initial state or pair `open` with
 `onOpenChange` to control a Popover. `Select` uses a trapped option list,

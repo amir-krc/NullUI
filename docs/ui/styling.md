@@ -12,19 +12,9 @@ are layout primitives with a solid `background`; use `rectangle` when the
 surface needs a gradient or hover/press colors. `clip={true}` clips descendants
 to the surface's bounds and `radii`; `radii` alone rounds the painted surface.
 
-```tsx both
-<rectangle width={240} height={96} padding={12} radii={12} clip={true}
-  background={{ kind: 'linear', angle: 0, space: 'oklab', stops: [
-    { offset: 0, color: '#2563eb' },
-    { offset: 1, color: '#7c3aed' },
-  ] }}>
-  <text color="#ffffff">Gradient card</text>
-</rectangle>
-```
-
 Gradient stops are ordered offsets from 0 to 1. A radial brush instead takes
 `center` and `radius` points; the accepted shapes are defined in the
-[host protocol](../../packages/host/src/protocol.ts). Color strings accept
+host protocol. Color strings accept
 hex, `oklch(...)`, `rgb(...)`, and `rgba(...)`. A palette name such as
 `blue-500` is not a color literal.
 
@@ -87,20 +77,6 @@ conditions on its width, height, or orientation, and a supported layout
 override. The rule's `style` supports grid tracks, width/height, gap,
 grow/shrink, `alignItems`, and `justifyContent`—it is not an arbitrary
 style object.
-
-```tsx both
-<container width="100%" containerScope="cards">
-  <grid width="100%" gap={8} gridColumns={[{ fr: 1 }]}
-    containerRules={[{
-      scope: 'cards',
-      when: { minWidth: 480 },
-      style: { gridColumns: [{ fr: 1 }, { fr: 1 }] },
-    }]}>
-    <rectangle height={48} background="#dbeafe" />
-    <rectangle height={48} background="#dbeafe" />
-  </grid>
-</container>
-```
 
 Rust uses `ContainerScopeId`, `ContainerQuery`, and `Element::when` with a
 layout patch. The engine remeasures when a layout rule changes, retaining node

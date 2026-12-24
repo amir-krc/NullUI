@@ -1,25 +1,16 @@
 # NullUI documentation
 
-NullUI is a retained Rust UI engine with Solid and React TSX adapters. The
-desktop TSX host embeds QuickJS; the Web host runs the same Rust renderer in
-WebAssembly on a WebGPU canvas. Rust applications can use the runtime directly.
-These guides document the current 0.4 source and its platform limits.
-Application commands run from a generated project; contributor commands name
-the repository root explicitly.
+NullUI is a retained-mode UI engine written in Rust. These guides document the
+current 0.4 source and its platform limits.
 
 ## Start here
 
-1. [Getting started](getting-started.md): prerequisites, CLI projects, native
-   and browser runs, and the checked-in Rust and TSX templates.
-2. [NullUI CLI](cli.md): 0.4 installation, every application command, build
-   targets, tests, and component installation.
+1. [Getting started](getting-started.md): prerequisites and the glass example.
+2. [NullUI CLI](cli.md): creating and running Rust applications.
 3. [Crates and features](crates.md): which Rust dependencies to add and how
    optional Cargo features affect an application.
 4. [Architecture](architecture.md): ownership, reconciliation, invalidation,
    rendering, and platform boundaries.
-5. [Solid and React host contract](solid-react-native.md): the transaction
-   bridge, identity, state, and browser versus desktop capabilities.
-6. [Gallery](../apps/gallery/README.md): runnable Solid and React controls.
 
 ## Build an interface
 
@@ -55,11 +46,10 @@ input regions, native popups, and backend limits. Then use the focused guides:
 - [Rendering primitives](rendering/primitives.md), [text](rendering/text.md),
   [damage](rendering/damage.md), [compositor](rendering/compositor.md),
   [effects](rendering/effects.md), and [GPU canvases](rendering/gpu-canvas.md)
-- [Internationalization](i18n.md) and [native automation](automation.md)
+- [Internationalization](i18n.md)
 - [Repository structure](repo/structure.md), [development](contributing/development.md),
   [code quality](contributing/code-quality.md),
   [Linux graphical testing](contributing/linux-testing.md), and
   [releases](contributing/releases.md)
 
-The current API is defined by the Rust schema and the generated Solid and
-React JSX declarations.
+The current API is defined by the Rust source.

@@ -14,17 +14,6 @@ a percentage.
 a rigid item, and `minWidth={0}` when a flexible item with long content must
 shrink. `auto` leaves sizing to content and layout. There is no `fill` value.
 
-```tsx both
-<row width="100%" gap={12}>
-  <rectangle width={180} shrink={0} background="#e2e8f0" padding={12}>
-    <text color="#0f172a">Navigation</text>
-  </rectangle>
-  <rectangle grow={1} minWidth={0} background="#dbeafe" padding={12}>
-    <text color="#0f172a">This content wraps as the available width changes.</text>
-  </rectangle>
-</row>
-```
-
 The equivalent Rust builders use `snake_case`. `length` expresses logical
 pixels; Rust `percent(0.5)` expresses 50%.
 
@@ -55,15 +44,6 @@ number or an object with `top`, `bottom`, and either physical `left`/`right` or
 logical `start`/`end`. Do not mix physical and logical horizontal sides in one
 object. `directionScope="rtl"` reverses `start` and `end` for descendants.
 
-```tsx both
-<container width={240} height={80} directionScope="rtl" background="#e2e8f0">
-  <rectangle width={120} height={28} position="absolute"
-    inset={{ start: 12, top: 8 }} background="#2563eb">
-    <text color="#ffffff">From the start edge</text>
-  </rectangle>
-</container>
-```
-
 An absent positioned inset stays `auto`; it is not zero. `position="absolute"`
 removes the child from normal flow. `position="sticky"` constrains it against
 the nearest scroll viewport. `zIndex` orders siblings within a window layer.
@@ -78,21 +58,9 @@ pixel track; `"auto"` and percentages are also accepted. `{ fr: 1 }` takes a
 share of free space. `minmax` bounds a track, and `repeat` accepts a fixed
 count, `autoFit`, or `autoFill`.
 
-```tsx both
-<grid width="100%" gap={8} gridColumns={[
-  { repeat: { count: 'autoFit', tracks: [
-    { minmax: { min: 140, max: { fr: 1 } } },
-  ] } },
-]}>
-  <rectangle height={40} background="#dbeafe" />
-  <rectangle height={40} background="#dbeafe" />
-  <rectangle height={40} background="#dbeafe" />
-</grid>
-```
-
 For explicit placement, `gridColumnStart` and `gridRowStart` are one-based
 grid lines; `gridColumnSpan` and `gridRowSpan` count occupied tracks. Prefer
 natural flex or grid adaptation before adding a [container query](styling.md#container-queries).
 
-The active gallery's [layout scenarios](../../apps/gallery/src/solid/layout-scenarios.tsx)
+The active gallery's layout scenarios
 show resizing, overflow, scrolling, adaptive grid tracks, and logical insets.

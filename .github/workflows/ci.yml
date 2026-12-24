@@ -64,11 +64,6 @@ jobs:
           toolchain: '1.98.0'
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.0'
-      - name: Install locked JavaScript dependencies
-        run: bun install --frozen-lockfile
       - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         with:
           version: v0.16.0
@@ -142,11 +137,6 @@ jobs:
           toolchain: '1.98.0'
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.0'
-      - name: Install locked JavaScript dependencies
-        run: bun install --frozen-lockfile
       - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         with:
           version: v0.16.0
@@ -210,204 +200,6 @@ jobs:
       - name: Compile the complete workspace
         run: cargo check --workspace --all-targets --all-features --locked
 
-  automation:
-    name: Windowless TSX automation (${{ matrix.name }})
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: Linux
-            runner: ubuntu-24.04
-          - name: macOS
-            runner: macos-15
-          - name: Windows
-            runner: windows-2025
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - name: Install Linux native and private-display dependencies
-        if: runner.os == 'Linux'
-        run: ./scripts/install-linux-ci.sh
-      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
-        with:
-          toolchain: '1.98.0'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.0'
-      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
-        with:
-          version: v0.16.0
-      - uses: Swatinem/rust-cache@49a0bdc70d2e1b713ca9e2869b211fcce03d3c1c # v2
-        with:
-          key: automation-${{ matrix.name }}
-          cache-targets: false
-          cache-directories: ${{ env.SCCACHE_DIR }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-      - name: Build the generated counter and run the same TSX test
-        run: |
-          bun install --frozen-lockfile
-          cargo run --locked -p nullui-cli -- init solid --dir apps/counter-native --targets native --feature automation --yes --no-install
-          if [ "$RUNNER_OS" = Windows ]; then python_cmd=python; else python_cmd=python3; fi
-          "$python_cmd" scripts/ci-local-crates.py >> "$HOME/.cargo/config.toml"
-          (cd apps/counter-native && bun install --no-save)
-          if [ "$RUNNER_OS" = Windows ]; then exe=target/debug/nullui.exe; else exe=target/debug/nullui; fi
-          if [ "$RUNNER_OS" = Linux ]; then
-            ./scripts/linux-hidden-display.sh "$exe" test apps/counter-native tests/automation/counter.test.ts --out target/automation-counter
-          else
-            "$exe" test apps/counter-native tests/automation/counter.test.ts --out target/automation-counter
-          fi
-          bun scripts/check-automation-report.mjs target/automation-counter
-      - name: Save automation diagnostics
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: automation-${{ matrix.name }}
-          path: target/automation-counter/
-          retention-days: 7
-          if-no-files-found: ignore
-
-  gallery:
-    name: Solid and React gallery
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.0'
-      - name: Install locked JavaScript dependencies
-        run: bun install --frozen-lockfile
-      - name: Typecheck, build, and test TSX gallery
-        run: |
-          bun run check:ts
-          bun run test:ts
-
-  web:
-    name: WebAssembly canvas app
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
-        with:
-          toolchain: '1.98.0'
-          targets: wasm32-unknown-unknown
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.0'
-      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
-        with:
-          version: v0.16.0
-      - uses: taiki-e/install-action@3f74d7c16a4242f1c95561e98edc25d36adb4375 # v2
-        with:
-          tool: wasm-pack@0.15.0
-      - name: Install verified WebAssembly optimizer
-        run: |
-          curl -fsSL --retry 3 -o /tmp/binaryen.tar.gz https://github.com/WebAssembly/binaryen/releases/download/version_131/binaryen-version_131-x86_64-linux.tar.gz
-          echo 'b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db  /tmp/binaryen.tar.gz' | sha256sum -c -
-          tar -xzf /tmp/binaryen.tar.gz -C /tmp binaryen-version_131/bin/wasm-opt
-          echo /tmp/binaryen-version_131/bin >> "$GITHUB_PATH"
-      - name: Generate and verify a browser app
-        run: |
-          bun install --frozen-lockfile
-          cargo run --locked -p nullui-cli -- init solid --dir apps/counter-web --targets web --yes --no-install
-          python3 scripts/ci-local-crates.py >> "$HOME/.cargo/config.toml"
-          cd apps/counter-web
-          bun install --no-save
-          ../../target/debug/nullui check
-          ../../target/debug/nullui build release
-          test -s dist/web/index.html
-          test -n "$(find dist/web -name '*.wasm' -print -quit)"
-
-  site:
-    name: Nuxt SSR and WebAssembly gallery
-    runs-on: ubuntu-24.04
-    timeout-minutes: 50
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
-        with:
-          toolchain: '1.98.0'
-          targets: wasm32-unknown-unknown
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.0'
-      - uses: taiki-e/install-action@3f74d7c16a4242f1c95561e98edc25d36adb4375 # v2
-        with:
-          tool: wasm-pack@0.15.0
-      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
-        with:
-          version: v0.16.0
-      - uses: Swatinem/rust-cache@49a0bdc70d2e1b713ca9e2869b211fcce03d3c1c # v2
-        with:
-          key: site-wasm
-          cache-on-failure: true
-          cache-targets: false
-          cache-directories: ${{ env.SCCACHE_DIR }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-      - name: Build the gallery and verify SSR and static output
-        run: |
-          bun install --frozen-lockfile
-          cd website
-          bun install --frozen-lockfile
-          bun run gallery:build
-          bun run test
-          bun run typecheck
-          bun run build
-          test -s .output/server/index.mjs
-          NUXT_APP_BASE_URL=/nullui/ bun run generate
-          test -s .output/public/index.html
-          test -s .output/public/components/index.html
-          test -s .output/public/docs/index.html
-          test -n "$(find .output/public/gallery -name '*.wasm' -print -quit)"
-      - name: Upload GitHub Pages site
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        with:
-          path: website/.output/public
-
-  pages:
-    name: Deploy website
-    needs: [security, site]
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
-
   mobile:
     name: Mobile cross-check
     runs-on: ubuntu-24.04
@@ -438,66 +230,6 @@ jobs:
           cargo check --locked --target aarch64-apple-ios -p nullui-runtime --features ios
           cargo check --locked --target aarch64-apple-ios -p nullui-runtime --features ios --test mobile
 
-  android-package:
-    name: Android APK and AAB
-    needs: [mobile, gallery]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
-        with:
-          toolchain: '1.98.0'
-          targets: aarch64-linux-android
-      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
-        with:
-          version: v0.16.0
-      - uses: taiki-e/install-action@3f74d7c16a4242f1c95561e98edc25d36adb4375 # v2
-        with:
-          tool: cargo-ndk@4.1.2
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.0'
-      - uses: Swatinem/rust-cache@49a0bdc70d2e1b713ca9e2869b211fcce03d3c1c # v2
-        with:
-          key: android-package
-          cache-on-failure: true
-          cache-targets: false
-          cache-directories: ${{ env.SCCACHE_DIR }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-      - name: Configure the pinned Gradle wrapper and cache
-        uses: gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6
-        with:
-          cache-provider: basic
-      - name: Install locked JavaScript dependencies
-        run: bun install --frozen-lockfile
-      - name: Build the ARM64 debug APK and release AAB
-        env:
-          NULLUI_ANDROID_ABIS: arm64-v8a
-        run: |
-          ./scripts/android-gallery.sh apk --no-daemon
-          ./scripts/android-gallery.sh aab --no-daemon
-          test -f mobile/android/app/build/outputs/apk/debug/app-debug.apk
-          test -f mobile/android/app/build/outputs/bundle/release/app-release.aab
-          unzip -l mobile/android/app/build/outputs/apk/debug/app-debug.apk | grep -F 'lib/arm64-v8a/libmain.so'
-          unzip -l mobile/android/app/build/outputs/bundle/release/app-release.aab | grep -F 'base/lib/arm64-v8a/libmain.so'
-      - name: Upload installable Android packages
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: nullui-solid-gallery-android
-          path: |
-            mobile/android/app/build/outputs/apk/debug/app-debug.apk
-            mobile/android/app/build/outputs/bundle/release/app-release.aab
-          compression-level: 0
-          retention-days: 14
-          if-no-files-found: error
-
   packages:
     name: Crates.io archives
     runs-on: ubuntu-24.04
@@ -526,7 +258,7 @@ jobs:
 
   release:
     name: Publish crates and GitHub release
-    needs: [security, quality, semver, coverage, desktop, automation, gallery, web, site, mobile, android-package, packages]
+    needs: [security, quality, semver, coverage, desktop, mobile, packages]
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.repository == 'kakaxvpn-ctrl/NullUI' && github.actor == 'kakaxvpn-ctrl' &&

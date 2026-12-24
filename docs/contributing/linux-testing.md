@@ -35,7 +35,7 @@ the native gallery and keep it open while Vite watches for bundle changes:
 
 The window runs until interrupted. The watcher rebuilds only the selected TSX
 bundle; successful updates are delivered to the running host. See the
-[gallery guide](../../apps/gallery/README.md#native-tsx-hot-reload) for the
+gallery guide for the
 reload behavior and Android workflow.
 
 Run static and behavior checks without opening a window:

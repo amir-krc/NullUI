@@ -126,8 +126,8 @@ constraints, reset behavior, and persistence.
 
 The Solid and React gallery's **InputField** pages demonstrate editing,
 search, disabled state, and submit behavior in
-[Solid](../../apps/gallery/src/solid/input-field-page.tsx) and
-[React](../../apps/gallery/src/react/input-field-page.tsx). Rust editor
+Solid and
+React. Rust editor
 behavior is covered by the [text-input tests](../../crates/nullui-ui/tests/text_input.rs)
 and the tests under `crates/nullui-ui/tests/text_input/`. For GUI checks, follow
 the [private display procedure](../contributing/linux-testing.md) and inspect

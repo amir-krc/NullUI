@@ -14,7 +14,7 @@ the guide for the layer you are changing:
   geometry and motion used by both the Rust and TSX layers.
 
 The generated public TSX contracts live in
-[`packages/solid/src/jsx.generated.ts`](../../packages/solid/src/jsx.generated.ts)
-and [`packages/react/src/jsx.generated.ts`](../../packages/react/src/jsx.generated.ts).
-Widget props live in [`packages/widgets/src/shared/types.ts`](../../packages/widgets/src/shared/types.ts)
-and [`new-controls.ts`](../../packages/widgets/src/shared/new-controls.ts).
+`packages/solid/src/jsx.generated.ts`
+and `packages/react/src/jsx.generated.ts`.
+Widget props live in `packages/widgets/src/shared/types.ts`
+and `new-controls.ts`.

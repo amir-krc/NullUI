@@ -7,7 +7,7 @@ license.workspace = true
 repository.workspace = true
 homepage.workspace = true
 readme = "README.md"
-description = "Command line tools for native and browser NullUI TSX applications"
+description = "Command line tools for native NullUI Rust applications"
 
 [[bin]]
 name = "nullui"
@@ -15,7 +15,6 @@ path = "src/main.rs"
 test = false
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-nullui-automation = { workspace = true, features = ["desktop-metrics"] }
 serde.workspace = true
 serde_json.workspace = true
 image.workspace = true

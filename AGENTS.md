@@ -1,8 +1,8 @@
 # NullUI contributor rules
 
 Read `docs/contributing/code-quality.md` before changing code.
-Before creating any NullUI component, using NullUI primitives in Rust or TSX,
-or changing an NullUI gallery/example, read
+Before creating any NullUI component, using NullUI primitives in Rust,
+or changing an NullUI example, read
 `skills/nullui-common-pitfalls/SKILL.md` and follow the relevant guidance.
 
 For Linux GUI checks, read [docs/contributing/linux-testing.md](docs/contributing/linux-testing.md) and use
