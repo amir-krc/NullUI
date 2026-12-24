@@ -43,7 +43,7 @@ A native core for layout, text, input, accessibility, animation and rendering, t
 
 NullUI is a work in progress.
 
-- The tab bar and slider widgets are currently written in TypeScript (`packages/widgets`). Porting them to Rust and removing TypeScript is the next goal.
+- The glass tab bar and slider are available in Rust (`crates/nullui-widgets`, try `cargo run -p nullui-widgets --example glass`). The other widgets are still TypeScript (`packages/widgets`); removing TypeScript is the next goal.
 - Parts of `docs/` still describe the upstream project.
 
 ## Credits

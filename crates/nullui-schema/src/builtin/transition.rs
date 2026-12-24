@@ -1,7 +1,7 @@
 //! Native target transitions shared by visual primitives.
 
-use nullui_animation::{CubicBezier, Duration, Easing, SpringConfig, Transition, Tween};
-use nullui_ui::{Element, LayoutTarget, PropertyKey, StyleTransition, TransitionRule};
+use nullui_animation::{CubicBezier, Duration, Easing, Transition, Tween};
+use nullui_ui::{Element, StyleTransition};
 
 use super::{TRANSITION_LIQUID, TRANSITION_MS, TRANSITION_SPRING, TRANSITION_TIMING_FUNCTION};
 use crate::{NativeElementInput, PropertySchema, SchemaError, SchemaValue, ValueType};
@@ -73,7 +73,7 @@ pub(super) fn apply(
         )));
     }
     if let Some(leads_right) = leads_right {
-        element = element.transition(liquid(leads_right));
+        element = element.transition(StyleTransition::liquid(leads_right));
     }
     if spring && input.get(TRANSITION_MS).is_some() {
         return Err(SchemaError::Adapter(format!(
@@ -100,37 +100,6 @@ pub(super) fn apply(
         )));
     }
     Ok(element)
-}
-
-/// Builds the spring set of a droplet that stretches while it travels.
-///
-/// * `leads_right` — whether the right edge is the leading one.
-fn liquid(leads_right: bool) -> StyleTransition {
-    let spring = |stiffness, damping| {
-        let config = SpringConfig {
-            stiffness,
-            damping,
-            rest_speed: 0.05,
-            rest_delta: 0.05,
-            ..SpringConfig::default()
-        };
-        Transition::try_spring(config).expect("constant spring coefficients are valid")
-    };
-    let lead = spring(340.0, 27.0);
-    let trail = spring(150.0, 19.0);
-    let (left, right) = if leads_right {
-        (trail, lead)
-    } else {
-        (lead, trail)
-    };
-    let rule =
-        |target, transition| TransitionRule::new(transition).property(PropertyKey::Layout(target));
-    let wobble = spring(420.0, 21.0);
-    StyleTransition::new(spring(300.0, 26.0))
-        .rule(rule(LayoutTarget::InsetLeftPx, left))
-        .rule(rule(LayoutTarget::InsetRightPx, right))
-        .rule(rule(LayoutTarget::InsetTopPx, wobble.clone()))
-        .rule(rule(LayoutTarget::InsetBottomPx, wobble))
 }
 
 /// Parses a CSS timing function used by a timed native transition.

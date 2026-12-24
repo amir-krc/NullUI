@@ -31,6 +31,7 @@ mod identity;
 pub use identity::RetainedIdentity;
 mod interaction;
 mod layout_builders;
+mod liquid;
 mod overlay;
 mod responsive;
 mod scroll;

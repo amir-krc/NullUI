@@ -3072,6 +3072,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "nullui-widgets"
+version = "0.4.0"
+dependencies = [
+ "nullui-accessibility",
+ "nullui-animation",
+ "nullui-core",
+ "nullui-effects",
+ "nullui-paint",
+ "nullui-platform",
+ "nullui-render",
+ "nullui-runtime",
+ "nullui-text",
+ "nullui-ui",
+]
+
+[[package]]
 name = "num-conv"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
