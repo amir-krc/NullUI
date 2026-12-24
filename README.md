@@ -50,6 +50,7 @@ You need a recent stable Rust toolchain (tested with 1.97). The crates are not o
 git clone https://github.com/kakaxvpn-ctrl/NullUI.git
 cd NullUI
 cargo run -p nullui-widgets --example glass
+cargo run -p nullui-widgets --example starter   # HIG-style starter screen
 ```
 
 Glass on any element (enable the `liquid-glass` feature of `nullui-effects`):

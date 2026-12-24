@@ -1,33 +1,53 @@
-# NullUI contributor rules
+# Building apps with NullUI (guide for AI coding agents)
 
-Read `docs/contributing/code-quality.md` before changing code.
-Before creating any NullUI component, using NullUI primitives in Rust,
-or changing an NullUI example, read
-`skills/nullui-common-pitfalls/SKILL.md` and follow the relevant guidance.
+NullUI is a retained-mode UI library written entirely in Rust and rendered with
+WGPU. Your job with it: write a **Rust** app for your user that looks and feels
+like it follows Apple's Human Interface Guidelines (HIG). There is no HTML, CSS,
+JSX or TypeScript layer.
 
-For Linux GUI checks, read [docs/contributing/linux-testing.md](docs/contributing/linux-testing.md) and use
-`./scripts/linux-hidden-display.sh COMMAND...`. Keep test windows and browsers
-on that private display; inspect saved captures instead of opening windows on
-the user's desktop. A blank capture is a failed visual check.
+Changing NullUI itself instead? Read
+[docs/contributing/agent-rules.md](docs/contributing/agent-rules.md).
 
-- Before changing liquid glass, read `crates/nullui-effects/AGENTS.md`.
-- Write the least code that cleanly solves the current step.
-- Keep every `.rs` file at 600 physical lines or fewer.
-- Split by responsibility; do not create folders or abstractions speculatively.
-- Put all tests in `tests/`, mirroring paths under `src/`; test code is forbidden
-  under `src/`.
-- Add dependencies only to the crate that uses them.
-- Keep the renderer/runtime independent from any future DSL.
-- Document every new function and method with accurate Rustdoc, and update that
-  documentation whenever its signature or behavior changes. Explain the
-  purpose of each parameter and return value, and document applicable errors
-  and panics.
-- During implementation, run only the directly affected crate/tests and measure
-  behavior with `cargo nextest run --all-features`. Keep feature flags identical
-  between targeted runs so Cargo reuses one artifact variant. Do not repeatedly
-  run the whole workspace.
-- Never run LLVM coverage concurrently; its instrumented target is shared and
-  concurrent variants waste compilation time and disk space.
-- Run `./scripts/quality.sh` exactly once after the implementation is complete
-  and immediately before committing; nothing passes below 85% on any coverage
-  metric.
+## Read in this order
+
+1. This file.
+2. [`crates/nullui-widgets/examples/starter.rs`](crates/nullui-widgets/examples/starter.rs):
+   a complete screen that compiles. **Copy it and edit it** instead of writing
+   from memory.
+3. [`skills/nullui/SKILL.md`](skills/nullui/SKILL.md): API patterns and pitfalls.
+4. [`skills/nullui/references/hig-design.md`](skills/nullui/references/hig-design.md):
+   design values and the checklist to pass before delivering.
+
+## Setup
+
+The crates are not on crates.io yet, so depend on the repository:
+
+```toml
+[dependencies]
+nullui-accessibility = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-core = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-effects = { git = "https://github.com/kakaxvpn-ctrl/NullUI", features = ["liquid-glass"] }
+nullui-paint = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-platform = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-render = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-runtime = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-text = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-ui = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+nullui-widgets = { git = "https://github.com/kakaxvpn-ctrl/NullUI" }
+```
+
+Rust edition 2024. Try the demos from a clone:
+
+```sh
+cargo run -p nullui-widgets --example starter
+cargo run -p nullui-widgets --example glass
+```
+
+## Rules
+
+- Never invent an API. Check the source in `crates/` or `cargo doc`.
+- Ready-made widgets are only `Slider` and `TabBar`. Build buttons, cards, rows
+  and toggles from `Element`, with interaction **and** semantics.
+- Define semantic colors once for light and dark; no scattered literals.
+- Deliver only after `cargo clippy` is clean and you have looked at a screenshot
+  in light and dark. If you could not, tell your user.
